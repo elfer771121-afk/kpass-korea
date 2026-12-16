@@ -1,0 +1,326 @@
+# K-Pass — Korea Travel Companion (zero-cost static PWA)
+
+A free, installable, **offline-first Progressive Web App** for foreigners visiting or living in Korea. It is built from the product plan in [`../korea-app-plan/기획서.md`](../korea-app-plan/기획서.md) and runs entirely as static files — **$0 hosting, no backend, no API keys, no accounts, no tracking**.
+
+**UI languages: English (default) · 한국어 · 日本語 · 中文** — the switcher sits in the header (globe icon), the choice is remembered on the device, and the Korean sentence shown to a driver or member of staff always stays Korean.
+
+| Mobile — Action Cards | Mobile — Korean card | Mobile — Nearby Essentials (GPS) | Desktop |
+| --- | --- | --- | --- |
+| ![Mobile cards](docs/preview-mobile-cards.png) | ![Korean action card](docs/preview-mobile-card.png) | ![Nearby essentials](docs/preview-mobile-nearby.png) | ![Desktop](docs/preview-desktop-cards.png) |
+
+| 한국어 | 日本語 | 中文 | English |
+| --- | --- | --- | --- |
+| ![Korean UI](docs/preview-lang-ko-mobile.png) | ![Japanese UI](docs/preview-lang-ja-mobile.png) | ![Chinese UI](docs/preview-lang-zh-mobile.png) | ![English UI](docs/preview-lang-en-mobile.png) |
+
+---
+
+## What's inside
+
+### 1. Korean Action Cards
+- **6 presets**: Taxi (`기사님`), Restaurant (`식당`), Delivery (`배달`), Tax-Free & Shopping (`결제·면세`), Pharmacy & Emergency (`약국·비상` — with a Pharmacy / Emergency mode switch and a one-tap `tel:119` call button), and Hospital & Clinic (`병원`).
+- **English → Korean live lookup** using a built-in offline dictionary (no paid API): stations, areas, airports, landmarks, popular hotels, dishes/drinks, shopping items, symptoms and emergency phrases + quick-pick chips.
+  - e.g. `Myeongdong Station Exit 6` → `명동역 6번 출구` · `Hongdae` → `홍대입구` · `Incheon Airport T1/T2` → `인천공항 1·2터미널` · `Gyeongbokgung` → `경복궁` · `Kimchi Jjigae` → `김치찌개` · `Olive Young` → `올리브영`
+- **Bilingual display** — the card shows the Korean sentence *and* an `English → Korean` pair such as **`명동역 6번 출구 (Myeongdong Station Exit 6)`** with a romanization hint.
+- **Quick modifier pills**: No pork, Not spicy, Foreign card, Leave at lobby, Tax refund, allergy notes, receipt, trunk, English-speaking doctor, and more.
+- **Learning controls** — **🔊 Listen · 1.0×** and **🐢 Study slow · 0.7×** via `window.speechSynthesis` (`ko-KR`, with a clean notice if the device has no Korean TTS voice) + a **Pronunciation hint** (romanization, including an approximate transliteration for Korean typed by hand).
+- **📋 Copy Korean**, **⛶ Show fullscreen** (keeps the screen awake, shows the giant Korean sentence to a driver or staff, with Listen / Study slow / Copy inside).
+- Everything works offline — no network call is made while you type.
+
+### 2. Essential Korea Apps — Feasibility Badges (checked December 2026)
+NAVER Map · k.ride · Baemin · CATCHTABLE: Book Restaurants · WOWPASS · Papago · Korail+ · Coupang
+- One-line verdict, green/amber compatibility badges (English UI, Korean number needed?, foreign card?), caveats, numbered step-by-step setup (expandable), and real **App Store / Google Play / website** links.
+- Category filters (Getting around / Food & booking / Money & shopping / Essentials).
+
+### 3. 10-Minute Arrival Checklist
+eSIM with SMS · WOWPASS or Climate Card / T-money · NAVER Map in English · k.ride + card · CATCHTABLE (Book Restaurants) · Papago offline pack — with a progress bar, `localStorage` persistence, and “Guide →” links into the app directory.
+
+### 4. Survival & Transit
+- **✈️ Airport Mode (GPS or manual terminal)** — Incheon T1, Incheon T2 and Gimpo (GMP). Detects the terminal from `navigator.geolocation` (only on tap) or lets you pick manually; shows terminal-specific **currency exchange & WOWPASS kiosks, eSIM/SIM & roaming counters, AREX trains, limousine bus gates, taxi stands, 24h convenience stores and tax-refund counters**.
+  - Every spot has a 1-tap **Open in NAVER Map** link (free: `https://map.naver.com/p/search/…?c=…`; Android also tries `nmap://` first and falls back to web).
+- **📍 Nearby Essentials (GPS, $0)** — one-tap NAVER Map searches centred on your exact coordinates:
+  🚻 Public restrooms (`공중화장실 개방화장실`) · 💊 Pharmacy (`약국`) · 🏥 Hospital / ER (`병원 응급실`) · 🩺 English-friendly clinic (`외국인 진료 병원`) · 🏪 24h convenience store (`편의점`) · 🧳 Luggage locker (`물품보관함`) · 🏧 Global ATM / exchange (`글로벌 ATM 환전소`) · ☕ Cafe (`카페`)
+  - **🍽️ Nearby restaurants** (`맛집` — star ratings, reviews and menu photos on NAVER Map) + a **CatchTable** link for rated/waitlisted spots.
+  - Quick Korean card: **실례지만 화장실이 어디예요?** (fullscreen + Korean voice).
+  - Location-denied fallback: buttons still open NAVER Map without the centre parameter.
+- **🍲 Korean Food Fair Price Guide** — Kimchi Jjigae ₩9–11k · Samgyeopsal ₩15–19k/portion · Korean Fried Chicken ₩20–24k · Bibimbap ₩10–13k · Street Tteokbokki ₩4–6k · Americano ₩2–5k.
+- **🚨 Emergency & help numbers** — 112 Police, 119 Fire & Ambulance, 1330 Korea Travel Hotline, 1339 Medical advice (KDCA), 1345 Immigration, 120 Dasan Call Center — all tappable `tel:` links.
+- **🏥 Hospital, clinic & costs** — quick card **“안녕하세요, 몸이 아파서 진료 받으러 왔습니다. 여권과 여행자 보험이 있습니다.”** (fullscreen + voice), 119 / 1330 / 1339 English medical-help info, and the **Korea Medical Cost Guide (tourists, without NHIS)**:
+  - Local clinic walk-in: ₩20,000–50,000 (≈ $15–$38) · Pharmacy prescription: ₩5,000–20,000 (≈ $4–$15) · University hospital ER: ₩150,000–400,000+ (≈ $110–$300+)
+  - Travel-insurance tip: ask for `진료비 영수증` (receipt) + `진료비 세부내역서` (itemized statement). Ranges are ballpark only.
+- **🚇 Climate Card vs T-money** — 2026 prices, coverage and exclusions, where to buy/charge, break-even rule.
+- **🧾 No tipping · “Tax Free” refund in 4 steps** — ₩15,000 minimum, instant-refund limits (under ₩1,000,000 per purchase / up to ₩5,000,000), airport desks & 24h kiosks.
+
+### Extras
+- **🌐 UI language switcher** — `English · 한국어 · 日本語 · 中文` in the header. Switching translates the tabs, section titles, buttons, preset and modifier pills, suggestion chips, checklist labels, helper text, the card's explanation line and the whole feedback dialog, then saves the choice in `localStorage` (`kpass.lang.v1`). The big Korean sentence (and its romanization) never changes. English is the source of truth: `i18n.js` matches each rendered English string against the dictionaries in `lang/ko.js`, `lang/ja.js`, `lang/zh.js`, so anything without a translation simply stays English, and content rendered later by `app.js` is translated as it appears. No network calls, no machine translation, no cookie — the dictionaries ship with the app and are precached for offline use.
+- **💬 Feedback & Update Requests** — a modal opened from the Survival tab and the footer: category pills (`🐛 Bug / Broken Link`, `📱 App Status Changed`, `✨ Feature Request`), a “What K-Pass can & cannot do at $0” note, and a privacy-safe submission path via `config.js → feedbackUrl` (GitHub Issues prefill or any https form) with a copyable summary fallback. See [Feedback & update requests](#feedback--update-requests-privacy-safe-0).
+- **Koko** — a cute original tiger-cub travel buddy (inline SVG, tiny blue cap + passport badge) in the Action Cards hero and checklist completion message.
+- Light / dark theme (follows the system, toggle in the header, saved locally), responsive mobile-first + desktop layout, keyboard-accessible tabs, reduced-motion support, install prompt, offline-ready status pill.
+
+---
+
+## File tree
+
+```
+projects/kpass-web/
+├── index.html          # single page: header, 4 tab panels, fullscreen overlay, feedback modal, Koko SVG symbol
+├── styles.css          # design system, light/dark themes, responsive layout
+├── app.js              # dictionary, action-card engine, speech/copy/fullscreen, apps, checklist, airport, nearby, feedback, monetization
+├── config.js           # runtime config — ads OFF, feedbackUrl (GitHub Issues) by default
+├── i18n.js             # UI language runtime (switcher, persistence, re-translation of rendered content)
+├── lang/
+│   ├── ko.js · ja.js · zh.js    # UI dictionaries, keyed by the exact English string
+├── manifest.json       # PWA manifest (icons, shortcuts, standalone display)
+├── sw.js               # service worker: precache + offline fallback
+├── README.md
+├── icons/
+│   ├── icon-192.png · icon-512.png              (purpose: any)
+│   ├── icon-maskable-192.png · icon-maskable-512.png
+│   ├── apple-touch-icon.png (180) · favicon-64.png
+│   └── icon.svg · favicon.svg                    (vector sources / favicon)
+└── docs/               # preview screenshots used in this README
+```
+
+Total shell payload: **~230 KB** (HTML + CSS + JS) + icons — no external fonts, images or scripts at runtime.
+
+---
+
+## Run locally
+
+Service workers, geolocation and the clipboard need a secure context — `localhost` counts as secure.
+
+```bash
+cd projects/kpass-web
+python3 -m http.server 8080
+# open http://localhost:8080
+```
+
+Or `npx serve projects/kpass-web` / VS Code Live Server. Everything is plain static files; there is no build step.
+
+---
+
+## Deploy for $0
+
+All asset paths are relative (`./styles.css`, `./icons/…`, `manifest start_url: "./"`), so the app works at a domain root **or** in a sub-path such as `https://<user>.github.io/<repo>/`.
+
+### GitHub Pages (free)
+1. Put the contents of `projects/kpass-web/` in the branch/folder Pages serves.
+   - Simplest: copy the folder to a repo as `docs/` (or repo root), then **Settings → Pages → Build and deployment → Deploy from a branch → `main` / `/docs`**.
+   - Keeping the monorepo layout? Add a workflow (`.github/workflows/pages.yml`):
+
+     ```yaml
+     name: Deploy K-Pass to Pages
+     on:
+       push:
+         branches: [main]
+       workflow_dispatch:
+     permissions:
+       contents: read
+       pages: write
+       id-token: write
+     jobs:
+       deploy:
+         runs-on: ubuntu-latest
+         environment:
+           name: github-pages
+         steps:
+           - uses: actions/checkout@v4
+           - uses: actions/configure-pages@v5
+           - uses: actions/upload-pages-artifact@v3
+             with:
+               path: projects/kpass-web
+           - uses: actions/deploy-pages@v4
+     ```
+2. Wait for the Pages URL (`https://<user>.github.io/<repo>/`). First load → browser menu → **Install app / Add to Home Screen**.
+
+### Cloudflare Pages (free, unlimited bandwidth)
+1. Cloudflare dashboard → **Workers & Pages → Create → Pages → Connect to Git** (or **Upload assets** and drop the `projects/kpass-web` folder — no Git needed).
+2. Build command: *(leave empty)* · Build output directory: `projects/kpass-web` (or `/` when uploading directly).
+3. Deploy → `https://<project>.pages.dev`.
+
+### Vercel (free Hobby)
+1. **Add New… → Project → Import** your Git repo.
+2. Root Directory: `projects/kpass-web` · Framework Preset: **Other** · Build Command: *(none)* · Output Directory: *(leave default / `.`)*.
+3. Deploy → `https://<project>.vercel.app`.
+
+**Updating a deployed app:** after editing any shell file, bump `VERSION` in `sw.js` (current: `v1.1.0`) and redeploy. The new service worker precaches the shell, removes old `kpass-*` caches and takes over immediately (`skipWaiting` + `clients.claim`); the next launch shows a “new version” toast.
+
+## Adding or changing a UI language
+
+English is the source of truth and lives in `index.html`, `app.js` and `config.js`. Each language file is a plain object whose **keys are the exact English text** that the app renders, plus a small `KPASS_I18N_RULES` list for sentences built with a variable (for example `Driver, please take me to X.`):
+
+```js
+window.KPASS_I18N_DICT.ko = { "Taxi": "택시", "💳 Foreign card": "💳 해외 카드", ... };
+window.KPASS_I18N_RULES.ko = [{ re: /^Driver, please take me to (.+)\.$/, rep: "기사님, $1까지 가주세요." }];
+```
+
+- A string that has no entry is simply left in English, so a half-finished language still works.
+- Korean output of the action cards (기사님 …, 식당 …, 병원 …) is generated separately and is never translated.
+- To add a language: copy `lang/ko.js` to `lang/<code>.js`, translate the values, add an `<option>` to `#langSwitch` in `index.html`, list the file in `sw.js → PRECACHE`, and add the code to `LANGS` in `i18n.js`.
+
+---
+
+## Monetization hooks (OFF by default — $0 until traffic grows)
+
+The user's plan is to monetize later with ads. The app already includes **clean, non-intrusive hooks** that render **nothing** by default:
+
+- Two hidden containers in `index.html`:
+  ```html
+  <!-- AD SLOT: bottom of the Apps tab. Hidden until enabled in config.js (see README → Monetization hooks). -->
+  <aside class="ad-slot" data-ad-slot="apps-bottom" aria-label="Sponsored" hidden></aside>
+  ...
+  <aside class="ad-slot" data-ad-slot="survival-bottom" aria-label="Sponsored" hidden></aside>
+  ```
+- `config.js` — the single file to edit.
+- `app.js → initMonetization()` — loads Google AdSense **only** when a valid publisher ID is present; renders affiliate cards only when entries are added.
+
+### Enable Google AdSense
+1. Publish the site (HTTPS) and get approved at [adsense.google.com](https://adsense.google.com) for the site's domain.
+2. Create an **ads.txt** file at the **site root** (same folder as `index.html`):
+   ```text
+   google.com, pub-XXXXXXXXXXXXXXXX, DIRECT, f08c47fec0942fa0
+   ```
+   (replace `pub-…` with your publisher ID).
+3. Edit `config.js`:
+   ```js
+   window.KPASS_CONFIG = {
+     adsense: {
+       client: "ca-pub-1234567890123456",
+       slots: {
+         "apps-bottom": "1111111111",      // ad unit ID for the bottom of the Apps tab
+         "survival-bottom": "2222222222"   // ad unit ID for the bottom of the Survival tab
+       }
+     },
+     affiliate: []
+   };
+   ```
+4. Bump `VERSION` in `sw.js`, redeploy, and verify in an incognito window.
+5. With this config the app automatically:
+   - injects `<script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=…">` once,
+   - fills each matching slot with `<ins class="adsbygoogle" data-ad-client data-ad-slot data-ad-format="auto" data-full-width-responsive="true">` and calls `adsbygoogle.push({})`,
+   - un-hides only the configured slots.
+
+Notes:
+- Slots sit at the **bottom of the Apps and Survival tabs only** — never sticky, never interstitials, never inside the fullscreen “show to driver” mode. You can leave one slot ID empty to show an ad in only one tab.
+- AdSense requires a privacy policy / cookie-consent notice where applicable (e.g. EEA/UK). Before enabling ads, add a short privacy/section link in the footer and a consent banner if you serve those regions. The default build has **no tracking, no cookies and no external requests** — the footer text states this, so update it when you turn ads on.
+- AdSense also accepts a static verification snippet in `<head>` (`<script async …>` or `<meta name="google-adsense-account">`) if its site-check asks for one; the runtime loader above is sufficient for normal Auto ads/units.
+
+### Travel affiliate / partner banners (optional, same file)
+```js
+affiliate: [
+  {
+    slot: "apps-bottom",
+    label: "Partner",
+    text: "Korea eSIM — data ready before you land.",
+    url: "https://example.com/affiliate-link",
+    cta: "View eSIM plans"
+  }
+]
+```
+Rendered as a labelled card with `rel="sponsored noopener noreferrer"` and `target="_blank"`; no HTML injection (text + URL only).
+
+---
+
+## Feedback & update requests (privacy-safe, $0)
+
+The Survival tab and the footer both open the **💬 Feedback & Update Requests** dialog. It has three category pills — `🐛 Bug / Broken Link`, `📱 App Status Changed`, `✨ Feature Request` — an optional “app or section” field, a message box, and a short **“What K-Pass can & cannot do at $0”** note (offline cards, guides and updates are supported; a live cross-app overlay on iOS, scraped live restaurant prices/menus and in-app booking/payment/logins are not). The note is shown so those already-known infeasible ideas don’t turn into duplicate requests.
+
+Nothing is submitted automatically and no personal email or phone is exposed anywhere in the page. `config.js` has one setting:
+
+```js
+feedbackUrl: "",   // empty = copyable summary only
+```
+
+### Option A — GitHub Issues (recommended: lets Pickle triage, update and reply)
+
+1. Create a **public** GitHub repo for K-Pass (the same repo can host GitHub Pages — see above) and turn on **Settings → Features → Issues**.
+2. Optional: create a label named `feedback` (Issues → Labels → New label) so reports are easy to find.
+3. Set it in `config.js`:
+   ```js
+   feedbackUrl: "https://github.com/<owner>/<repo>/issues/new?labels=feedback"
+   ```
+   Use an Issues “new” URL (`…/issues/new`). The app keeps any query parameters you add and prefills `title` (e.g. `[K-Pass] 🐛 Bug / Broken Link — Airport Mode`) and `body` (the full feedback summary). **The app never posts anything** — the visitor reviews the prefilled form in the new tab and presses GitHub’s own **Submit new issue** button.
+4. Bump `VERSION` in `sw.js` and redeploy.
+
+> GitHub Issues are **public**. The dialog warns visitors not to include names, emails, phone numbers, passports or booking details; edit/redact an issue if someone does.
+
+### Option B — anonymous Google Form (or any https form)
+
+1. Create a Google Form with one long-answer question (e.g. “Your K-Pass feedback”), set **Settings → Responses → Collect email addresses: OFF** and **Limit to 1 response: OFF** (otherwise Google may prompt respondents to sign in), and share it as “Anyone with the link”.
+2. Set it in `config.js`:
+   ```js
+   feedbackUrl: "https://docs.google.com/forms/d/e/<form-id>/viewform"
+   ```
+3. On submit, the dialog copies the summary to the clipboard and opens the form in a new tab so the visitor can paste it. No prefill entry IDs are needed and the app never touches the form’s fields.
+
+### Fallback when `feedbackUrl` is empty (the default)
+
+The submit button is hidden. The dialog and the `📋 Copy feedback summary` button still produce a plain-text summary in a read-only box:
+
+```text
+[K-Pass feedback] 🐛 Bug / Broken Link — Airport Mode
+
+App / section: Airport Mode
+Message:
+…
+
+— Sent from K-Pass (no account, no personal details included).
+```
+
+Visitors can paste it into whichever chat or channel gave them K-Pass. No request leaves the browser.
+
+### Letting Pickle check issues, ship updates and reply
+
+Once `feedbackUrl` points at GitHub Issues and that repo is reachable with Pickle’s GitHub connection (`gh` in the workspace is already signed in), the issues act as a free inbox. A periodic scheduled action (for example weekly) can:
+
+```bash
+gh issue list --repo <owner>/<repo> --label feedback --state open \
+  --json number,title,body,author,createdAt,labels --limit 50
+```
+
+Then triage each new issue:
+
+- **Already known / not possible at $0** (iOS live cross-app overlay, scraped live restaurant prices or menus, in-app booking/payment/third-party logins) → comment with the short explanation from the dialog, label `not-at-0`, and close. This keeps duplicate requests out without ignoring anyone.
+- **🐛 Bug / broken link** → verify the link or reproduce it, fix `app.js` / `index.html`, bump `VERSION` in `sw.js`, commit and push (GitHub Pages / the Pages workflow redeploys automatically; installed PWAs show the “new version” toast). Reply with `gh issue comment <number> --repo <owner>/<repo> --body "…"` saying what changed, then close.
+- **📱 App status changed** → re-check the official app page or store listing. If confirmed, update that app card (verdict, badges, caveat, steps, links, “checked” date) and any checklist/tip text that repeats it, bump `sw.js`, push, and reply with the source link and the new status. If it can’t be confirmed, reply asking for the link/date and label `needs-verification`.
+- **✨ Feature request** → if it fits a static $0 PWA (offline content, a new Korean card, a new guide section), add it and reply when shipped; otherwise explain the $0 limit and label `not-at-0` (or keep it open with `enhancement` if it is feasible but not done yet).
+- Keep replies short and link the exact section or source. Never copy personal details from an issue into the app, commits or other issues — ask the reporter to edit their issue if it contains any.
+
+Example reply for a request that isn’t possible at $0:
+
+> Thanks for the idea! A live overlay over other apps isn’t possible for K-Pass at $0: iOS doesn’t let a web app or another app draw over other apps. K-Pass stays free and offline, so it links to the official app instead — see the Apps tab for the free workaround.
+
+---
+
+## Data, verification & disclaimers
+
+- App statuses, prices, fares, tax-refund rules, airport facilities and emergency numbers were **checked in December 2026** against official sources and app-store listings (NAVER, Kakao Mobility/k.ride, Woowa Brothers/Baemin global FAQ, WAD/CATCHTABLE listings, WOWPASS/VisitKorea, NAVER Papago Help, KORAIL/Korail+ notices + korail.com/global, Coupang, Seoul Metropolitan Government Climate Card page, VisitKorea tax refund guide, Incheon Airport facility & tax-refund pages, Ministry of the Interior and Safety/KTO for hotlines).
+- Rules change often — every app card and footer says “Checked December 2026; confirm before you rely on it.”
+- The **medical cost ranges are typical ballpark figures** for visitors without NHIS, not a quote, and nothing in the app is medical advice. For emergencies, call 119.
+- The **offline dictionary is intentionally finite**. Unknown English is shown in quotes with a hint to paste the Korean name from NAVER Map — the app never pretends to translate arbitrary text.
+- K-Pass is not affiliated with NAVER, Kakao Mobility, Woowa Brothers, WAD, Orange Square, KORAIL or Coupang.
+
+## Privacy
+
+- No accounts, analytics, cookies or third-party requests by default (fonts, icons and scripts are all local).
+- Your checklist, theme choice and last airport terminal are stored only in this browser (`localStorage` keys `kpass.checklist.v1`, `kpass.theme.v1`, `kpass.airport.v1`).
+- **Location** is read only when you tap “Use my location”, used on the device to centre NAVER Map links / detect the airport, and never sent to the app or anyone else.
+- Outbound links (NAVER Map, app stores, CatchTable, 1330 etc.) open in a new tab only when you tap them.
+- **Feedback & Update Requests** never asks for or stores a name, email or phone number. Nothing is sent until the visitor presses submit in the destination (GitHub Issues, or a form opened in a new tab); with `feedbackUrl` empty, the summary stays in the browser/clipboard only. GitHub issues are public by design.
+- Speech uses the browser's built-in Korean TTS voice (`speechSynthesis`, `ko-KR`); if no Korean voice is installed the app says so and falls back to the romanization hint.
+
+## Accessibility & QA
+
+Verified in headless Chromium (Playwright) — **179 automated checks, 0 failures**, covering:
+
+- all 6 action-card presets, modifiers, suggestion chips, bilingual pairs and the expanded dictionary (stations, airports, hotels, dishes, items);
+- Listen (1.0×) / Study slow (0.7×) speech calls, the no-Korean-voice notice, and the romanization fallback for typed Korean;
+- clipboard copy, fullscreen overlay (open / close / pair / speech);
+- app directory (8 apps, filters, details, link `rel`/`target`), checklist persistence across reloads + reset;
+- Airport Mode (T1/T2/GMP data — 42 spots, centred NAVER Map URLs, GPS auto-detection, saved terminal), Nearby Essentials (8 categories + restaurant banner, centred URLs), geolocation-denied fallback;
+- theme toggle + persistence, service-worker precache and **offline reload**, deep links (`?tab=apps`), hidden ad slots by default and the enabled AdSense/affiliate path (intercepted config);
+- zero console errors, zero page errors, zero third-party requests in the default build;
+- Feedback & Update Requests dialog (104 checks, 2026-12-16): category pills + live summary, default copyable fallback, clipboard copy, GitHub Issues prefill (`title`, `body`, preserved `labels`/`template`), form open + copy, invalid-URL guard, Escape/backdrop/focus restore/focus trap, no `mailto:`/`tel:`/email in the UI, modal layout at 320–1440 px — 0 failures (`docs/verification-feedback-2026-12-16.txt`, previews in `docs/preview-feedback-*.png`);
+- **UI languages (144 checks, 2026-12-16)**: the four language options and their default, `<html lang>` and the document title, Korean tab labels/checklist count/placeholder, the Korean action card staying Korean, all 6 presets (kicker, every modifier pill, input label, hint, note, meaning line, chips), modifier sentences inside the translated meaning line, the pharmacy/emergency mode switch, Japanese and Chinese spot checks, byte-exact restoration when switching back to English, content translated after the switch (apps, checklist, survival, feedback modal), persistence across reload, offline reload in Korean, header fit and no horizontal overflow at 320–1440 px — 0 failures (`docs/verification-i18n-2026-12-16.txt`, previews in `docs/preview-lang-*.png`) plus a 31-check regression smoke test of the original features;
+- no horizontal overflow at 320 / 360 / 390 / 768 / 1024 / 1440 px.
+
+Manual check tip: install on a phone, turn on airplane mode, then open a card — preset data, dictionary, checklist and all static content still work.

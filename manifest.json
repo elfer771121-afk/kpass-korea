@@ -1,0 +1,65 @@
+{
+  "id": "./",
+  "name": "K-Pass — Korea Travel Companion",
+  "short_name": "K-Pass",
+  "description": "Korean action cards you can show or play, essential Korea app guides, an arrival checklist, airport mode, nearby essentials and a transit & tax-refund cheat sheet. Works offline.",
+  "lang": "en",
+  "dir": "ltr",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "display_override": ["standalone", "minimal-ui"],
+  "orientation": "any",
+  "background_color": "#F6F4EE",
+  "theme_color": "#1F45D6",
+  "categories": ["travel", "utilities", "navigation"],
+  "icons": [
+    {
+      "src": "icons/icon-192.png",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "icons/icon-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "icons/icon-maskable-192.png",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "maskable"
+    },
+    {
+      "src": "icons/icon-maskable-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "maskable"
+    }
+  ],
+  "shortcuts": [
+    {
+      "name": "Korean Action Cards",
+      "short_name": "Cards",
+      "description": "Show or play a Korean sentence",
+      "url": "./?tab=cards",
+      "icons": [{ "src": "icons/icon-192.png", "sizes": "192x192", "type": "image/png" }]
+    },
+    {
+      "name": "Essential Korea Apps",
+      "short_name": "Apps",
+      "description": "What works for visitors in 2026",
+      "url": "./?tab=apps",
+      "icons": [{ "src": "icons/icon-192.png", "sizes": "192x192", "type": "image/png" }]
+    },
+    {
+      "name": "Airport Mode",
+      "short_name": "Airport",
+      "description": "Terminal locations at ICN and GMP",
+      "url": "./?tab=survival",
+      "icons": [{ "src": "icons/icon-192.png", "sizes": "192x192", "type": "image/png" }]
+    }
+  ]
+}

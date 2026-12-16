@@ -1,0 +1,900 @@
+<!doctype html>
+<html lang="en" data-theme="light">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>K-Pass — Korea Travel Companion</title>
+  <meta name="description" content="A free offline companion for visitors to Korea: Korean action cards to show or play, essential Korea app guides, a 10-minute arrival checklist, airport mode, nearby essentials and a transit & tax-refund cheat sheet.">
+  <meta name="theme-color" content="#1F45D6">
+  <meta name="color-scheme" content="light dark">
+  <meta name="mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="default">
+  <meta name="apple-mobile-web-app-title" content="K-Pass">
+  <link rel="manifest" href="./manifest.json">
+  <link rel="icon" href="./icons/favicon.svg" type="image/svg+xml">
+  <link rel="icon" href="./icons/favicon-64.png" sizes="64x64" type="image/png">
+  <link rel="apple-touch-icon" href="./icons/apple-touch-icon.png">
+  <link rel="stylesheet" href="./styles.css">
+  <script>
+    /* Set the colour theme before first paint (no flash). */
+    (function () {
+      var t = null;
+      try { t = localStorage.getItem('kpass.theme.v1'); } catch (e) {}
+      if (t !== 'light' && t !== 'dark') {
+        t = (window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches) ? 'dark' : 'light';
+      }
+      document.documentElement.setAttribute('data-theme', t);
+      var m = document.querySelector('meta[name="theme-color"]');
+      if (m) m.setAttribute('content', t === 'dark' ? '#0B0F17' : '#1F45D6');
+      try {
+        var l = localStorage.getItem('kpass.lang.v1');
+        if (l === 'ko' || l === 'ja' || l === 'zh') document.documentElement.setAttribute('lang', l === 'zh' ? 'zh-Hans' : l);
+      } catch (e) {}
+    })();
+  </script>
+  <script src="./config.js" defer></script>
+  <script src="./lang/ko.js" defer></script>
+  <script src="./lang/ja.js" defer></script>
+  <script src="./lang/zh.js" defer></script>
+  <script src="./i18n.js" defer></script>
+  <script src="./app.js" defer></script>
+</head>
+<body>
+  <!-- Koko — the K-Pass tiger-cub mascot (inline SVG symbol, reused with <use>) -->
+  <svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false">
+    <defs>
+      <linearGradient id="kokoFur" x1="0" y1="0" x2="0" y2="1">
+        <stop offset="0" stop-color="#FFB54D"/>
+        <stop offset="1" stop-color="#F28A1F"/>
+      </linearGradient>
+      <linearGradient id="kokoCap" x1="0" y1="0" x2="1" y2="1">
+        <stop offset="0" stop-color="#3560FF"/>
+        <stop offset="1" stop-color="#1836B8"/>
+      </linearGradient>
+    </defs>
+    <symbol id="koko" viewBox="0 0 220 220">
+      <style>
+        .koko-ear-l { transform-origin: 52px 64px; animation: kokoEarL 2.2s ease-in-out infinite; }
+        .koko-ear-r { transform-origin: 168px 64px; animation: kokoEarR 2.2s ease-in-out infinite; }
+        .koko-eyes { transform-origin: 110px 112px; animation: kokoBlink 3.4s ease-in-out infinite; }
+        .koko-paws { animation: kokoWave 1.6s ease-in-out infinite alternate; }
+        @keyframes kokoEarL { 0%,80%,100% { transform: rotate(0deg); } 88% { transform: rotate(-9deg); } 94% { transform: rotate(4deg); } }
+        @keyframes kokoEarR { 0%,80%,100% { transform: rotate(0deg); } 88% { transform: rotate(9deg); } 94% { transform: rotate(-4deg); } }
+        @keyframes kokoBlink { 0%,44%,48%,92%,96%,100% { transform: scaleY(1); } 46%,94% { transform: scaleY(0.08); } }
+        @keyframes kokoWave { from { transform: translateY(0px); } to { transform: translateY(-4px); } }
+      </style>
+      <!-- ears -->
+      <g class="koko-ear-l">
+        <circle cx="52" cy="64" r="25" fill="url(#kokoFur)"/>
+        <circle cx="52" cy="64" r="12" fill="#FFD9BA"/>
+      </g>
+      <g class="koko-ear-r">
+        <circle cx="168" cy="64" r="25" fill="url(#kokoFur)"/>
+        <circle cx="168" cy="64" r="12" fill="#FFD9BA"/>
+      </g>
+      <!-- head -->
+      <ellipse cx="110" cy="108" rx="71" ry="65" fill="url(#kokoFur)"/>
+      <!-- cheek fluff -->
+      <path d="M45 118 q-16 4 -20 14 q14 4 26 -2 z" fill="#FFF4E3"/>
+      <path d="M175 118 q16 4 20 14 q-14 4 -26 -2 z" fill="#FFF4E3"/>
+      <!-- forehead stripes -->
+      <rect x="106" y="71" width="8" height="19" rx="4" fill="#6B421C"/>
+      <path d="M85 79 L78 93 M135 79 L142 93" stroke="#6B421C" stroke-width="7" stroke-linecap="round" fill="none"/>
+      <!-- cheeks -->
+      <ellipse cx="60" cy="131" rx="10" ry="6.5" fill="#FF7A7A" opacity=".5"/>
+      <ellipse cx="160" cy="131" rx="10" ry="6.5" fill="#FF7A7A" opacity=".5"/>
+      <!-- muzzle -->
+      <ellipse cx="110" cy="142" rx="38" ry="28" fill="#FFF7E8"/>
+      <!-- eyes -->
+      <g class="koko-eyes">
+        <circle cx="82" cy="112" r="11.5" fill="#2A1A0E"/>
+        <circle cx="138" cy="112" r="11.5" fill="#2A1A0E"/>
+        <circle cx="86" cy="108" r="3.7" fill="#FFFFFF"/>
+        <circle cx="142" cy="108" r="3.7" fill="#FFFFFF"/>
+        <circle cx="78" cy="117" r="1.9" fill="#FFFFFF"/>
+        <circle cx="134" cy="117" r="1.9" fill="#FFFFFF"/>
+      </g>
+      <!-- nose & mouth -->
+      <path d="M100 128 Q110 122 120 128 Q118 137 110 140 Q102 137 100 128 Z" fill="#4B2A14"/>
+      <path d="M110 140 Q110 148 100 149 M110 140 Q110 148 120 149" stroke="#4B2A14" stroke-width="3.2" stroke-linecap="round" fill="none"/>
+      <!-- whiskers -->
+      <path d="M68 136 L52 132 M68 144 L53 148 M152 136 L168 132 M152 144 L167 148" stroke="#5B3A1A" stroke-width="2.4" stroke-linecap="round" opacity=".5" fill="none"/>
+      <!-- tiny blue traveller cap -->
+      <path d="M56 72 C60 22 160 22 164 72 C132 60 88 60 56 72 Z" fill="url(#kokoCap)"/>
+      <path d="M156 66 C180 66 198 74 204 86 C184 92 162 88 148 79 Z" fill="#1431B4"/>
+      <path d="M62 68 C92 60 128 60 158 68" stroke="#FFFFFF" stroke-width="3.5" stroke-linecap="round" fill="none" opacity=".35"/>
+      <circle cx="110" cy="30" r="5.5" fill="#FF5A5F"/>
+      <circle cx="96" cy="56" r="8.5" fill="#FFFFFF"/>
+      <circle cx="96" cy="56" r="3.4" fill="#1F45D6"/>
+      <!-- passport badge held in little paws -->
+      <g class="koko-paws">
+        <rect x="82" y="170" width="56" height="38" rx="7" fill="#1F45D6"/>
+        <rect x="126" y="170" width="9" height="16" fill="#FF5A5F"/>
+        <circle cx="110" cy="185" r="7" fill="#FFD166"/>
+        <path d="M98 198 H122" stroke="#B9C8FF" stroke-width="3.4" stroke-linecap="round"/>
+        <ellipse cx="73" cy="185" rx="16" ry="13" fill="url(#kokoFur)"/>
+        <ellipse cx="147" cy="185" rx="16" ry="13" fill="url(#kokoFur)"/>
+        <path d="M68 190 v6 M78 190 v6 M142 190 v6 M152 190 v6" stroke="#B86A12" stroke-width="2.2" stroke-linecap="round" opacity=".7"/>
+      </g>
+    </symbol>
+  </svg>
+
+  <a class="skip-link" href="#main">Skip to main content</a>
+
+  <div id="kpassIntro" role="presentation" style="position:fixed;inset:0;z-index:9999;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:14px;background:linear-gradient(155deg,#1836B8 0%,#1F45D6 55%,#2F5CFF 100%);color:#fff;text-align:center;padding:24px;transition:opacity 0.4s ease,visibility 0.4s ease;cursor:pointer;">
+    <svg viewBox="0 0 220 220" width="112" height="112" style="filter:drop-shadow(0 14px 28px rgba(0,0,0,0.28));animation:kokoHop 0.9s ease-in-out infinite alternate;">
+      <use href="#koko"/>
+    </svg>
+    <div style="font-size:32px;font-weight:900;letter-spacing:-0.02em;line-height:1;">K-Pass</div>
+    <div style="font-size:14px;opacity:0.9;font-weight:500;">Your Korea Action Companion · with Koko</div>
+    <div style="width:150px;height:4px;border-radius:999px;background:rgba(255,255,255,0.24);overflow:hidden;margin-top:4px;">
+      <div style="height:100%;width:0%;background:#FFB54D;border-radius:999px;animation:kpassLoad 2.1s cubic-bezier(.22,.61,.36,1) forwards;"></div>
+    </div>
+    <div style="font-size:11.5px;opacity:0.7;margin-top:6px;">Tap anywhere to skip</div>
+  </div>
+  <style>
+    @keyframes kokoHop { from { transform: translateY(0) scale(1); } to { transform: translateY(-8px) scale(1.03); } }
+    @keyframes kpassLoad { from { width: 0%; } to { width: 100%; } }
+    @media (prefers-reduced-motion: reduce) {
+      #kpassIntro svg { animation: none !important; }
+    }
+  </style>
+  <script>
+    (function () {
+      var intro = document.getElementById('kpassIntro');
+      if (!intro) return;
+      function closeIntro() {
+        intro.style.opacity = '0';
+        intro.style.visibility = 'hidden';
+        setTimeout(function () { if (intro && intro.parentNode) intro.parentNode.removeChild(intro); }, 420);
+      }
+      intro.addEventListener('click', closeIntro);
+      setTimeout(closeIntro, 2300);
+    })();
+  </script>
+
+  <header class="topbar">
+    <div class="topbar-inner">
+      <a class="brand" href="./?tab=cards" aria-label="K-Pass home">
+        <span class="brand-mark" aria-hidden="true">
+          <svg viewBox="0 0 512 512" width="38" height="38">
+            <defs>
+              <linearGradient id="brandGrad" x1="0" y1="0" x2="1" y2="1">
+                <stop offset="0" stop-color="#2F5CFF"/>
+                <stop offset="1" stop-color="#1431B4"/>
+              </linearGradient>
+            </defs>
+            <rect width="512" height="512" rx="112" fill="url(#brandGrad)"/>
+            <g fill="none" stroke="#FFFFFF" stroke-linecap="round" stroke-width="49">
+              <line x1="198" y1="260" x2="323" y2="134"/>
+              <line x1="198" y1="250" x2="332" y2="378"/>
+            </g>
+            <rect x="150" y="129" width="49" height="254" rx="21" fill="#FFFFFF"/>
+            <circle cx="371" cy="126" r="23" fill="#FF5A5F"/>
+          </svg>
+        </span>
+        <span class="brand-text">
+          <span class="brand-name">K-Pass</span>
+          <span class="brand-tag">Korea Travel Companion</span>
+        </span>
+      </a>
+      <div class="topbar-tools">
+        <label class="lang-switch" for="langSwitch">
+          <svg viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <circle cx="12" cy="12" r="9"/><path d="M3.2 9h17.6M3.2 15h17.6M12 3a15 15 0 0 1 0 18M12 3a15 15 0 0 0 0 18"/>
+          </svg>
+          <select id="langSwitch" aria-label="Language" title="Language">
+            <option value="en">English</option>
+            <option value="ko">한국어</option>
+            <option value="ja">日本語</option>
+            <option value="zh">中文</option>
+          </select>
+        </label>
+        <span class="net-pill" id="netStatus" role="status" aria-live="polite">Online</span>
+        <button class="icon-btn" id="btnInstall" type="button" hidden><span aria-hidden="true">⬇︎</span> <span>Install</span></button>
+        <button class="icon-btn icon-btn-theme" id="btnTheme" type="button" aria-label="Switch theme" title="Theme">
+          <svg class="ico-sun" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true">
+            <circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/>
+          </svg>
+          <svg class="ico-moon" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M21 12.8A8.5 8.5 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z"/>
+          </svg>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <nav class="tabbar" role="tablist" aria-label="Main sections">
+    <button class="tab" role="tab" id="tab-cards" data-tab="cards" aria-controls="panel-cards" aria-selected="true" tabindex="0">
+      <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+        <rect x="3" y="5" width="18" height="14" rx="3.5"/><path d="M7 10h10M7 14h6"/>
+      </svg>
+      <span>Cards</span>
+    </button>
+    <button class="tab" role="tab" id="tab-apps" data-tab="apps" aria-controls="panel-apps" aria-selected="false" tabindex="-1">
+      <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+        <rect x="4" y="4" width="6.5" height="6.5" rx="1.8"/><rect x="13.5" y="4" width="6.5" height="6.5" rx="1.8"/><rect x="4" y="13.5" width="6.5" height="6.5" rx="1.8"/><rect x="13.5" y="13.5" width="6.5" height="6.5" rx="1.8"/>
+      </svg>
+      <span>Apps</span>
+    </button>
+    <button class="tab" role="tab" id="tab-checklist" data-tab="checklist" aria-controls="panel-checklist" aria-selected="false" tabindex="-1">
+      <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+        <rect x="4" y="4" width="16" height="16" rx="4"/><path d="m8.2 12.2 2.7 2.7 4.9-5.6"/>
+      </svg>
+      <span>Checklist</span>
+    </button>
+    <button class="tab" role="tab" id="tab-survival" data-tab="survival" aria-controls="panel-survival" aria-selected="false" tabindex="-1">
+      <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+        <circle cx="12" cy="12" r="9"/><path d="m15.5 8.5-2.1 4.9-4.9 2.1 2.1-4.9z"/>
+      </svg>
+      <span>Airport &amp; GPS</span>
+    </button>
+  </nav>
+
+  <main id="main" class="wrap">
+
+    <!-- ================= TAB 1 · KOREAN ACTION CARDS ================= -->
+    <section class="panel" id="panel-cards" role="tabpanel" aria-labelledby="tab-cards" tabindex="-1">
+      <header class="panel-head panel-head-hero" id="cardsHero">
+        <div class="hero-copy">
+          <div style="display:flex;align-items:center;justify-content:space-between;gap:8px;">
+            <p class="eyebrow" style="margin:0;">Korean Action Cards</p>
+            <button type="button" id="btnToggleHero" aria-expanded="true" style="border:1px solid var(--border,rgba(0,0,0,.12));background:var(--surface-2,rgba(0,0,0,.04));color:inherit;border-radius:999px;padding:4px 10px;font-size:11.5px;font-weight:700;cursor:pointer;font-family:inherit;">▲ Hide intro</button>
+          </div>
+          <div id="heroBody">
+            <h1 class="panel-title">Show it. Say it. Get it done in Korean.</h1>
+            <p class="lead">Pick a situation, type the details and show or play the Korean sentence. Everything works offline — no account, no Korean phone number.</p>
+            <p class="hero-note"><svg class="koko-mini" viewBox="0 0 220 220" aria-hidden="true"><use href="#koko"/></svg><span>Meet <strong>Koko</strong>, your tiger travel buddy — type in English and see the Korean right beside it.</span></p>
+          </div>
+        </div>
+        <div class="hero-mascot" id="heroMascot" aria-hidden="true">
+          <svg class="koko" viewBox="0 0 220 220"><use href="#koko"/></svg>
+          <span class="mascot-tag">Koko · travel buddy</span>
+        </div>
+      </header>
+      <style>
+        #cardsHero.is-collapsed { padding: 10px 14px; margin-bottom: 10px; }
+        #cardsHero.is-collapsed #heroBody,
+        #cardsHero.is-collapsed #heroMascot { display: none; }
+        #panel-cards .preset-strip { margin-bottom: 10px; }
+        #panel-cards .control-card { padding: 12px 14px; }
+      </style>
+      <script>
+        (function () {
+          var hero = document.getElementById('cardsHero');
+          var btn = document.getElementById('btnToggleHero');
+          if (!hero || !btn) return;
+          function applyHero(collapsed) {
+            hero.classList.toggle('is-collapsed', collapsed);
+            btn.setAttribute('aria-expanded', collapsed ? 'false' : 'true');
+            btn.textContent = collapsed ? '▼ Show intro' : '▲ Hide intro';
+          }
+          var saved = false;
+          try { saved = localStorage.getItem('kpass.heroCollapsed.v1') === '1'; } catch (e) {}
+          applyHero(saved);
+          btn.addEventListener('click', function () {
+            var next = !hero.classList.contains('is-collapsed');
+            applyHero(next);
+            try { localStorage.setItem('kpass.heroCollapsed.v1', next ? '1' : '0'); } catch (e) {}
+          });
+        })();
+      </script>
+
+      <div class="preset-strip" id="presetStrip" role="group" aria-label="Choose a situation"></div>
+
+      <div class="cards-layout">
+        <div class="cards-controls">
+          <div class="control-card">
+            <label class="field-label" id="cardInputLabel" for="cardInput">Where to?</label>
+            <div style="display:flex;gap:8px;align-items:center;">
+              <input class="text-input" id="cardInput" type="text" autocomplete="off" autocapitalize="words" spellcheck="false" placeholder="e.g. Myeongdong Station Exit 6" aria-describedby="cardInputHint" style="flex:1;min-width:0;">
+              <button type="button" id="btnVoiceInput" aria-label="Voice input" title="Speak to fill" style="flex-shrink:0;min-width:44px;height:44px;border-radius:12px;border:1px solid var(--line,rgba(0,0,0,.14));background:var(--surface-2,rgba(0,0,0,.04));color:var(--ink,inherit);font-size:18px;cursor:pointer;display:grid;place-items:center;">🎤</button>
+            </div>
+            <p class="field-hint" id="voiceStatus" style="margin:5px 0 0;color:var(--accent,#1F45D6);" hidden></p>
+            <p class="field-hint" id="cardInputHint"></p>
+            <script>
+              (function () {
+                var btn = document.getElementById('btnVoiceInput');
+                var input = document.getElementById('cardInput');
+                var status = document.getElementById('voiceStatus');
+                if (!btn || !input || !status) return;
+                var SR = window.SpeechRecognition || window.webkitSpeechRecognition;
+                var rec = null;
+                var listening = false;
+                var langMap = { en: 'en-US', ko: 'ko-KR', ja: 'ja-JP', zh: 'zh-CN' };
+                var msgMap = {
+                  en: { listen: 'Listening... speak now', unsupported: 'Voice input works in Chrome/Safari — please type or tap a chip.', err: 'Could not hear clearly — try again.' },
+                  ko: { listen: '듣고 있어요... 지금 말씀하세요', unsupported: '음성 인식은 크롬·사파리 브라우저에서 작동해요 (여기선 입력·칩을 눌러주세요).', err: '잘 안 들렸어요. 다시 한 번 눌러주세요.' },
+                  ja: { listen: '聞き取り中…お話しください', unsupported: '音声入力はChrome/Safariで動作します。', err: 'うまく聞き取れませんでした。' },
+                  zh: { listen: '正在聆听…请说话', unsupported: '语音输入支持 Chrome/Safari 浏览器。', err: '未听清，请重试。' }
+                };
+                function getLang() {
+                  var s = document.getElementById('langSwitch');
+                  return (s && msgMap[s.value]) ? s.value : 'en';
+                }
+                btn.addEventListener('click', function () {
+                  var l = getLang();
+                  var t = msgMap[l] || msgMap.en;
+                  if (!SR) {
+                    status.textContent = t.unsupported;
+                    status.hidden = false;
+                    return;
+                  }
+                  if (listening && rec) { try { rec.stop(); } catch (e) {} return; }
+                  try {
+                    rec = new SR();
+                    rec.lang = langMap[l] || 'en-US';
+                    rec.interimResults = false;
+                    rec.maxAlternatives = 1;
+                    listening = true;
+                    btn.textContent = '⏹️';
+                    status.textContent = t.listen;
+                    status.hidden = false;
+                    rec.onresult = function (ev) {
+                      var txt = ev.results && ev.results[0] && ev.results[0][0] ? ev.results[0][0].transcript : '';
+                      if (txt) {
+                        input.value = txt.trim();
+                        input.dispatchEvent(new Event('input', { bubbles: true }));
+                      }
+                    };
+                    rec.onerror = function () { status.textContent = t.err; };
+                    rec.onend = function () {
+                      listening = false;
+                      btn.textContent = '🎤';
+                      if (status.textContent === t.listen) status.hidden = true;
+                    };
+                    rec.start();
+                  } catch (e) {
+                    listening = false;
+                    btn.textContent = '🎤';
+                    status.textContent = t.unsupported;
+                    status.hidden = false;
+                  }
+                });
+              })();
+            </script>
+            <div class="chips" id="suggestionChips" aria-label="Suggestions"></div>
+            <a class="map-lookup" id="mapLookup" href="https://map.naver.com" target="_blank" rel="noopener noreferrer" data-map-query="Myeongdong Station Exit 6" data-map-zoom="16.00">
+              <span aria-hidden="true">🗺️</span>
+              <span id="mapLookupLabel">Look up this place on NAVER Map</span>
+              <span aria-hidden="true">↗</span>
+            </a>
+          </div>
+
+          <div class="control-card">
+            <div class="control-title">Quick add-ons</div>
+            <div class="mode-toggle" id="modeToggle" role="group" aria-label="Mode" hidden></div>
+            <div class="pills" id="modifierPills" role="group" aria-label="Add-on phrases"></div>
+          </div>
+
+          <p class="note-line" id="presetNote" hidden></p>
+        </div>
+
+        <div class="cards-preview">
+          <article class="action-card" aria-live="polite">
+            <p class="action-kicker"><span id="cardKickerIcon" aria-hidden="true">🚕</span> <span id="cardKicker">TAXI · SHOW THIS TO THE DRIVER</span></p>
+            <p class="action-ko" id="cardKo" lang="ko"></p>
+            <div class="bilingual" id="bilingual" hidden>
+              <span class="bilingual-label">English → Korean</span>
+              <p class="bilingual-line"><span class="bi-ko" id="biKo" lang="ko"></span> <span class="bi-en" id="biEn"></span></p>
+              <p class="bi-ro" id="biRo"></p>
+            </div>
+            <div class="pron-block" id="pronBlock" hidden>
+              <span class="pron-label">Pronunciation hint · romanization</span>
+              <p class="action-ro" id="cardRo" lang="ko-Latn"></p>
+            </div>
+            <p class="action-en" id="cardEn"></p>
+            <div class="emergency-bar" id="emergencyBar" hidden>
+              <a class="btn btn-danger" id="emergencyCall" href="tel:119"><span aria-hidden="true">📞</span> Call 119 now (ambulance / fire)</a>
+              <button class="btn btn-danger-outline" id="btnEmergencyFullscreen" type="button"><span aria-hidden="true">⛶</span> Show big</button>
+            </div>
+            <div class="action-buttons">
+              <button class="btn btn-primary" id="btnListen" type="button">🔊 Listen · 1.0×</button>
+              <button class="btn btn-primary btn-slow" id="btnSlow" type="button">🐢 Study slow · 0.7×</button>
+              <button class="btn btn-secondary" id="btnCopy" type="button">📋 Copy Korean</button>
+              <button class="btn btn-secondary" id="btnFullscreen" type="button">⛶ Show fullscreen</button>
+            </div>
+            <p class="study-tip" id="studyTip">🗣 Hear it at normal speed, or tap <strong>Study slow</strong> (0.7×) and repeat aloud to learn it. The romanization above helps you pronounce it.</p>
+            <p class="card-hint" id="cardHint" hidden></p>
+          </article>
+          <p class="micro-note">Tip: fullscreen keeps the screen awake so you can hand your phone to the driver or staff. Nothing here is sent anywhere.</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- ================= TAB 2 · ESSENTIAL KOREA APPS ================= -->
+    <section class="panel" id="panel-apps" role="tabpanel" aria-labelledby="tab-apps" tabindex="-1" hidden>
+      <header class="panel-head">
+        <p class="eyebrow">Essential Korea Apps</p>
+        <h1 class="panel-title">What works for visitors — and what to install instead.</h1>
+        <p class="lead">Eight apps that cover maps, taxis, food, trains, money and translation. Every status below was checked in December 2026.</p>
+      </header>
+
+      <div class="directory-bar">
+        <div class="chips filter-strip" id="appFilters" role="group" aria-label="Filter apps by category"></div>
+        <div class="legend" aria-hidden="true">
+          <span class="legend-item"><span class="legend-dot ok"></span>Works out of the box</span>
+          <span class="legend-item"><span class="legend-dot warn"></span>Read the caveat</span>
+        </div>
+      </div>
+
+      <div class="app-grid" id="appGrid"></div>
+      <p class="result-count" id="appCount"></p>
+      <p class="empty-note" id="appEmpty" hidden>No apps in this category.</p>
+
+      <!-- AD SLOT: bottom of the Apps tab. Hidden until enabled in config.js (see README → Monetization hooks). -->
+      <aside class="ad-slot" data-ad-slot="apps-bottom" aria-label="Sponsored" hidden></aside>
+    </section>
+
+    <!-- ================= TAB 3 · 10-MINUTE ARRIVAL CHECKLIST ================= -->
+    <section class="panel" id="panel-checklist" role="tabpanel" aria-labelledby="tab-checklist" tabindex="-1" hidden>
+      <header class="panel-head">
+        <p class="eyebrow">10-Minute Arrival Checklist</p>
+        <h1 class="panel-title">Land prepared. Tick these off before you fly.</h1>
+        <p class="lead">Six small setups that save hours of friction in Korea. Your progress is saved on this device only.</p>
+      </header>
+
+      <div class="check-progress">
+        <div class="progress-copy">
+          <strong id="checkCount">0 of 6 done</strong>
+          <span id="checkStatus">Start with data that can receive SMS.</span>
+        </div>
+        <div class="progress-track" id="checkProgress" role="progressbar" aria-label="Checklist progress" aria-valuemin="0" aria-valuemax="6" aria-valuenow="0">
+          <span class="progress-fill" id="checkFill"></span>
+        </div>
+      </div>
+
+      <ul class="check-list" id="checkList"></ul>
+
+      <div class="check-footer">
+        <p class="check-done" id="checkDone" hidden><svg class="koko-mini" viewBox="0 0 220 220" aria-hidden="true"><use href="#koko"/></svg><span>All six done — you’re set. Enjoy Korea!</span></p>
+        <button class="btn-text" id="checkReset" type="button">Reset checklist</button>
+      </div>
+    </section>
+
+    <!-- ================= TAB 4 · SURVIVAL & TRANSIT ================= -->
+    <section class="panel" id="panel-survival" role="tabpanel" aria-labelledby="tab-survival" tabindex="-1" hidden>
+      <header class="panel-head">
+        <p class="eyebrow">Survival &amp; Transit</p>
+        <h1 class="panel-title">Airport mode, nearby essentials, medical help and the rules that matter.</h1>
+        <p class="lead">On the ground in Korea? Start with Airport Mode or Nearby Essentials. Everything opens free NAVER Map searches — no API keys, no accounts.</p>
+      </header>
+
+      <!-- AIRPORT MODE -->
+      <section class="feature" id="airport" aria-labelledby="airportTitle">
+        <div class="feature-head">
+          <div>
+            <p class="section-tag"><span aria-hidden="true">✈️</span> Airport Mode</p>
+            <h2 class="section-title" id="airportTitle">Landing at ICN or Gimpo? Find it in the right terminal.</h2>
+            <p class="section-lead">Currency exchange &amp; WOWPASS kiosks, SIM counters, AREX trains, buses, taxis, 24h stores and tax refunds — per terminal. Tap “Use my location” or pick a terminal.</p>
+          </div>
+          <button class="btn btn-primary" id="btnLocate" type="button"><span aria-hidden="true">📍</span> Use my location</button>
+        </div>
+        <p class="feature-status" id="airportStatus" role="status">Pick a terminal below, or tap “Use my location” when you land. Location is used only on this device.</p>
+        <div class="terminal-picker" id="terminalPicker" role="group" aria-label="Choose a terminal"></div>
+        <div class="airport-groups" id="airportGroups"></div>
+      </section>
+
+      <!-- NEARBY ESSENTIALS (GPS) -->
+      <section class="feature" id="nearby" aria-labelledby="nearbyTitle">
+        <div class="feature-head">
+          <div>
+            <p class="section-tag"><span aria-hidden="true">📍</span> Nearby Essentials (GPS)</p>
+            <h2 class="section-title" id="nearbyTitle">A restroom, pharmacy, hospital or convenience store — right around you.</h2>
+            <p class="section-lead">Tap “Use my location” once, and every button opens NAVER Map centred on you. Free, no API keys, works nationwide in Korea.</p>
+          </div>
+          <button class="btn btn-primary" id="btnNearbyLocate" type="button"><span aria-hidden="true">📍</span> Use my location</button>
+        </div>
+        <p class="feature-status" id="nearbyStatus" role="status">Tap “Use my location” to centre every search on you. If you prefer not to share location, the buttons still open NAVER Map around your current map area.</p>
+
+        <div class="nearby-grid" id="nearbyGrid"></div>
+
+        <!-- NEARBY RESTAURANTS: ratings & menu photos on NAVER Map + CatchTable for bookings -->
+        <div class="food-finder" id="foodFinder">
+          <a class="nearby-item nearby-food" id="nearbyFoodLink" href="https://map.naver.com/p/search/%EB%A7%9B%EC%A7%91" target="_blank" rel="noopener noreferrer" data-map-query="맛집">
+            <span class="nearby-icon" aria-hidden="true">🍽️</span>
+            <span class="nearby-text">
+              <span class="nearby-label">Nearby restaurants — ratings &amp; menus</span>
+              <span class="nearby-hint">맛집 · star ratings, reviews and menu photos on NAVER Map</span>
+            </span>
+            <span class="nearby-arrow" aria-hidden="true">↗</span>
+          </a>
+          <div class="food-finder-side">
+            <a class="mini-link" href="https://www.catchtable.net/" target="_blank" rel="noopener noreferrer">CatchTable Global — book &amp; waitlist <span aria-hidden="true">↗</span></a>
+            <button class="mini-link" type="button" data-goto-app="catchtable">CatchTable app guide <span aria-hidden="true">→</span></button>
+          </div>
+        </div>
+
+        <div class="quick-card-row">
+          <button class="btn btn-quick" id="btnRestroomCard" type="button">
+            <span class="quick-icon" aria-hidden="true">🚻</span>
+            <span class="quick-text">
+              <span class="quick-ko" lang="ko">실례지만 화장실이 어디예요?</span>
+              <span class="quick-en">“Excuse me, where is the restroom?” · tap to show big</span>
+            </span>
+          </button>
+        </div>
+        <p class="micro-note">Privacy: your location is read only when you tap the button, used on this device to centre links, and never sent to us or stored.</p>
+      </section>
+
+      <!-- KOREAN FOOD FAIR PRICE GUIDE -->
+      <section class="feature" id="food-prices" aria-labelledby="foodPricesTitle">
+        <p class="section-tag"><span aria-hidden="true">🍲</span> Korean Food Fair Price Guide</p>
+        <h2 class="section-title" id="foodPricesTitle">Know a fair price before you order.</h2>
+        <p class="section-lead">Typical 2026 prices in everyday Seoul restaurants and street stalls — so you can spot a tourist-trap markup at a glance.</p>
+        <div class="price-grid">
+          <div class="price-item">
+            <span class="price-icon" aria-hidden="true">🍲</span>
+            <div class="price-body">
+              <div class="price-top"><span class="price-name">Kimchi Jjigae <span class="price-ko" lang="ko">김치찌개</span></span><span class="price-tag">₩9,000–11,000</span></div>
+              <p>Kimchi stew with rice and side dishes.</p>
+            </div>
+          </div>
+          <div class="price-item">
+            <span class="price-icon" aria-hidden="true">🥓</span>
+            <div class="price-body">
+              <div class="price-top"><span class="price-name">Samgyeopsal <span class="price-ko" lang="ko">삼겹살</span></span><span class="price-tag">₩15,000–19,000 <small>/ portion</small></span></div>
+              <p>Grilled pork belly (about 200 g) — usually ordered per person and cooked at the table.</p>
+            </div>
+          </div>
+          <div class="price-item">
+            <span class="price-icon" aria-hidden="true">🍗</span>
+            <div class="price-body">
+              <div class="price-top"><span class="price-name">Korean Fried Chicken <span class="price-ko" lang="ko">치킨</span></span><span class="price-tag">₩20,000–24,000</span></div>
+              <p>A whole chicken, usually shared by 2–3 people.</p>
+            </div>
+          </div>
+          <div class="price-item">
+            <span class="price-icon" aria-hidden="true">🍚</span>
+            <div class="price-body">
+              <div class="price-top"><span class="price-name">Bibimbap <span class="price-ko" lang="ko">비빔밥</span></span><span class="price-tag">₩10,000–13,000</span></div>
+              <p>Rice bowl with vegetables and gochujang — mix it all together.</p>
+            </div>
+          </div>
+          <div class="price-item">
+            <span class="price-icon" aria-hidden="true">🌶️</span>
+            <div class="price-body">
+              <div class="price-top"><span class="price-name">Street Tteokbokki <span class="price-ko" lang="ko">떡볶이</span></span><span class="price-tag">₩4,000–6,000</span></div>
+              <p>Spicy rice cakes from a street stall or snack shop (분식).</p>
+            </div>
+          </div>
+          <div class="price-item">
+            <span class="price-icon" aria-hidden="true">☕</span>
+            <div class="price-body">
+              <div class="price-top"><span class="price-name">Americano <span class="price-ko" lang="ko">아메리카노</span></span><span class="price-tag">₩2,000–5,000</span></div>
+              <p>Takeaway around ₩2,000–3,000; with a café seat around ₩4,000–5,000.</p>
+            </div>
+          </div>
+        </div>
+        <p class="price-note">Prices are per portion unless noted. Tourist areas, hotel restaurants, delivery apps and late-night hours can cost more. Tipping is not expected. Ballpark ranges checked December 2026.</p>
+      </section>
+
+      <!-- EMERGENCY & HELP NUMBERS -->
+      <section class="feature" id="emergency-numbers" aria-labelledby="numbersTitle">
+        <p class="section-tag"><span aria-hidden="true">🚨</span> Emergency &amp; help numbers</p>
+        <h2 class="section-title" id="numbersTitle">Save these before you need them.</h2>
+        <p class="section-lead">Tap a number to call. 112 and 119 are free and work from any phone; an interpreter can join the line.</p>
+        <div class="number-grid">
+          <article class="number-card">
+            <div class="number-top"><span class="number-icon" aria-hidden="true">🚓</span><a class="number-dial" href="tel:112">112</a></div>
+            <h3>Police</h3>
+            <p>Crime, theft, assault or danger. Say your location — a landmark or subway exit number. An English interpreter can join; you can also report by text.</p>
+            <p class="number-meta">Free · 24/7</p>
+          </article>
+          <article class="number-card number-card-hot">
+            <div class="number-top"><span class="number-icon" aria-hidden="true">🚑</span><a class="number-dial" href="tel:119">119</a></div>
+            <h3>Fire &amp; Ambulance</h3>
+            <p>Fire, rescue or a medical emergency. Say “ambulance” and your location. English interpretation is available.</p>
+            <p class="number-meta">Free · 24/7</p>
+          </article>
+          <article class="number-card number-card-hot">
+            <div class="number-top"><span class="number-icon" aria-hidden="true">☎️</span><a class="number-dial" href="tel:1330">1330</a></div>
+            <h3>Korea Travel Hotline</h3>
+            <p>Free interpretation over the phone — hand your phone to a taxi driver or clinic staff. Travel info &amp; complaints too. From abroad: <a href="tel:+8221330">+82-2-1330</a>. Chat via 1330 Messenger on KakaoTalk, LINE or WhatsApp.</p>
+            <p class="number-meta">24/7 for Korean, English, Japanese &amp; Chinese · other languages 08:00–19:00 · local call rate</p>
+          </article>
+          <article class="number-card">
+            <div class="number-top"><span class="number-icon" aria-hidden="true">🩺</span><a class="number-dial" href="tel:1339">1339</a></div>
+            <h3>Medical advice (KDCA)</h3>
+            <p>24-hour medical advice and infectious-disease reports. For other languages you are connected through a three-way call with 1330. In an emergency, call 119.</p>
+            <p class="number-meta">Free · 24/7</p>
+          </article>
+          <article class="number-card">
+            <div class="number-top"><span class="number-icon" aria-hidden="true">🛂</span><a class="number-dial" href="tel:1345">1345</a></div>
+            <h3>Immigration Contact Center</h3>
+            <p>Visa, entry and stay questions in 20 languages. After 18:00: Korean, English and Chinese only.</p>
+            <p class="number-meta">Weekdays 09:00–22:00</p>
+          </article>
+          <article class="number-card">
+            <div class="number-top"><span class="number-icon" aria-hidden="true">🏙️</span><a class="number-dial" href="tel:120">120</a></div>
+            <h3>Dasan Call Center (Seoul)</h3>
+            <p>Seoul city services, transport and complaints. Press 9 for foreign languages.</p>
+            <p class="number-meta">Within Seoul · local call rate</p>
+          </article>
+        </div>
+      </section>
+
+      <!-- MEDICAL HELP & COSTS -->
+      <section class="feature" id="medical" aria-labelledby="medicalTitle">
+        <p class="section-tag"><span aria-hidden="true">🏥</span> Hospital, clinic &amp; costs</p>
+        <h2 class="section-title" id="medicalTitle">See a doctor without fear — and know what it costs.</h2>
+        <p class="section-lead">No Korean number is needed to walk into a clinic — bring your passport. For an emergency call <a href="tel:119">119</a> (ambulance, free) or <a href="tel:1339">1339</a> (24h medical advice). English help on <a href="tel:1330">1330</a>, 24/7.</p>
+
+        <div class="quick-card-row">
+          <button class="btn btn-quick" id="btnHospitalCard" type="button">
+            <span class="quick-icon" aria-hidden="true">🏥</span>
+            <span class="quick-text">
+              <span class="quick-ko" lang="ko">안녕하세요, 몸이 아파서 진료 받으러 왔습니다. 여권과 여행자 보험이 있습니다.</span>
+              <span class="quick-en">“I’m sick and need to see a doctor. I have my passport and travel insurance.” · tap to show big</span>
+            </span>
+          </button>
+        </div>
+
+        <div class="medical-help">
+          <div class="medical-help-item">
+            <span class="medical-help-icon" aria-hidden="true">🚑</span>
+            <div>
+              <strong>119 — Ambulance</strong>
+              <p>Free, 24/7. Say “ambulance” and your location (a landmark or subway exit). English interpretation is available.</p>
+            </div>
+          </div>
+          <div class="medical-help-item">
+            <span class="medical-help-icon" aria-hidden="true">☎️</span>
+            <div>
+              <strong>1330 — English medical help</strong>
+              <p>24/7 travel hotline: free phone interpretation with hospital or pharmacy staff — hand the phone over and 1330 translates.</p>
+            </div>
+          </div>
+          <div class="medical-help-item">
+            <span class="medical-help-icon" aria-hidden="true">🩺</span>
+            <div>
+              <strong>1339 — 24h medical advice</strong>
+              <p>Free health-line advice; other languages via a three-way call with 1330. Not for emergencies — call 119.</p>
+            </div>
+          </div>
+        </div>
+
+        <article class="cost-card" aria-labelledby="costTitle">
+          <header class="cost-head">
+            <div>
+              <h3 id="costTitle">Korea Medical Cost Guide</h3>
+              <p class="cost-sub">For tourists &amp; visitors without Korean health insurance (NHIS)</p>
+            </div>
+            <span class="cost-flag">Ballpark ranges</span>
+          </header>
+          <ul class="cost-list">
+            <li>
+              <span class="cost-icon" aria-hidden="true">🩺</span>
+              <div class="cost-body">
+                <div class="cost-top"><strong>Local clinic walk-in <span class="price-ko" lang="ko">동네 의원</span></strong><span class="cost-price">₩20,000–50,000 <small>≈ $15–$38</small></span></div>
+                <p>Basic consultation at the non-insured (비급여) rate — varies by clinic and any tests.</p>
+              </div>
+            </li>
+            <li>
+              <span class="cost-icon" aria-hidden="true">💊</span>
+              <div class="cost-body">
+                <div class="cost-top"><strong>Pharmacy prescription <span class="price-ko" lang="ko">약국 처방약</span></strong><span class="cost-price">₩5,000–20,000 <small>≈ $4–$15</small></span></div>
+                <p>Typical cost for a short course of prescribed medicine.</p>
+              </div>
+            </li>
+            <li>
+              <span class="cost-icon" aria-hidden="true">🏥</span>
+              <div class="cost-body">
+                <div class="cost-top"><strong>University hospital ER <span class="price-ko" lang="ko">대학병원 응급실</span></strong><span class="cost-price">₩150,000–400,000+ <small>≈ $110–$300+</small></span></div>
+                <p>Depends on X-rays, blood tests and treatment. Ask for an estimate at registration.</p>
+              </div>
+            </li>
+          </ul>
+          <div class="cost-tip">
+            <strong>🧾 Travel insurance tip</strong>
+            <p>Ask the clinic for <span class="price-ko" lang="ko">진료비 영수증</span> (receipt) and <span class="price-ko" lang="ko">진료비 세부내역서</span> (itemized statement) — insurers usually need both. Your passport is used to register at most clinics.</p>
+          </div>
+          <p class="cost-note">Typical ballpark ranges only — exact fees depend on the clinic, tests, medicine and treatment. Ask at reception for the non-insured (비급여) price before treatment. In an emergency, call 119 — don’t wait.</p>
+        </article>
+      </section>
+
+      <!-- TRANSIT: CLIMATE CARD VS T-MONEY -->
+      <section class="feature" id="transit" aria-labelledby="transitTitle">
+        <p class="section-tag"><span aria-hidden="true">🚇</span> Transit cheat sheet</p>
+        <h2 class="section-title" id="transitTitle">Climate Card or T-money — which one?</h2>
+        <p class="section-lead">Quick rule: riding 3+ times a day in Seoul → Climate Card short-term pass. Fewer rides, or heading outside Seoul → T-money.</p>
+        <div class="plans">
+          <article class="plan-card plan-a">
+            <header class="plan-head">
+              <h3>Climate Card <span>short-term pass</span></h3>
+              <span class="plan-badge">Unlimited · Seoul</span>
+            </header>
+            <p class="plan-price-tag">1 day ₩5,000 · 2 days ₩8,000 · 3 days ₩10,000 · 5 days ₩15,000 · 7 days ₩20,000</p>
+            <dl class="plan-rows">
+              <div class="plan-row"><dt>Best for</dt><dd>Staying in Seoul and riding the subway or bus several times a day. (5–7 day passes pay off at about 2 rides a day.)</dd></div>
+              <div class="plan-row"><dt>Covers</dt><dd>Seoul-area subway — including getting off at Incheon Airport T1/T2 — plus Seoul-licensed city, village, night and circular buses.</dd></div>
+              <div class="plan-row"><dt>Not covered</dt><dd>Sinbundang Line, GTX, stations outside Seoul, express/airport buses, taxis, Ddareungi bikes and Hangang Bus.</dd></div>
+              <div class="plan-row"><dt>Buy &amp; charge</dt><dd>New ticket machines on Lines 1–8 (foreign cards accepted since Mar 2026, ~3.7% fee) or convenience stores near stations. Add ₩3,000 for a new physical card. Charge day = Day 1 — no advance loading.</dd></div>
+              <div class="plan-row"><dt>Watch out</dt><dd>Register the card on the T-money Card &amp; Pay site to get a refund. If you exit outside the covered area you pay the full fare at the exit. The 30-day Climate Card ended 1 Oct 2026 (its replacement, Climate Pass, is for Seoul residents).</dd></div>
+            </dl>
+          </article>
+          <article class="plan-card plan-b">
+            <header class="plan-head">
+              <h3>T-money <span>pay as you go</span></h3>
+              <span class="plan-badge">Nationwide</span>
+            </header>
+            <p class="plan-price-tag">Card ≈ ₩3,000–5,000 · Subway base fare ₩1,550 · Seoul city bus ₩1,500</p>
+            <dl class="plan-rows">
+              <div class="plan-row"><dt>Best for</dt><dd>Few rides a day, trips outside Seoul, or paying taxis and convenience stores.</dd></div>
+              <div class="plan-row"><dt>Covers</dt><dd>Subways and buses nationwide, AREX all-stop trains, most taxis and many convenience stores.</dd></div>
+              <div class="plan-row"><dt>Transfers</dt><dd>Subway ↔ bus transfers within 30 minutes count as one ride — tap when you get on (and off buses).</dd></div>
+              <div class="plan-row"><dt>Top up</dt><dd>Cash at convenience stores and station machines. Refund leftover balance (≤ ₩50,000) where you bought it; larger balances only at T-money Town, Seoul Station.</dd></div>
+              <div class="plan-row"><dt>Watch out</dt><dd>A single-use ticket costs more (₩1,650 + ₩500 deposit refunded at the machine) and gives no transfer discount.</dd></div>
+            </dl>
+          </article>
+        </div>
+        <p class="plan-verdict"><strong>Good to know:</strong> WOWPASS has a built-in T-money balance (topped up separately from its payment balance). Fares checked Dec 2026: subway ₩1,550, Seoul city bus ₩1,500.</p>
+      </section>
+
+      <!-- TIPPING & TAX REFUNDS -->
+      <section class="feature" id="money-rules" aria-labelledby="moneyRulesTitle">
+        <p class="section-tag"><span aria-hidden="true">🧾</span> Tipping &amp; tax refunds</p>
+        <h2 class="section-title" id="moneyRulesTitle">No tipping. Get your VAT back at “Tax Free” shops.</h2>
+        <div class="rule-grid">
+          <article class="rule-card">
+            <h3><span aria-hidden="true">🚫</span> Tipping: not expected</h3>
+            <p>No tip is expected at restaurants, cafés, taxis or hotels. Menu prices include 10% VAT — the price you see is what you pay.</p>
+          </article>
+          <article class="rule-card">
+            <h3><span aria-hidden="true">🧾</span> Service charge: check the bill</h3>
+            <p>Some large hotels and upscale restaurants add a 10% service charge, printed on the bill. If it is there, don’t tip on top.</p>
+          </article>
+          <article class="rule-card">
+            <h3><span aria-hidden="true">💳</span> Paying</h3>
+            <p>Cards are accepted almost everywhere (including taxis). Keep a little cash for market stalls and card top-ups.</p>
+          </article>
+          <article class="rule-card rule-card-wide">
+            <h3><span aria-hidden="true">🛂</span> Tax refund in 4 steps</h3>
+            <ol class="rule-steps">
+              <li>Shop at a store with a <strong>“Tax Free”</strong> sign — spend ₩15,000 or more per purchase and show your passport.</li>
+              <li><strong>Instant refund</strong> at the register: under ₩1,000,000 per purchase, up to ₩5,000,000 total. Larger purchases → general refund at the airport.</li>
+              <li>Take the goods out of Korea within <strong>3 months</strong>. At the airport, scan your passport at a tax refund kiosk (and see customs if asked) <em>before</em> checking any bag holding refund items.</li>
+              <li>Collect at a staffed desk or 24h kiosk: <strong>T1 3F near Gate 28</strong> (desk 07:00–22:00) or <strong>T2 3F near Gate 253</strong> (desk 07:00–21:30).</li>
+            </ol>
+          </article>
+        </div>
+        <p class="price-note">Who qualifies: visitors staying 6 months or less. Workers in Korea, diplomats and opened/used goods don’t qualify; services (restaurant meals, massages) aren’t refundable. Refund operators deduct a fee, so you don’t get the full 10% back. Checked Dec 2026 (VisitKorea · Incheon Airport · Seoul City).</p>
+      </section>
+
+      <!-- FEEDBACK & UPDATE REQUESTS -->
+      <section class="feature feedback-card" id="feedback" aria-labelledby="feedbackTitle">
+        <p class="section-tag"><span aria-hidden="true">💬</span> Feedback &amp; Update Requests</p>
+        <h2 class="section-title" id="feedbackTitle">Something broken, out of date, or missing?</h2>
+        <p class="section-lead">Report a bug or broken link, tell us an app status changed, or request a feature. No account is needed and no personal details are asked for — submissions go through a privacy-safe link or a copyable summary.</p>
+
+        <div class="feedback-do-dont" aria-label="What K-Pass can and cannot do at $0">
+          <div class="feedback-dd feedback-dd-can">
+            <h3><span aria-hidden="true">✅</span> What K-Pass can do at $0</h3>
+            <ul>
+              <li>Offline Korean action cards, dictionary, romanization and device Korean voice</li>
+              <li>Curated app guides, checklists, NAVER Map links, fares &amp; tax-refund notes</li>
+              <li>Fix out-of-date app statuses, links, prices and rules when you tell us</li>
+            </ul>
+          </div>
+          <div class="feedback-dd feedback-dd-cant">
+            <h3><span aria-hidden="true">🚫</span> What K-Pass cannot do at $0</h3>
+            <ul>
+              <li><strong>Live cross-app screen overlay on iOS</strong> — iPhone does not let websites or other apps draw over other apps</li>
+              <li><strong>Scraped live restaurant prices &amp; menus</strong> — no free official API, and map/delivery apps block scraping</li>
+              <li><strong>Bookings, payments or third-party logins</strong> — no backend, no accounts; we link to the official app instead</li>
+            </ul>
+          </div>
+        </div>
+
+        <div class="feedback-cta-row">
+          <button class="btn btn-primary" type="button" data-open-feedback><span aria-hidden="true">💬</span> Open feedback &amp; update requests</button>
+          <span class="feedback-cta-hint">🐛 Bug / Broken Link · 📱 App Status Changed · ✨ Feature Request</span>
+        </div>
+        <p class="micro-note">The two “not at $0” items above are already listed in the form, so they don’t need a new request. Please don’t include your name, email, phone number, passport or booking details in a report.</p>
+      </section>
+
+      <!-- AD SLOT: bottom of the Survival tab. Hidden until enabled in config.js (see README → Monetization hooks). -->
+      <aside class="ad-slot" data-ad-slot="survival-bottom" aria-label="Sponsored" hidden></aside>
+    </section>
+
+  </main>
+
+  <footer class="site-footer">
+    <p class="footer-brand">K-Pass — Korea Travel Companion <span>· free · offline-ready · no account</span></p>
+    <p>Not affiliated with NAVER, Kakao Mobility, Woowa Brothers, WAD, Orange Square, KORAIL or Coupang. App status, fares, tax rules and medical cost ranges were checked in December 2026 and can change — confirm with the official source before you rely on them.</p>
+    <p>Your checklist, theme choice and last terminal choice are stored only in this browser. Location is used only when you tap “Use my location” and never leaves your device.</p>
+    <p class="footer-actions"><button class="footer-link" type="button" data-open-feedback><span aria-hidden="true">💬</span> Feedback &amp; Update Requests</button></p>
+  </footer>
+
+  <!-- Feedback & Update Requests modal (opened from the footer or Survival tab) -->
+  <div class="fb-modal" id="feedbackModal" role="dialog" aria-modal="true" aria-labelledby="feedbackModalTitle" hidden>
+    <div class="fb-backdrop" data-close-feedback></div>
+    <div class="fb-dialog" id="feedbackDialog" tabindex="-1">
+      <div class="fb-top">
+        <span class="fb-kicker">FEEDBACK &amp; UPDATE REQUESTS</span>
+        <button class="fb-close" id="feedbackClose" type="button" aria-label="Close feedback form">✕ <span>Close</span></button>
+      </div>
+      <div class="fb-scroll">
+        <h2 class="fb-title" id="feedbackModalTitle">💬 Feedback &amp; Update Requests</h2>
+        <p class="fb-lead">Pick a category, describe it in your own words, and send it without an account. Submissions may be public — please don’t include your name, email, phone number, passport or booking details.</p>
+
+        <fieldset class="fb-fieldset">
+          <legend class="fb-label">Category</legend>
+          <div class="fb-pills" id="feedbackPills" role="group" aria-label="Feedback category">
+            <button class="pill fb-pill is-on" type="button" data-feedback-category="bug" aria-pressed="true">🐛 Bug / Broken Link</button>
+            <button class="pill fb-pill" type="button" data-feedback-category="status" aria-pressed="false">📱 App Status Changed</button>
+            <button class="pill fb-pill" type="button" data-feedback-category="feature" aria-pressed="false">✨ Feature Request</button>
+          </div>
+        </fieldset>
+
+        <div class="fb-field">
+          <label class="fb-label" for="feedbackSection">Which app or section? <span>(optional)</span></label>
+          <input class="text-input" id="feedbackSection" type="text" autocomplete="off" maxlength="80" placeholder="e.g. Baemin · Airport Mode · Taxi card">
+        </div>
+
+        <div class="fb-field">
+          <label class="fb-label" for="feedbackMessage">What happened or what would you like? <span>(no personal details)</span></label>
+          <textarea class="text-input fb-textarea" id="feedbackMessage" rows="4" maxlength="1200" placeholder="What broke? Paste the link or name the section — e.g. “Airport Mode → T1 taxi stand link opens an error”."></textarea>
+        </div>
+
+        <div class="fb-limits" aria-labelledby="fbLimitsTitle">
+          <h3 id="fbLimitsTitle">🧭 What K-Pass can &amp; cannot do at $0</h3>
+          <p class="fb-limits-sub">Please read this first — it saves duplicate requests.</p>
+          <div class="fb-limits-cols">
+            <div class="fb-limit fb-limit-can">
+              <h4><span aria-hidden="true">✅</span> Supported at $0</h4>
+              <ul>
+                <li>Offline Korean action cards, dictionary, romanization &amp; device Korean voice</li>
+                <li>Curated app guides, checklists, airport/nearby NAVER Map links, fares &amp; tax-refund notes</li>
+                <li>Fixing out-of-date app statuses, links, prices and rules when you report them</li>
+              </ul>
+            </div>
+            <div class="fb-limit fb-limit-cant">
+              <h4><span aria-hidden="true">🚫</span> Not possible at $0 — please don’t request</h4>
+              <ul>
+                <li><strong>Live cross-app screen overlay on iOS</strong> — iPhones do not let a website or another app draw over other apps.</li>
+                <li><strong>Live or scraped restaurant prices, menus and reviews</strong> — no free official API, and map/delivery sites block scraping.</li>
+                <li><strong>In-app booking, payment or third-party logins</strong> — K-Pass has no backend, no accounts and no budget; we link to the official app instead.</li>
+              </ul>
+            </div>
+          </div>
+        </div>
+
+        <div class="fb-actions">
+          <button class="btn btn-primary" id="feedbackSend" type="button" hidden>Submit feedback ↗</button>
+          <button class="btn btn-secondary" id="feedbackCopy" type="button"><span aria-hidden="true">📋</span> Copy feedback summary</button>
+        </div>
+        <p class="fb-send-note" id="feedbackSendNote" role="status"></p>
+
+        <div class="fb-fallback" id="feedbackFallback" hidden>
+          <p class="fb-fallback-note" id="feedbackFallbackNote">Online sending isn’t set up yet (config.js → feedbackUrl). Copy your summary below and share it with us in the chat where you received K-Pass.</p>
+          <label class="fb-label" for="feedbackSummary">Copyable feedback summary</label>
+          <textarea class="text-input fb-textarea fb-summary" id="feedbackSummary" rows="6" readonly></textarea>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Fullscreen “show this screen” overlay -->
+  <div class="fs" id="fsOverlay" role="dialog" aria-modal="true" aria-labelledby="fsKo" hidden>
+    <div class="fs-top">
+      <span class="fs-kicker" id="fsKicker">SHOW THIS SCREEN</span>
+      <button class="fs-close" id="fsClose" type="button" aria-label="Close fullscreen card">✕ <span>Close</span></button>
+    </div>
+    <div class="fs-body">
+      <p class="fs-ko" id="fsKo" lang="ko"></p>
+      <p class="fs-pair" id="fsPair" hidden></p>
+      <p class="fs-ro" id="fsRo" lang="ko-Latn"></p>
+      <p class="fs-en" id="fsEn"></p>
+    </div>
+    <div class="fs-actions">
+      <button class="fs-btn fs-btn-primary" id="fsSpeak" type="button">🔊 Listen</button>
+      <button class="fs-btn" id="fsSlow" type="button">🐢 Study slow</button>
+      <button class="fs-btn" id="fsCopy" type="button">📋 Copy Korean</button>
+    </div>
+  </div>
+
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+</body>
+</html>

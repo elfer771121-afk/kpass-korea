@@ -1,0 +1,2555 @@
+/* ==========================================================================
+ * K-Pass — Korea Travel Companion
+ * Vanilla JS. No dependencies, no backend, no tracking. Works offline.
+ * ========================================================================== */
+(function () {
+  'use strict';
+
+  /* ------------------------------------------------------------------------
+   * 1. Tiny DOM helpers
+   * ---------------------------------------------------------------------- */
+  function $(selector, root) {
+    return (root || document).querySelector(selector);
+  }
+  function $$(selector, root) {
+    return Array.prototype.slice.call((root || document).querySelectorAll(selector));
+  }
+  function el(tag, attrs, children) {
+    var node = document.createElement(tag);
+    if (attrs) {
+      Object.keys(attrs).forEach(function (key) {
+        var val = attrs[key];
+        if (val === null || val === undefined || val === false) return;
+        if (key === 'class') node.className = val;
+        else if (key === 'text') node.textContent = val;
+        else if (key === 'dataset') {
+          Object.keys(val).forEach(function (k) { node.dataset[k] = val[k]; });
+        } else if (key.indexOf('on') === 0 && typeof val === 'function') {
+          node.addEventListener(key.slice(2), val);
+        } else if (val === true) node.setAttribute(key, '');
+        else node.setAttribute(key, val);
+      });
+    }
+    (children || []).forEach(function (child) {
+      if (child === null || child === undefined || child === false) return;
+      node.appendChild(typeof child === 'object' ? child : document.createTextNode(String(child)));
+    });
+    return node;
+  }
+  function clear(node) {
+    while (node && node.firstChild) node.removeChild(node.firstChild);
+    return node;
+  }
+
+  /* Safe localStorage (private mode / blocked storage never breaks the app) */
+  var storage = {
+    get: function (key, fallback) {
+      try {
+        var raw = window.localStorage.getItem(key);
+        return raw === null ? fallback : JSON.parse(raw);
+      } catch (e) { return fallback; }
+    },
+    set: function (key, value) {
+      try { window.localStorage.setItem(key, JSON.stringify(value)); } catch (e) { /* ignore */ }
+    },
+    remove: function (key) {
+      try { window.localStorage.removeItem(key); } catch (e) { /* ignore */ }
+    }
+  };
+
+  var KEYS = {
+    theme: 'kpass.theme.v1',
+    checklist: 'kpass.checklist.v1',
+    airport: 'kpass.airport.v1'
+  };
+
+  /* Toast */
+  var toastTimer = null;
+  function toast(message) {
+    var t = $('#toast');
+    if (!t) return;
+    t.textContent = message;
+    t.classList.add('show');
+    window.clearTimeout(toastTimer);
+    toastTimer = window.setTimeout(function () { t.classList.remove('show'); }, 2600);
+  }
+
+  /* ------------------------------------------------------------------------
+   * 2. Korean text helpers
+   * ---------------------------------------------------------------------- */
+  var HANGUL_START = 0xAC00;
+  var HANGUL_END = 0xD7A3;
+
+  function lastChar(word) {
+    var s = String(word || '').trim().replace(/[\s.,!?'"’”)\]}]+$/u, '');
+    return s ? s.charAt(s.length - 1) : '';
+  }
+  /* True when the word takes 으로 (has a final consonant, except ㄹ). */
+  function takesEuro(word) {
+    var ch = lastChar(word);
+    if (!ch) return false;
+    var code = ch.charCodeAt(0);
+    if (code >= HANGUL_START && code <= HANGUL_END) {
+      var jong = (code - HANGUL_START) % 28;
+      return jong !== 0 && jong !== 8; /* 8 = ㄹ → uses 로 */
+    }
+    if (/[0-9]/.test(ch)) return /[013678]/.test(ch); /* 영 일 삼 육 칠 팔 have batchim */
+    if (/[A-Za-z]/.test(ch)) return !/[aeiouywAEIOUYW]/.test(ch);
+    return false;
+  }
+  function koParticle(word) { return takesEuro(word) ? '으로' : '로'; }
+  function roParticle(word) { return takesEuro(word) ? 'euro' : 'ro'; }
+
+  /* ------------------------------------------------------------------------
+   * 3. Offline lexicon + localisation (English → Korean)
+   * ---------------------------------------------------------------------- */
+  var LEXICON = [
+    /* ---- Places: areas, stations, landmarks, hotels, useful spots (tag: place) ---- */
+    { tag: 'place', en: 'Myeongdong', short: 'Myeongdong', ko: '명동', ro: 'Myeongdong', aliases: ['Myeong-dong'] },
+    { tag: 'place', en: 'Myeongdong Station', short: 'Myeongdong Stn', ko: '명동역', ro: 'Myeongdong-yeok', aliases: ['Myeongdong Stn'] },
+    { tag: 'place', en: 'Myeongdong Cathedral', short: 'Myeongdong Cathedral', ko: '명동성당', ro: 'Myeongdong seongdang', aliases: [] },
+    { tag: 'place', en: 'Seoul Station', short: 'Seoul Station', ko: '서울역', ro: 'Seoul-yeok', aliases: ['Seoul Stn'] },
+    { tag: 'place', en: 'Hongdae', short: 'Hongdae', ko: '홍대입구', ro: 'Hongdae-ipgu', aliases: ['Hongdae area'] },
+    { tag: 'place', en: 'Hongik Univ. Station', short: 'Hongdae Stn', ko: '홍대입구역', ro: 'Hongdae-ipgu-yeok', aliases: ['Hongik Univ. Station', 'Hongik University Station', 'Hongik Univ', 'Hongdae Station', 'Hongdae Stn'] },
+    { tag: 'place', en: 'Gangnam Station', short: 'Gangnam', ko: '강남역', ro: 'Gangnam-yeok', aliases: ['Gangnam', 'Gangnam Stn'] },
+    { tag: 'place', en: 'Sinsa Station', short: 'Sinsa', ko: '신사역', ro: 'Sinsa-yeok', aliases: ['Sinsa', 'Sinsa Stn'] },
+    { tag: 'place', en: 'Garosu-gil', short: 'Garosu-gil', ko: '가로수길', ro: 'Garosu-gil', aliases: ['Garosugil'] },
+    { tag: 'place', en: 'Apgujeong Station', short: 'Apgujeong', ko: '압구정역', ro: 'Apgujeong-yeok', aliases: ['Apgujeong', 'Apgujeong Stn'] },
+    { tag: 'place', en: 'Seongsu Station', short: 'Seongsu', ko: '성수역', ro: 'Seongsu-yeok', aliases: ['Seongsu', 'Seongsu Stn'] },
+    { tag: 'place', en: 'Yeonnam-dong', short: 'Yeonnam-dong', ko: '연남동', ro: 'Yeonnam-dong', aliases: ['Yeonnam'] },
+    { tag: 'place', en: 'Itaewon Station', short: 'Itaewon', ko: '이태원역', ro: 'Itaewon-yeok', aliases: ['Itaewon', 'Itaewon Stn'] },
+    { tag: 'place', en: 'Noksapyeong Station', short: 'Noksapyeong', ko: '녹사평역', ro: 'Noksapyeong-yeok', aliases: ['Noksapyeong'] },
+    { tag: 'place', en: 'Hangangjin Station', short: 'Hangangjin', ko: '한강진역', ro: 'Hangangjin-yeok', aliases: ['Hangangjin'] },
+    { tag: 'place', en: 'City Hall Station', short: 'City Hall', ko: '시청역', ro: 'Sicheong-yeok', aliases: ['City Hall', 'City Hall Stn'] },
+    { tag: 'place', en: 'Gwanghwamun Station', short: 'Gwanghwamun', ko: '광화문역', ro: 'Gwanghwamun-yeok', aliases: ['Gwanghwamun', 'Gwanghwamun Stn'] },
+    { tag: 'place', en: 'Gyeongbokgung Palace', short: 'Gyeongbokgung', ko: '경복궁', ro: 'Gyeongbokgung', aliases: ['Gyeongbokgung', 'Gyeongbokgung Palace'] },
+    { tag: 'place', en: 'Gyeongbokgung Station', short: 'Gyeongbokgung Stn', ko: '경복궁역', ro: 'Gyeongbokgung-yeok', aliases: ['Gyeongbokgung Station', 'Gyeongbokgung Stn'] },
+    { tag: 'place', en: 'Anguk Station', short: 'Anguk (Insadong)', ko: '안국역', ro: 'Anguk-yeok', aliases: ['Anguk', 'Anguk Stn'] },
+    { tag: 'place', en: 'Insadong', short: 'Insadong', ko: '인사동', ro: 'Insadong', aliases: ['Insa-dong'] },
+    { tag: 'place', en: 'Bukchon Hanok Village', short: 'Bukchon', ko: '북촌한옥마을', ro: 'Bukchon hanok maeul', aliases: ['Bukchon', 'Bukchon Hanok Village', 'Bukchon Village'] },
+    { tag: 'place', en: 'Changdeokgung Palace', short: 'Changdeokgung', ko: '창덕궁', ro: 'Changdeokgung', aliases: ['Changdeokgung', 'Changdeokgung Palace'] },
+    { tag: 'place', en: 'Deoksugung Palace', short: 'Deoksugung', ko: '덕수궁', ro: 'Deoksugung', aliases: ['Deoksugung', 'Deoksugung Palace'] },
+    { tag: 'place', en: 'Dongdaemun Design Plaza (DDP)', short: 'DDP', ko: '동대문디자인플라자', ro: 'Dongdaemun dijain peullaja', aliases: ['DDP', 'Dongdaemun Design Plaza'] },
+    { tag: 'place', en: 'Dongdaemun Station', short: 'Dongdaemun', ko: '동대문역', ro: 'Dongdaemun-yeok', aliases: ['Dongdaemun', 'Dongdaemun Station', 'Dongdaemun Stn'] },
+    { tag: 'place', en: 'Gwangjang Market', short: 'Gwangjang Market', ko: '광장시장', ro: 'Gwangjang sijang', aliases: ['Gwangjang', 'Gwangjang Market'] },
+    { tag: 'place', en: 'Namdaemun Market', short: 'Namdaemun Market', ko: '남대문시장', ro: 'Namdaemun sijang', aliases: ['Namdaemun', 'Namdaemun Market'] },
+    { tag: 'place', en: 'N Seoul Tower', short: 'N Seoul Tower', ko: '남산서울타워', ro: 'Namsan Seoul Tawo', aliases: ['Namsan Seoul Tower', 'Namsan Tower', 'N Seoul Tower'] },
+    { tag: 'place', en: 'Jamsil Station', short: 'Jamsil', ko: '잠실역', ro: 'Jamsil-yeok', aliases: ['Jamsil', 'Jamsil Station', 'Jamsil Stn'] },
+    { tag: 'place', en: 'Lotte World', short: 'Lotte World', ko: '롯데월드', ro: 'Lotte Woldeu', aliases: ['Lotte World Adventure'] },
+    { tag: 'place', en: 'Lotte World Tower', short: 'Lotte World Tower', ko: '롯데월드타워', ro: 'Lotte Woldeu Tawo', aliases: [] },
+    { tag: 'place', en: 'COEX', short: 'COEX', ko: '코엑스', ro: 'Koseukseu', aliases: ['COEX', 'Samseong Station', 'Samseong', 'Samseong Stn'] },
+    { tag: 'place', en: 'Starfield Library', short: 'Starfield Library', ko: '별마당 도서관', ro: 'Byeolmajang doseogwan', aliases: [] },
+    { tag: 'place', en: 'Banpo Hangang Park', short: 'Banpo Hangang Park', ko: '반포한강공원', ro: 'Banpo Hangang gongwon', aliases: ['Banpo Hangang Park', 'Banpo Park'] },
+    { tag: 'place', en: 'Yeouido Hangang Park', short: 'Yeouido Hangang Park', ko: '여의도한강공원', ro: 'Yeouido Hangang gongwon', aliases: ['Yeouido Hangang Park', 'Yeouido Park'] },
+    { tag: 'place', en: 'Yeouido Station', short: 'Yeouido', ko: '여의도역', ro: 'Yeouido-yeok', aliases: ['Yeouido', 'Yeouido Stn'] },
+    { tag: 'place', en: 'Sinchon Station', short: 'Sinchon', ko: '신촌역', ro: 'Sinchon-yeok', aliases: ['Sinchon', 'Sinchon Stn'] },
+    { tag: 'place', en: 'Ewha Womans Univ. Station', short: 'Ewha Univ.', ko: '이대역', ro: 'Idae-yeok', aliases: ['Ewha', 'Ewha Womans University', 'Ewha Womans Univ. Station', 'Ewha Station', 'Idae'] },
+    { tag: 'place', en: 'Hyehwa Station', short: 'Hyehwa', ko: '혜화역', ro: 'Hyehwa-yeok', aliases: ['Hyehwa', 'Hyehwa Stn'] },
+    { tag: 'place', en: 'Chungmuro Station', short: 'Chungmuro', ko: '충무로역', ro: 'Chungmuro-yeok', aliases: ['Chungmuro', 'Chungmuro Stn'] },
+    { tag: 'place', en: 'Jongno 3-ga Station', short: 'Jongno 3-ga', ko: '종로3가역', ro: 'Jongno samga-yeok', aliases: ['Jongno 3-ga', 'Jongno 3-ga Station', 'Jongno 3ga', 'Jongno 3-ga Stn'] },
+    { tag: 'place', en: 'Yongsan Station', short: 'Yongsan', ko: '용산역', ro: 'Yongsan-yeok', aliases: ['Yongsan', 'Yongsan Station', 'Yongsan Stn'] },
+    { tag: 'place', en: 'Suseo Station', short: 'Suseo', ko: '수서역', ro: 'Suseo-yeok', aliases: ['Suseo', 'Suseo Station', 'Suseo Stn'] },
+    { tag: 'place', en: 'Express Bus Terminal', short: 'Express Bus Terminal', ko: '고속터미널역', ro: 'Gosok teomineol-yeok', aliases: ['Express Bus Terminal Station', 'Gosok Terminal'] },
+    { tag: 'place', en: 'Konkuk Univ. Station', short: 'Konkuk Univ.', ko: '건대입구역', ro: 'Geondae-ipgu-yeok', aliases: ['Konkuk Univ. Station', 'Konkuk University Station', 'Konkuk University', 'Konkuk Univ', 'Kondae'] },
+    { tag: 'place', en: 'Incheon Airport', short: 'Incheon Airport', ko: '인천공항', ro: 'Incheon-gonghang', aliases: ['Incheon Intl Airport', 'Incheon International Airport', 'ICN'] },
+    { tag: 'place', en: 'Incheon Airport T1/T2', short: 'Incheon T1/T2', ko: '인천공항 1·2터미널', ro: 'Incheon-gonghang 1·2 teomineol', aliases: ['Incheon Airport T1/T2', 'Incheon Airport T1 & T2', 'Incheon Airport T1 and T2', 'Incheon Airport both terminals', 'Incheon Airport 1·2'] },
+    { tag: 'place', en: 'Incheon Airport T1', short: 'Incheon T1', ko: '인천공항 1터미널', ro: 'Incheon-gonghang 1-teomineol', aliases: ['Incheon Airport Terminal 1', 'Incheon Intl Airport T1', 'Incheon Intl Airport Terminal 1', 'ICN T1', 'Incheon Airport 1'] },
+    { tag: 'place', en: 'Incheon Airport T2', short: 'Incheon T2', ko: '인천공항 2터미널', ro: 'Incheon-gonghang 2-teomineol', aliases: ['Incheon Airport Terminal 2', 'Incheon Intl Airport T2', 'Incheon Intl Airport Terminal 2', 'ICN T2', 'Incheon Airport 2'] },
+    { tag: 'place', en: 'Gimpo Airport', short: 'Gimpo Airport', ko: '김포공항', ro: 'Gimpogonghang', aliases: ['Gimpo Intl Airport', 'Gimpo International Airport', 'GMP'] },
+    { tag: 'place', en: 'Gimpo Airport Station', short: 'Gimpo Airport Stn', ko: '김포공항역', ro: 'Gimpogonghang-yeok', aliases: ['Gimpo Airport Stn'] },
+    { tag: 'place', en: 'Busan Station', short: 'Busan Station', ko: '부산역', ro: 'Busan-yeok', aliases: ['Busan', 'Busan Station', 'Busan Stn'] },
+    { tag: 'place', en: 'Haeundae Beach', short: 'Haeundae Beach', ko: '해운대해수욕장', ro: 'Haeundae haesuyokjang', aliases: ['Haeundae', 'Haeundae Beach'] },
+    { tag: 'place', en: 'Gwangalli Beach', short: 'Gwangalli Beach', ko: '광안리해수욕장', ro: 'Gwangalli haesuyokjang', aliases: ['Gwangalli', 'Gwangalli Beach'] },
+    { tag: 'place', en: 'Gamcheon Culture Village', short: 'Gamcheon Village', ko: '감천문화마을', ro: 'Gamcheon munhwa maeul', aliases: ['Gamcheon', 'Gamcheon Culture Village'] },
+    { tag: 'place', en: 'Jeju Airport', short: 'Jeju Airport', ko: '제주공항', ro: 'Jeju gonghang', aliases: ['Jeju Airport', 'Jeju International Airport', 'Jeju Intl Airport'] },
+    { tag: 'place', en: 'Everland', short: 'Everland', ko: '에버랜드', ro: 'Ebeoraendeu', aliases: [] },
+
+    /* ---- Popular hotels (tag: place) ---- */
+    { tag: 'place', en: 'L7 Myeongdong', short: 'L7 Myeongdong', ko: 'L7 명동', ro: 'L7 Myeongdong', aliases: ['L7 Myeongdong', 'L7 Hotel Myeongdong', 'L7'] },
+    { tag: 'place', en: 'Nine Tree Hotel Myeongdong', short: 'Nine Tree Myeongdong', ko: '나인트리 호텔 명동', ro: 'Nainteuri hotel Myeongdong', aliases: ['Nine Tree Hotel Myeongdong', 'Nine Tree Myeongdong', 'Nine Tree Hotel'] },
+    { tag: 'place', en: 'Hotel Skypark Myeongdong', short: 'Skypark Myeongdong', ko: '호텔 스카이파크 명동', ro: 'Hotel Seukaipakeu Myeongdong', aliases: ['Hotel Skypark Myeongdong', 'Skypark Myeongdong', 'Skypark Hotel'] },
+    { tag: 'place', en: 'Ibis Ambassador Seoul Myeongdong', short: 'Ibis Myeongdong', ko: '이비스 앰배서더 서울 명동', ro: 'Ibiseu Ambaeseodeo Seoul Myeongdong', aliases: ['Ibis Ambassador Seoul Myeongdong', 'Ibis Myeongdong', 'Ibis Ambassador Myeongdong', 'Ibis Hotel Myeongdong'] },
+    { tag: 'place', en: 'Lotte Hotel Seoul', short: 'Lotte Hotel Seoul', ko: '롯데호텔 서울', ro: 'Lotte Hotel Seoul', aliases: ['Lotte Hotel Seoul', 'Lotte Hotel'] },
+    { tag: 'place', en: 'The Shilla Seoul', short: 'The Shilla Seoul', ko: '호텔 신라 서울', ro: 'Hotel Silla Seoul', aliases: ['The Shilla Seoul', 'Shilla Seoul', 'Hotel Shilla Seoul', 'Shilla Hotel'] },
+    { tag: 'place', en: 'Josun Palace Seoul Gangnam', short: 'Josun Palace', ko: '조선 팰리스 서울 강남', ro: 'Joseon Paelliseu Seoul Gangnam', aliases: ['Josun Palace Seoul Gangnam', 'Josun Palace'] },
+    { tag: 'place', en: 'Signiel Seoul', short: 'Signiel Seoul', ko: '시그니엘 서울', ro: 'Signiel Seoul', aliases: ['Signiel Seoul', 'Signiel'] },
+    { tag: 'place', en: 'Park Hyatt Seoul', short: 'Park Hyatt Seoul', ko: '파크 하얏트 서울', ro: 'Park Hyatt Seoul', aliases: ['Park Hyatt Seoul'] },
+    { tag: 'place', en: 'Four Seasons Hotel Seoul', short: 'Four Seasons Seoul', ko: '포시즌스 호텔 서울', ro: 'Posionseu Hotel Seoul', aliases: ['Four Seasons Hotel Seoul', 'Four Seasons Seoul'] },
+    { tag: 'place', en: 'Fairmont Ambassador Seoul', short: 'Fairmont Seoul', ko: '페어몬트 앰배서더 서울', ro: 'Peomonteu Ambaeseodeo Seoul', aliases: ['Fairmont Ambassador Seoul', 'Fairmont Seoul'] },
+    { tag: 'place', en: 'The Plaza Hotel Seoul', short: 'The Plaza Seoul', ko: '더 플라자 호텔 서울', ro: 'Deo Peullaja Hotel Seoul', aliases: ['The Plaza Hotel Seoul', 'Plaza Hotel Seoul'] },
+
+    /* ---- Everyday words (tag: place) ---- */
+    { tag: 'place', en: 'Restroom', short: 'Restroom', ko: '화장실', ro: 'hwajangsil', aliases: ['Toilet', 'Bathroom', 'Public restroom', 'Public toilet'] },
+    { tag: 'place', en: 'Convenience store', short: 'Convenience store', ko: '편의점', ro: 'pyeonuijeom', aliases: ['CVS', '24h convenience store'] },
+    { tag: 'place', en: 'Pharmacy', short: 'Pharmacy', ko: '약국', ro: 'yakguk', aliases: ['Drugstore'] },
+    { tag: 'place', en: 'Subway station', short: 'Subway station', ko: '지하철역', ro: 'jihacheol-yeok', aliases: ['Subway', 'Metro station'] },
+    { tag: 'place', en: 'Taxi stand', short: 'Taxi stand', ko: '택시 승강장', ro: 'taeksi seunggangjang', aliases: ['Taxi rank'] },
+    { tag: 'place', en: 'Bus stop', short: 'Bus stop', ko: '버스 정류장', ro: 'beoseu jeongnyujang', aliases: [] },
+    { tag: 'place', en: 'ATM', short: 'ATM', ko: '현금인출기', ro: 'hyeongeum inchoolgi', aliases: ['Cash machine'] },
+    { tag: 'place', en: 'Luggage locker', short: 'Luggage locker', ko: '물품보관함', ro: 'mulpum bogwanham', aliases: ['Locker'] },
+
+    /* ---- Dishes & drinks (tag: dish) ---- */
+    { tag: 'dish', en: 'Bibimbap', ko: '비빔밥', ro: 'bibimbap', aliases: [] },
+    { tag: 'dish', en: 'Kimchi Jjigae', short: 'Kimchi Jjigae', ko: '김치찌개', ro: 'gimchi-jjigae', aliases: ['Kimchi stew', 'Kimchi-jjigae'] },
+    { tag: 'dish', en: 'Bulgogi', ko: '불고기', ro: 'bulgogi', aliases: [] },
+    { tag: 'dish', en: 'Samgyeopsal', short: 'Samgyeopsal', ko: '삼겹살', ro: 'samgyeopsal', aliases: ['Samgyeopsal', 'Grilled pork belly', 'Pork belly'] },
+    { tag: 'dish', en: 'Korean Fried Chicken', short: 'Fried chicken', ko: '치킨', ro: 'chikin', aliases: ['Fried chicken', 'Korean fried chicken', 'Chicken'] },
+    { tag: 'dish', en: 'Tteokbokki', ko: '떡볶이', ro: 'tteokbokki', aliases: [] },
+    { tag: 'dish', en: 'Japchae', ko: '잡채', ro: 'japchae', aliases: [] },
+    { tag: 'dish', en: 'Naengmyeon (cold noodles)', short: 'Naengmyeon', ko: '냉면', ro: 'naengmyeon', aliases: ['Naengmyeon', 'Cold noodles', 'Cold noodle'] },
+    { tag: 'dish', en: 'Galbi (beef ribs)', short: 'Galbi', ko: '갈비', ro: 'galbi', aliases: ['Galbi', 'Beef ribs'] },
+    { tag: 'dish', en: 'Doenjang Jjigae', short: 'Doenjang Jjigae', ko: '된장찌개', ro: 'doenjang-jjigae', aliases: ['Doenjang stew'] },
+    { tag: 'dish', en: 'Sundubu Jjigae', short: 'Sundubu Jjigae', ko: '순두부찌개', ro: 'sundubu-jjigae', aliases: ['Soft tofu stew'] },
+    { tag: 'dish', en: 'Budae Jjigae', short: 'Budae Jjigae', ko: '부대찌개', ro: 'budae-jjigae', aliases: ['Army stew'] },
+    { tag: 'dish', en: 'Samgyetang', short: 'Samgyetang', ko: '삼계탕', ro: 'samgyetang', aliases: ['Ginseng chicken soup'] },
+    { tag: 'dish', en: 'Kimbap', short: 'Kimbap', ko: '김밥', ro: 'gimbap', aliases: ['Gimbap', 'Seaweed rice roll'] },
+    { tag: 'dish', en: 'Mandu', short: 'Mandu', ko: '만두', ro: 'mandu', aliases: ['Dumplings', 'Dumpling'] },
+    { tag: 'dish', en: 'Pajeon', short: 'Pajeon', ko: '파전', ro: 'pajeon', aliases: ['Haemul pajeon', 'Seafood pancake', 'Korean pancake'] },
+    { tag: 'dish', en: 'Bossam', short: 'Bossam', ko: '보쌈', ro: 'bossam', aliases: [] },
+    { tag: 'dish', en: 'Jokbal', short: 'Jokbal', ko: '족발', ro: 'jokbal', aliases: [] },
+    { tag: 'dish', en: 'Ramyeon (instant noodles)', short: 'Ramyeon', ko: '라면', ro: 'ramyeon', aliases: ['Ramen', 'Ramyeon', 'Instant noodles'] },
+    { tag: 'dish', en: 'Bingsu', short: 'Bingsu', ko: '빙수', ro: 'bingsu', aliases: ['Shaved ice'] },
+    { tag: 'dish', en: 'Hotteok', short: 'Hotteok', ko: '호떡', ro: 'hotteok', aliases: [] },
+    { tag: 'dish', en: 'Kimchi', ko: '김치', ro: 'gimchi', aliases: [] },
+    { tag: 'dish', en: 'Soju', ko: '소주', ro: 'soju', aliases: [] },
+    { tag: 'dish', en: 'Makgeolli', ko: '막걸리', ro: 'makgeolli', aliases: ['Rice wine'] },
+    { tag: 'dish', en: 'Americano', ko: '아메리카노', ro: 'amerikano', aliases: [] },
+    { tag: 'dish', en: 'Iced Americano', ko: '아이스 아메리카노', ro: 'aiseu amerikano', aliases: ['Ice Americano'] },
+    { tag: 'dish', en: 'Banana milk', ko: '바나나맛 우유', ro: 'bananamat uyu', aliases: [] },
+
+    /* ---- Shopping items (tag: shop) ---- */
+    { tag: 'shop', en: 'Cosmetics', ko: '화장품', ro: 'hwajangpum', aliases: ['Makeup'] },
+    { tag: 'shop', en: 'Skincare', ko: '스킨케어', ro: 'seukinkeeo', aliases: ['Skin care'] },
+    { tag: 'shop', en: 'Olive Young', ko: '올리브영', ro: 'Ollibeu-yeong', aliases: ['Oliveyoung'] },
+    { tag: 'shop', en: 'Daiso', ko: '다이소', ro: 'Daiso', aliases: [] },
+    { tag: 'shop', en: 'Clothes', ko: '옷', ro: 'ot', aliases: ['Clothing'] },
+    { tag: 'shop', en: 'Shoes', ko: '신발', ro: 'sinbal', aliases: [] },
+    { tag: 'shop', en: 'K-beauty', ko: '케이뷰티', ro: 'Keibyuti', aliases: ['Kbeauty'] },
+    { tag: 'shop', en: 'Ginseng', ko: '홍삼', ro: 'hongsam', aliases: ['Red ginseng'] },
+    { tag: 'shop', en: 'K-pop merch', ko: '케이팝 굿즈', ro: 'Keipap gutjeu', aliases: ['Kpop merch', 'K-pop goods', 'Kpop goods'] },
+    { tag: 'shop', en: 'Perfume', ko: '향수', ro: 'hyangsu', aliases: [] },
+    { tag: 'shop', en: 'Souvenirs', ko: '기념품', ro: 'ginyeompum', aliases: ['Souvenir'] },
+    { tag: 'shop', en: 'Snacks', ko: '과자', ro: 'gwaja', aliases: [] },
+
+    /* ---- Symptoms (tag: symptom) ---- */
+    { tag: 'symptom', en: 'Fever', ko: '열이 나요', ro: 'yeori nayo', aliases: ['High temperature'] },
+    { tag: 'symptom', en: 'Sore throat', ko: '목이 아파요', ro: 'mogi apayo', aliases: [] },
+    { tag: 'symptom', en: 'Cough', ko: '기침이 나요', ro: 'gichimi nayo', aliases: [] },
+    { tag: 'symptom', en: 'Headache', ko: '두통이 있어요', ro: 'dutongi isseoyo', aliases: [] },
+    { tag: 'symptom', en: 'Stomach ache', ko: '복통이 있어요', ro: 'boktongi isseoyo', aliases: ['Stomachache', 'Upset stomach', 'Abdominal pain'] },
+    { tag: 'symptom', en: 'Diarrhea', ko: '설사해요', ro: 'seolsahaeyo', aliases: ['Diarrhoea'] },
+    { tag: 'symptom', en: 'Runny nose', ko: '콧물이 나요', ro: 'konmuri nayo', aliases: [] },
+    { tag: 'symptom', en: 'Allergy', ko: '알레르기 증상이 있어요', ro: 'allereugi jeungsangi isseoyo', aliases: ['Allergic reaction'] },
+    { tag: 'symptom', en: 'Toothache', ko: '이가 아파요', ro: 'iga apayo', aliases: [] },
+    { tag: 'symptom', en: 'Hangover', ko: '숙취가 있어요', ro: 'sukchwiga isseoyo', aliases: [] },
+    { tag: 'symptom', en: 'Dizziness', ko: '어지러워요', ro: 'eojireowoyo', aliases: ['Dizzy'] },
+    { tag: 'symptom', en: 'Nausea', ko: '메스꺼워요', ro: 'meseukkeowoyo', aliases: ['Feeling sick'] },
+
+    /* ---- Emergency phrases (tag: emergency) ---- */
+    { tag: 'emergency', en: 'Call an ambulance', ko: '도와주세요! 119 불러주세요!', ro: 'Dowaijuseyo! 119 bulleo juseyo!', aliases: ['Ambulance'] },
+    { tag: 'emergency', en: 'Call the police', ko: '경찰을 불러주세요!', ro: 'Gyeongchareul bulleo juseyo!', aliases: ['Police'] },
+    { tag: 'emergency', en: 'Where is the nearest hospital?', short: 'Nearest hospital', ko: '가장 가까운 병원이 어디예요?', ro: 'Gajang gakkaun byeongwoni eodiyeyo?', aliases: ['Nearest hospital', 'Hospital'] },
+    { tag: 'emergency', en: "I'm lost", ko: '길을 잃었어요. 도와주세요.', ro: 'Gireul ireosseoyo. Dowaijuseyo.', aliases: ['Lost'] },
+    { tag: 'emergency', en: 'Do you speak English?', ko: '영어 할 수 있는 분 계세요?', ro: 'Yeongeo hal su inneun bun gyeseyo?', aliases: ['English speaker'] },
+    { tag: 'emergency', en: "I'm sick / injured", ko: '아파요. 도와주세요.', ro: 'Apayo. Dowaijuseyo.', aliases: ["I'm sick", "I'm injured", 'Injured', 'Sick'] },
+    { tag: 'emergency', en: 'Where is a pharmacy?', ko: '약국이 어디예요?', ro: 'Yakgugi eodiyeyo?', aliases: ['Where is a pharmacy'] },
+    { tag: 'emergency', en: 'Help me!', ko: '도와주세요!', ro: 'Dowaijuseyo!', aliases: ['Help'] }
+  ];
+
+  function normKey(s) {
+    return String(s || '').toLowerCase().replace(/[’']/g, '').replace(/[^0-9a-z\uAC00-\uD7A3]+/g, ' ').trim();
+  }
+  function escapeRegExp(s) { return s.replace(/[.*+?^${}()|[\]\\]/g, '\\$&'); }
+
+  var EXACT_INDEX = new Map();
+  var PARTIAL_KEYS = [];
+  (function buildLexiconIndex() {
+    var seenPartial = new Set();
+    LEXICON.forEach(function (entry) {
+      var keys = [entry.en, entry.ko].concat(entry.aliases || []);
+      keys.forEach(function (k) {
+        var nk = normKey(k);
+        if (!nk) return;
+        if (!EXACT_INDEX.has(nk)) EXACT_INDEX.set(nk, entry);
+        if (/^[a-z0-9 ]+$/.test(nk) && nk.length >= 3) {
+          var sig = nk + '|' + entry.ko;
+          if (!seenPartial.has(sig)) {
+            seenPartial.add(sig);
+            PARTIAL_KEYS.push({ key: nk, entry: entry });
+          }
+        }
+      });
+    });
+    PARTIAL_KEYS.sort(function (a, b) { return b.key.length - a.key.length; });
+  })();
+
+  function keyRegex(key) {
+    var body = key.split(' ').map(escapeRegExp).join('[\\s\\-\\/&]+');
+    return new RegExp('(^|[^0-9A-Za-z\uAC00-\uD7A3])(' + body + ')(?=$|[^0-9A-Za-z\uAC00-\uD7A3])', 'gi');
+  }
+  function cleanKo(s) {
+    return s.replace(/[ \t]{2,}/g, ' ').replace(/\s+([,.!?])/g, '$1').trim();
+  }
+  function cleanRo(s) {
+    return s.replace(/[ \t]{2,}/g, ' ').replace(/\s+([,.!?])/g, '$1').trim();
+  }
+
+  var EXIT_TAIL = /^(.*?)(?:\s+station|\s+stn\.?)?\s*[,\s]*exit\s*#?\s*(\d{1,2})\s*$/i;
+  var EXIT_HEAD = /^exit\s*#?\s*(\d{1,2})\s*[,\s]+(.+)$/i;
+
+  /* Approximate Revised-Romanization-style transliteration for Korean typed by hand.
+     A study hint only — Latin letters, digits and punctuation pass through unchanged. */
+  var ROM_INITIAL = ['g', 'kk', 'n', 'd', 'tt', 'r', 'm', 'b', 'pp', 's', 'ss', '', 'j', 'jj', 'ch', 'k', 't', 'p', 'h'];
+  var ROM_MEDIAL = ['a', 'ae', 'ya', 'yae', 'eo', 'e', 'yeo', 'ye', 'o', 'wa', 'wae', 'oe', 'yo', 'u', 'wo', 'we', 'wi', 'yu', 'eu', 'ui', 'i'];
+  var ROM_FINAL = ['', 'k', 'kk', 'ks', 'n', 'nj', 'nh', 't', 'l', 'lk', 'lm', 'lb', 'ls', 'lt', 'lp', 'lh', 'm', 'p', 'ps', 't', 't', 'ng', 't', 't', 'k', 't', 'p', 't'];
+  function romanizeHangul(text) {
+    var out = '';
+    for (var i = 0; i < text.length; i++) {
+      var ch = text.charCodeAt(i);
+      if (ch >= 0xAC00 && ch <= 0xD7A3) {
+        var idx = ch - 0xAC00;
+        var initial = Math.floor(idx / 588);
+        var medial = Math.floor((idx % 588) / 28);
+        var finalIdx = idx % 28;
+        out += ROM_INITIAL[initial] + ROM_MEDIAL[medial] + ROM_FINAL[finalIdx];
+      } else {
+        out += text.charAt(i);
+      }
+    }
+    return out.replace(/\s+/g, ' ').trim();
+  }
+
+  function localize(rawInput) {
+    var raw = String(rawInput || '').trim();
+    if (!raw) return { ko: '', ro: '', en: '', kind: 'empty', matched: false };
+
+    /* Already Korean: use as typed, with an approximate pronunciation hint */
+    if (/[\uAC00-\uD7A3]/.test(raw)) {
+      return { ko: raw, ro: romanizeHangul(raw), en: '', kind: 'korean', matched: true };
+    }
+
+    /* "Myeongdong Station Exit 6" / "Exit 6, Myeongdong Station" */
+    var m = EXIT_TAIL.exec(raw) || EXIT_HEAD.exec(raw);
+    if (m) {
+      var num = /^\d+$/.test(m[1]) ? m[1] : m[2];
+      var placeRaw = /^\d+$/.test(m[1]) ? m[2] : m[1];
+      var placeCandidates = [EXACT_INDEX.get(normKey(placeRaw)), EXACT_INDEX.get(normKey(placeRaw + ' station')), EXACT_INDEX.get(normKey(placeRaw + ' stn'))];
+      var place = null;
+      for (var c = 0; c < placeCandidates.length; c++) {
+        if (placeCandidates[c] && /역$/.test(placeCandidates[c].ko)) { place = placeCandidates[c]; break; }
+      }
+      if (place) {
+        return { ko: place.ko + ' ' + num + '번 출구', ro: place.ro + ' ' + num + '-beon chulgu', en: raw, kind: 'composed', matched: true };
+      }
+    }
+
+    var exact = EXACT_INDEX.get(normKey(raw));
+    if (exact) return { ko: exact.ko, ro: exact.ro, en: raw, kind: 'exact', matched: true };
+
+    /* Mixed input: swap every known English phrase (longest first) */
+    var koText = raw;
+    var roText = raw;
+    var changed = false;
+    for (var i = 0; i < PARTIAL_KEYS.length; i++) {
+      var item = PARTIAL_KEYS[i];
+      var re = keyRegex(item.key);
+      if (koText.search(re) !== -1) {
+        koText = koText.replace(re, function (match, pre) { return pre + item.entry.ko; });
+        var re2 = keyRegex(item.key);
+        roText = roText.replace(re2, function (match, pre) { return pre + item.entry.ro; });
+        changed = true;
+      }
+    }
+    if (changed) {
+      koText = cleanKo(koText.replace(/\s+and\s+/gi, ' 그리고 '));
+      roText = cleanRo(roText.replace(/\s+and\s+/gi, ' geurigo '));
+      return { ko: koText, ro: roText, en: raw, kind: 'mixed', matched: true };
+    }
+
+    /* Unknown English: keep it, but flag it honestly in the UI */
+    return { ko: '“' + raw + '”', ro: '', en: raw, kind: 'raw', matched: false };
+  }
+
+  function tagSuggestions(tag, onlyList) {
+    if (onlyList && onlyList.length) {
+      var lookup = new Map();
+      LEXICON.forEach(function (e) { if (e.tag === tag) lookup.set(e.en, e); });
+      return onlyList.map(function (en) { return lookup.get(en); }).filter(Boolean);
+    }
+    return LEXICON.filter(function (e) { return e.tag === tag; });
+  }
+
+  /* ------------------------------------------------------------------------
+   * 4. Action Card presets
+   * ---------------------------------------------------------------------- */
+  function joinSentence(base, mods) {
+    var ko = base.ko, ro = base.ro, en = base.en;
+    (mods || []).forEach(function (m) {
+      ko += ' ' + m.ko;
+      ro += ' ' + m.ro;
+      en += ' ' + m.en;
+    });
+    return { ko: cleanKo(ko), ro: cleanRo(ro), en: cleanRo(en) };
+  }
+
+  var PRESETS = [
+    {
+      id: 'taxi',
+      icon: '🚕',
+      name: 'Taxi',
+      koLabel: '기사님',
+      kicker: 'TAXI · SHOW THIS TO THE DRIVER',
+      inputLabel: 'Where to?',
+      defaultValue: 'Myeongdong Station Exit 6',
+      placeholder: 'e.g. Myeongdong Station Exit 6',
+      inputHint: 'Type a place in English — well-known spots become Korean automatically. “Exit 6” works too.',
+      suggestionTag: 'place',
+      suggestions: ['Myeongdong Station', 'Hongdae', 'Seoul Station', 'Gangnam Station', 'Itaewon Station', 'N Seoul Tower', 'Gyeongbokgung Palace', 'Dongdaemun Design Plaza (DDP)', 'Incheon Airport T1', 'Incheon Airport T2', 'Incheon Airport T1/T2', 'L7 Myeongdong', 'Lotte Hotel Seoul', 'Nine Tree Hotel Myeongdong'],
+      mapLookup: true,
+      mapHint: 'Look up this place on NAVER Map',
+      mods: [
+        { id: 'card', label: '💳 Foreign card', ko: '해외 카드로 결제할게요.', ro: 'Haeoe kadeuro gyeoljehalgeyo.', en: "I'll pay with my foreign card." },
+        { id: 'receipt', label: '🧾 Receipt', ko: '영수증 주세요.', ro: 'Yeongsujeung juseyo.', en: 'A receipt, please.' },
+        { id: 'door', label: '🚪 Stop at entrance', ko: '입구 앞에 세워주세요.', ro: 'Ipgu ape sewojuseyo.', en: 'Please stop right at the entrance.' },
+        { id: 'trunk', label: '🧳 Trunk', ko: '트렁크 열어 주세요.', ro: 'Teureongkeu yeoreo juseyo.', en: 'Please open the trunk.' }
+      ],
+      defaultMods: [],
+      note: 'Tipping is not expected — pay what the meter shows. At the airport, use the official taxi stands only.',
+      build: function (v, mods) {
+        return joinSentence({
+          ko: '기사님, ' + v.ko + koParticle(v.ko) + ' 가주세요.',
+          ro: 'Gisanim, ' + v.ro + '-' + roParticle(v.ko) + ' gajuseyo.',
+          en: v.en ? 'Driver, please take me to ' + v.en + '.' : ''
+        }, mods);
+      }
+    },
+    {
+      id: 'food',
+      icon: '🍲',
+      name: 'Restaurant',
+      koLabel: '식당',
+      kicker: 'RESTAURANT · SHOW THIS TO THE STAFF',
+      inputLabel: 'What would you like to order?',
+      defaultValue: 'Bibimbap',
+      placeholder: 'e.g. Bibimbap',
+      inputHint: 'Pick a dish below or type your own. Add spice and allergy notes with the pills.',
+      suggestionTag: 'dish',
+      suggestions: ['Bibimbap', 'Kimchi Jjigae', 'Bulgogi', 'Samgyeopsal', 'Korean Fried Chicken', 'Tteokbokki', 'Japchae', 'Naengmyeon (cold noodles)', 'Kimbap', 'Samgyetang', 'Sundubu Jjigae', 'Mandu'],
+      mapLookup: false,
+      mods: [
+        { id: 'mild', label: '🌶️ Not spicy', ko: '안 맵게 해주세요.', ro: 'An maepge haejuseyo.', en: 'Not spicy, please.' },
+        { id: 'nopork', label: '🐷 No pork', ko: '돼지고기는 빼주세요.', ro: 'Dwaejigogineun ppaejuseyo.', en: 'No pork, please.' },
+        { id: 'nut', label: '🥜 Nut allergy', ko: '견과류 알레르기가 있어요.', ro: 'Gyeongwaryu allereugiga isseoyo.', en: 'I have a nut allergy.' },
+        { id: 'shellfish', label: '🦐 Shellfish allergy', ko: '갑각류 알레르기가 있어요.', ro: 'Gapgangnyu allereugiga isseoyo.', en: 'I have a shellfish allergy.' },
+        { id: 'veg', label: '🥦 Vegetarian', ko: '채식으로 주문할 수 있을까요?', ro: 'Chaesigeuro jumunhal su isseulkkayo?', en: 'Can I order a vegetarian option?' },
+        { id: 'water', label: '💧 Water & plates', ko: '물이랑 앞접시 주세요.', ro: 'Murirang apjeopsi juseyo.', en: 'Water and extra plates, please.' }
+      ],
+      defaultMods: [],
+      note: 'For a severe allergy, also show the allergy sentence on screen — orders can get lost in translation.',
+      build: function (v, mods) {
+        return joinSentence({
+          ko: '저기요, ' + v.ko + ' 하나 주문할게요.',
+          ro: 'Jeogiyo, ' + v.ro + ' hana jumunhalgeyo.',
+          en: v.en ? "Excuse me, I'd like to order " + v.en + ', please.' : ''
+        }, mods);
+      }
+    },
+    {
+      id: 'delivery',
+      icon: '🛵',
+      name: 'Delivery',
+      koLabel: '배달',
+      kicker: 'DELIVERY · SHOW THIS TO THE RIDER',
+      inputLabel: 'Delivery address or building details',
+      defaultValue: 'My Hotel, Room 504',
+      placeholder: 'e.g. Hotel name, Room 504',
+      inputHint: 'A Korean road-name address works best — copy it from your booking, then add the room number.',
+      suggestionTag: null,
+      suggestions: [],
+      mapLookup: true,
+      mapHint: 'Look up this address on NAVER Map',
+      mods: [
+        { id: 'lobby', label: '🏨 Leave at lobby', ko: '1층 로비에 맡겨주세요. 도착하면 연락 주세요.', ro: 'Ilcheung robie matgyeojuseyo. Dochakhamyeon yeollak juseyo.', en: 'Please leave it at the 1st-floor lobby and call me when you arrive.' },
+        { id: 'door', label: '🚪 Leave at door', ko: '문 앞에 두고 벨 눌러주세요.', ro: 'Mun ape dugo bel nulleojuseyo.', en: 'Please leave it at the door and ring the bell.' },
+        { id: 'desk', label: '🛎️ Front desk', ko: '프런트 데스크에 맡겨주세요.', ro: 'Peureonteu deseu-e matgyeojuseyo.', en: 'Please leave it with the front desk.' },
+        { id: 'call', label: '📞 Call on arrival', ko: '도착하시면 전화 주세요.', ro: 'Dochakhasimyeon jeonhwa juseyo.', en: 'Please call me when you arrive.' }
+      ],
+      defaultMods: ['lobby'],
+      note: 'Baemin guest orders have no in-app chat — the rider may call the number you verified, so keep it reachable.',
+      build: function (v, mods) {
+        return joinSentence({
+          ko: '배달 주소는 ' + v.ko + '입니다.',
+          ro: 'Baedal juseoneun ' + v.ro + 'imnida.',
+          en: v.en ? 'Delivery address: ' + v.en + '.' : ''
+        }, mods);
+      }
+    },
+    {
+      id: 'shop',
+      icon: '🛍️',
+      name: 'Tax-Free & Shopping',
+      koLabel: '결제·면세',
+      kicker: 'CHECKOUT · SHOW THIS AT THE COUNTER',
+      inputLabel: 'Item or store (optional)',
+      defaultValue: 'Cosmetics',
+      placeholder: 'e.g. Cosmetics / Olive Young',
+      inputHint: 'Type what you are buying or the store name — common items turn into Korean.',
+      suggestionTag: 'shop',
+      suggestions: ['Cosmetics', 'Skincare', 'Olive Young', 'Daiso', 'Clothes', 'Shoes', 'K-beauty', 'Ginseng', 'K-pop merch', 'Perfume', 'Souvenirs'],
+      mapLookup: true,
+      mapHint: 'Find the store on NAVER Map',
+      mods: [
+        { id: 'tax', label: '🛂 Tax refund', ko: '즉시 면세 환급 되나요? 여권 여기 있습니다.', ro: 'Jeuksi myeonse hwanggeup doemnayo? Yeogwon yeogi isseumnida.', en: "Can I get an instant tax refund? Here's my passport." },
+        { id: 'card', label: '💳 Foreign card', ko: '해외 카드로 결제할 수 있나요?', ro: 'Haeoe kadeuro gyeoljehal su innayo?', en: 'Can I pay with a foreign card?' },
+        { id: 'bag', label: '🛍️ Bag, please', ko: '쇼핑백 하나 주세요.', ro: 'Syopingbaek hana juseyo.', en: 'A shopping bag, please.' },
+        { id: 'receipt', label: '🧾 Receipt', ko: '영수증 주세요.', ro: 'Yeongsujeung juseyo.', en: 'A receipt, please.' }
+      ],
+      defaultMods: ['tax'],
+      note: 'Spend ₩15,000+ at a shop with a “Tax Free” sign and bring your passport. Not every store offers instant refunds.',
+      build: function (v, mods) {
+        return joinSentence({
+          ko: '안녕하세요, ' + v.ko + ' 계산할게요.',
+          ro: 'Annyeonghaseyo, ' + v.ro + ' gyesanhalgeyo.',
+          en: v.en ? "Hello, I'd like to pay for " + v.en + '.' : ''
+        }, mods);
+      }
+    },
+    {
+      id: 'pharmacy',
+      icon: '💊',
+      name: 'Pharmacy & Emergency',
+      koLabel: '약국·비상',
+      kicker: 'PHARMACY · SHOW THIS TO THE PHARMACIST',
+      modes: [
+        {
+          id: 'pharmacy',
+          label: '💊 At the pharmacy',
+          kicker: 'PHARMACY · SHOW THIS TO THE PHARMACIST',
+          inputLabel: 'Symptom or request',
+          defaultValue: 'Fever and sore throat',
+          placeholder: 'e.g. Fever and sore throat',
+          inputHint: 'Combine symptoms with “and” — common ones are translated. Pick suggestions below.',
+          suggestionTag: 'symptom',
+          suggestions: ['Fever', 'Sore throat', 'Cough', 'Headache', 'Stomach ache', 'Diarrhea', 'Runny nose', 'Allergy'],
+          mods: [
+            { id: 'recommend', label: '💊 Recommend medicine', ko: '이 증상에 맞는 약을 추천해 주세요.', ro: 'I jeungsange manneun yageul chucheonhae juseyo.', en: 'Please recommend something for these symptoms.', defaultOn: true },
+            { id: 'noallergy', label: '✅ No medicine allergies', ko: '약 알레르기는 없어요.', ro: 'Yak allereugineun eopseoyo.', en: 'I have no medicine allergies.' },
+            { id: 'english', label: '🗣️ English, please', ko: '영어 할 수 있으세요?', ro: 'Yeongeo hal su isseuseyo?', en: 'Do you speak English?' }
+          ],
+          defaultMods: ['recommend'],
+          note: 'This only helps you talk to a pharmacist — it is not medical advice. In an emergency, switch to Emergency and call 119.',
+          build: function (v, mods) {
+            return joinSentence({
+              ko: '약사님, ' + v.ko + '.',
+              ro: 'Yaksanim, ' + v.ro + '.',
+              en: v.en ? 'To the pharmacist — ' + v.en + '.' : ''
+            }, mods);
+          }
+        },
+        {
+          id: 'emergency',
+          label: '🚨 Emergency',
+          kicker: 'EMERGENCY · SHOW THIS TO ANYONE NEARBY',
+          inputLabel: 'Situation',
+          defaultValue: 'Call an ambulance',
+          placeholder: 'e.g. Call an ambulance',
+          inputHint: 'Choose a phrase below, or type a short request. Emergency calls are free.',
+          suggestionTag: 'emergency',
+          suggestions: ['Call an ambulance', 'Call the police', 'Where is the nearest hospital?', "I'm lost", 'Do you speak English?', "I'm sick / injured", 'Where is a pharmacy?'],
+          mods: [
+            { id: 'police', label: '🚓 Call the police (112)', ko: '경찰을 불러주세요!', ro: 'Gyeongchareul bulleo juseyo!', en: 'Please call the police!' },
+            { id: 'hospital', label: '🏥 Nearest hospital', ko: '가장 가까운 병원이 어디예요?', ro: 'Gajang gakkaun byeongwoni eodiyeyo?', en: 'Where is the nearest hospital?' },
+            { id: 'injury', label: '🩹 I am injured', ko: '다쳤어요. 도와주세요.', ro: 'Dacheosseoyo. Dowaijuseyo.', en: "I'm injured — please help." },
+            { id: 'lost', label: '🧭 I am lost', ko: '길을 잃었어요. 도와주세요.', ro: 'Gireul ireosseoyo. Dowaijuseyo.', en: "I'm lost — please help." }
+          ],
+          defaultMods: [],
+          emergency: true,
+          note: 'Call 119 for an ambulance or fire, 112 for police. 1330 is the 24/7 travel hotline with free English interpretation.',
+          build: function (v, mods) {
+            return joinSentence({
+              ko: v.ko,
+              ro: v.ro,
+              en: v.en ? v.en : ''
+            }, mods);
+          }
+        }
+      ]
+    },
+    {
+      id: 'hospital',
+      icon: '🏥',
+      name: 'Hospital & Clinic',
+      koLabel: '병원',
+      kicker: 'CLINIC · SHOW THIS AT THE RECEPTION DESK',
+      inputLabel: 'Main symptom (optional)',
+      defaultValue: 'Fever and sore throat',
+      placeholder: 'e.g. Fever and sore throat',
+      inputHint: 'Describe the symptom — common ones are translated. Add your insurance and receipt requests with the pills.',
+      suggestionTag: 'symptom',
+      suggestions: ['Fever', 'Sore throat', 'Cough', 'Headache', 'Stomach ache', 'Diarrhea', 'Allergy', 'Hangover'],
+      mapLookup: false,
+      mods: [
+        { id: 'insurance', label: '🛡️ Passport & insurance', ko: '여권과 여행자 보험이 있습니다.', ro: 'Yeogwon-gwa yeohaengja boheomi isseumnida.', en: 'I have my passport and travel insurance.' },
+        { id: 'english', label: '🗣️ English-speaking doctor', ko: '영어를 하실 수 있는 의사 선생님을 만나고 싶습니다.', ro: 'Yeongeoreul hasil su inneun uisa seonsaengnimeul mannago sipseumnida.', en: 'I would like to see a doctor who speaks English.' },
+        { id: 'receipt', label: '🧾 Receipt & breakdown', ko: '진료비 영수증과 세부내역서를 주세요.', ro: 'Jinryobi yeongsujeunggwa sebunnaeyeokseoreul juseyo.', en: 'Please give me the receipt and the itemized statement.' },
+        { id: 'cash', label: '💳 Can I pay by card?', ko: '해외 카드로 결제할 수 있나요?', ro: 'Haeoe kadeuro gyeoljehal su innayo?', en: 'Can I pay with a foreign card?' }
+      ],
+      defaultMods: ['insurance'],
+      note: 'For anything serious call 119 (ambulance, free) or 1339 (24h medical advice; English via 1330). Bring your passport and insurance details.',
+      build: function (v, mods) {
+        var koBase = v.matched ? '안녕하세요, ' + v.ko + '. 진료 받으러 왔습니다.' : '안녕하세요, 몸이 아파서 진료 받으러 왔습니다.';
+        var roBase = v.matched ? 'Annyeonghaseyo, ' + v.ro + '. Jinryo badeureo wasseumnida.' : 'Annyeonghaseyo, momi apaseo jinryo badeureo wasseumnida.';
+        var enBase = v.en ? 'Hello, ' + v.en + '. I’m here to see a doctor.' : 'Hello, I’m sick and need to see a doctor.';
+        return joinSentence({ ko: koBase, ro: roBase, en: enBase }, mods);
+      }
+    },
+    {
+      id: 'restroom',
+      icon: '🚻',
+      name: 'Restroom',
+      koLabel: '화장실',
+      kicker: 'RESTROOM · SHOW THIS TO STAFF OR PASSERSBY',
+      inputLabel: 'What do you need?',
+      defaultValue: 'Nearest restroom',
+      placeholder: 'e.g. Nearest restroom',
+      inputHint: 'Show this to cafe staff, shop clerks, or station attendants. Many Korean building restrooms use a door keypad code.',
+      suggestionTag: 'restroom',
+      suggestions: ['Nearest restroom', 'Door code', 'Subway restroom', 'Baby changing'],
+      mapLookup: true,
+      mods: [
+        { id: 'code', label: '🔑 Door code?', ko: '혹시 화장실 비밀번호가 있나요?', ro: 'Hoksi hwajangsil bimilbeonhoga innayo?', en: 'Is there a restroom door code?' },
+        { id: 'key', label: '🗝️ Need a key?', ko: '화장실 열쇠가 필요한가요?', ro: 'Hwajangsil yeolsoega piryohangayo?', en: 'Do I need a key for the restroom?' },
+        { id: 'accessible', label: '♿ Accessible', ko: '장애인 화장실은 어디 있나요?', ro: 'Jangaein hwajangsireun eodi innayo?', en: 'Where is the accessible restroom?' },
+        { id: 'tissue', label: '🧻 Need tissue', ko: '휴지가 없는데 혹시 받을 수 있을까요?', ro: 'Hyujiga eomneunde hoksi badeul su isseulkkayo?', en: 'There is no toilet paper—could I get some?' }
+      ],
+      defaultMods: ['code'],
+      note: 'Subway stations and department stores in Korea have clean, free restrooms. Cafe receipts often print the restroom door code at the bottom.',
+      build: function (_v, mods) {
+        return joinSentence({
+          ko: '실례지만 화장실이 어디에 있나요?',
+          ro: 'Sillyejiman hwajangsiri eodie innayo?',
+          en: 'Excuse me, where is the restroom?'
+        }, mods);
+      }
+    },
+    {
+      id: 'walking',
+      icon: '🚶',
+      name: 'Walking',
+      koLabel: '걸어가기',
+      kicker: 'WALKING · ASK FOR DIRECTIONS ON FOOT',
+      inputLabel: 'Where are you walking to?',
+      defaultValue: 'Myeongdong Station Exit 6',
+      placeholder: 'e.g. Hongdae, Subway exit, Olive Young',
+      inputHint: 'Ask someone nearby or tap the NAVER Map button below for walking directions (Google Maps walking does not work in Korea).',
+      suggestionTag: 'place',
+      suggestions: ['Myeongdong Station Exit 6', 'Hongdae', 'Seoul Station', 'Olive Young', 'Gyeongbokgung'],
+      mapLookup: true,
+      mods: [
+        { id: 'minutes', label: '⏱️ How many mins?', ko: '걸어서 몇 분 정도 걸리나요?', ro: 'Georeoseo myeot bun jeongdo geollina-yo?', en: 'About how many minutes on foot?' },
+        { id: 'point', label: '👉 Point on map', ko: '지도에서 방향만 가리켜 주시겠어요?', ro: 'Jidoeseo banghyangman garikyeo jusigesseoyo?', en: 'Could you point the direction on the map?' },
+        { id: 'subway', label: '🚇 Subway entrance', ko: '가장 가까운 지하철 출구가 어디인가요?', ro: 'Gajang gakkaun jihacheol chulguga eodi-ingayo?', en: 'Where is the nearest subway entrance?' },
+        { id: 'busstop', label: '🚌 Bus stop', ko: '버스 정류장은 어디에 있나요?', ro: 'Beoseu jeongnyujangeun eodie innayo?', en: 'Where is the bus stop?' }
+      ],
+      defaultMods: ['minutes'],
+      note: 'Google Maps walking routes are disabled in Korea. Tap "Look up this place on NAVER Map" below for turn-by-turn walking directions.',
+      build: function (v, mods) {
+        var koBase = v.matched ? '실례지만 ' + v.ko + ' 쪽으로 걸어가려면 어느 방향인가요?' : '실례지만 여기로 걸어가려면 어느 방향인가요?';
+        var roBase = v.matched ? 'Sillyejiman ' + v.ro + ' jjogeuro georeogaryeomyeon eoneu banghyang-ingayo?' : 'Sillyejiman yeogiro georeogaryeomyeon eoneu banghyang-ingayo?';
+        var enBase = v.en ? 'Excuse me, which way do I walk to get to ' + v.en + '?' : 'Excuse me, which way do I walk to get here?';
+        return joinSentence({ ko: koBase, ro: roBase, en: enBase }, mods);
+      }
+    }
+  ];
+
+  /* ------------------------------------------------------------------------
+   * 5. App directory data (checked December 2026)
+   * ---------------------------------------------------------------------- */
+  var APP_CATEGORIES = [
+    { id: 'all', label: 'All' },
+    { id: 'transit', label: 'Getting around' },
+    { id: 'food', label: 'Food & booking' },
+    { id: 'money', label: 'Money & shopping' },
+    { id: 'tools', label: 'Essentials' }
+  ];
+
+  var APPS = [
+    {
+      id: 'naver-map',
+      icon: '🗺️',
+      name: 'NAVER Map',
+      ko: '네이버 지도',
+      category: 'transit',
+      categoryLabel: 'Getting around',
+      verdict: 'Your #1 map in Korea — Google Maps walking directions are unreliable here.',
+      badges: [
+        { tone: 'ok', text: 'English UI' },
+        { tone: 'ok', text: 'No Korean number needed' },
+        { tone: 'ok', text: 'Passport verification (Jun 2026)' }
+      ],
+      caveat: 'Maps, search and directions work with no login. To book, order or pay through NAVER Map, verify your identity with your passport (photo of the passport + face check) — no Korean phone needed. The shop must also allow foreign bookings.',
+      steps: [
+        'Install “NAVER Map” (NAVER Corp.) — no account is needed for maps and directions.',
+        'Open the menu (≡) → Settings → Language → English.',
+        'Search places in English, or paste a Korean address copied from your booking.',
+        'Star your hotel and daily stops to save them (needs a NAVER login).',
+        'To book or pay in-app: Profile → Passport Verification → photograph your passport and complete the face check.'
+      ],
+      links: {
+        ios: 'https://apps.apple.com/app/id311867728',
+        android: 'https://play.google.com/store/apps/details?id=com.nhn.android.nmap',
+        web: 'https://map.naver.com'
+      }
+    },
+    {
+      id: 'k-ride',
+      icon: '🚕',
+      name: 'k.ride',
+      ko: '케이라이드',
+      category: 'transit',
+      categoryLabel: 'Getting around',
+      verdict: 'The taxi app built for visitors — no Kakao account, no Korean number.',
+      badges: [
+        { tone: 'ok', text: 'English UI (+ JP / CN)' },
+        { tone: 'ok', text: 'No Korean number' },
+        { tone: 'ok', text: 'Foreign cards · Alipay+ · WeChat Pay' }
+      ],
+      caveat: 'Kakao Mobility’s global app. Sign up with Google, Apple or email and your home phone number; add a foreign credit/debit card or mobile wallet. Destination search and driver chat translate 133 languages automatically.',
+      steps: [
+        'Install k.ride (developer: Kakao Mobility Corp.).',
+        'Sign up with Google, Apple or email — a Kakao account is not needed.',
+        'Add a foreign credit/debit card, Alipay+ or WeChat Pay.',
+        'Enter your destination in English; the request and chat are translated for the driver.',
+        'Check the estimated fare before calling, then pay automatically when the ride ends.'
+      ],
+      links: {
+        ios: 'https://apps.apple.com/app/id6474654222',
+        android: 'https://play.google.com/store/apps/details?id=com.kakaomobility.kride',
+        web: 'https://kride.kakaomobility.com/'
+      }
+    },
+    {
+      id: 'baemin',
+      icon: '🍜',
+      name: 'Baemin',
+      ko: '배달의민족',
+      category: 'food',
+      categoryLabel: 'Food & booking',
+      verdict: 'Korea’s biggest food delivery app — now in English, with foreign cards.',
+      badges: [
+        { tone: 'ok', text: 'English / 中文 / 日本語 UI (Feb 2026)' },
+        { tone: 'ok', text: 'Foreign cards · Apple Pay (Jun 2026)' },
+        { tone: 'warn', text: 'Guest order: SMS code to your home number' }
+      ],
+      caveat: 'Foreigners order as a guest: verify by SMS with your home number (use a SIM that can receive texts — data-only eSIMs cannot). In-app chat is not available to guests, so use the Delivery action card for lobby or door instructions.',
+      steps: [
+        'Install Baemin (developer: WoowaBrothers).',
+        'Set the language to English — it follows your phone language, or set it per app in phone settings.',
+        'Enter your hotel’s Korean road-name address + room number.',
+        'Add items, then close the login popup and continue as a guest — verify the SMS sent to your home number.',
+        'Pay with a foreign card, Apple Pay (foreign Visa / Mastercard / JCB / Amex), Alipay+ or WeChat Pay.',
+        'Keep your phone reachable — the rider may call you.'
+      ],
+      links: {
+        ios: 'https://apps.apple.com/app/id378084485',
+        android: 'https://play.google.com/store/apps/details?id=com.sampleapp',
+        web: 'https://www.baemin.com/global'
+      }
+    },
+    {
+      id: 'catchtable',
+      icon: '🍽️',
+      name: 'CATCHTABLE: Book Restaurants',
+      ko: '캐치테이블 글로벌',
+      category: 'food',
+      categoryLabel: 'Food & booking',
+      verdict: 'Reserve or join the waitlist at hot restaurants — no Korean phone number.',
+      badges: [
+        { tone: 'ok', text: '20 languages' },
+        { tone: 'ok', text: 'No Korean number' },
+        { tone: 'ok', text: 'Foreign-card deposits' },
+        { tone: 'warn', text: 'Install “CATCHTABLE: Book Restaurants” — not the Korean-only app' }
+      ],
+      caveat: 'The visitor version is listed as “CATCHTABLE: Book Restaurants” by WAD corp. The Korean-language “캐치테이블” app needs Korean identity verification. Some restaurants only run on-site waitlists; deposits and cancellation terms are set by each restaurant.',
+      steps: [
+        'Install “CATCHTABLE: Book Restaurants” (developer: WAD corp) — not the Korean-only app.',
+        'Sign up with email, Google, Apple or LINE; enter your name as written in your passport.',
+        'Search restaurants in English and check whether the venue takes reservations or a remote waitlist.',
+        'Reserve (deposit by foreign card if required) or join the remote waitlist.',
+        'Arrive on time and show your booking from “My Dining”.'
+      ],
+      links: {
+        ios: 'https://apps.apple.com/app/id1639046576',
+        android: 'https://play.google.com/store/apps/details?id=kr.co.catchtable.global.catchtable_global',
+        web: 'https://www.catchtable.net/'
+      }
+    },
+    {
+      id: 'wowpass',
+      icon: '💳',
+      name: 'WOWPASS',
+      ko: '와우패스',
+      category: 'money',
+      categoryLabel: 'Money & shopping',
+      verdict: 'Prepaid card + T-money in one — top up with foreign cards, use it almost anywhere.',
+      badges: [
+        { tone: 'ok', text: 'English UI' },
+        { tone: 'ok', text: 'No Korean number (passport kiosk)' },
+        { tone: 'ok', text: 'Foreign-card top-ups' },
+        { tone: 'warn', text: 'T-money balance is separate — transfer it in the app' }
+      ],
+      caveat: 'A prepaid KRW card for foreign visitors with a T-money transit balance built in (topped up separately). Get the card at a WOW Exchange kiosk with your passport, then top it up with a foreign card in the app or KRW cash at a kiosk. Machines at Incheon Airport take KRW cash only — no exchange or withdrawal there.',
+      steps: [
+        'Find a WOW Exchange kiosk (airports, subway stations, hotels, convenience stores).',
+        'Scan your passport at the kiosk to issue the card.',
+        'Install the WOWPASS app and register your card (passport needed).',
+        'Top up the WOWPASS balance with a foreign card in the app — or KRW cash at a kiosk.',
+        'For subways and buses, top up or transfer money into the separate T-money balance.'
+      ],
+      links: {
+        ios: 'https://apps.apple.com/app/id1626691440',
+        android: 'https://play.google.com/store/apps/details?id=com.wow.wowpass',
+        web: 'https://www.wowpass.io/en'
+      }
+    },
+    {
+      id: 'papago',
+      icon: '🈯',
+      name: 'Papago',
+      ko: '파파고',
+      category: 'tools',
+      categoryLabel: 'Essentials',
+      verdict: 'Korea’s best free translator — download the offline Korean pack before you fly.',
+      badges: [
+        { tone: 'ok', text: '14 languages' },
+        { tone: 'ok', text: 'No Korean number' },
+        { tone: 'ok', text: 'Offline text & voice' }
+      ],
+      caveat: 'Offline mode covers text and voice only — not camera, conversation or website translation. On Android, download the voice pack too. Offline languages: Korean ↔ English, Japanese and Chinese (Simplified).',
+      steps: [
+        'Install Papago (developer: NAVER Corp.).',
+        'Open the menu (≡) → Offline translation → download Korean + your language.',
+        'On Android, also download the voice pack for offline voice translation.',
+        'Use Camera for menus and signs, and Conversation for face-to-face talks.',
+        'Online extras: copy text to translate from any app, or paste a URL to translate a page.'
+      ],
+      links: {
+        ios: 'https://apps.apple.com/app/id1147874819',
+        android: 'https://play.google.com/store/apps/details?id=com.naver.labs.translator',
+        web: 'https://papago.naver.com'
+      }
+    },
+    {
+      id: 'korailplus',
+      icon: '🚄',
+      name: 'Korail+',
+      ko: '코레일+',
+      category: 'transit',
+      categoryLabel: 'Getting around',
+      verdict: 'Book KTX trains (SRT is merged in). If the app blocks you, use the English website.',
+      badges: [
+        { tone: 'ok', text: '7 languages incl. English' },
+        { tone: 'ok', text: 'KTX + SRT in one app (Sep 2026)' },
+        { tone: 'warn', text: 'App sign-up may ask for a Korean number' },
+        { tone: 'warn', text: 'Foreign cards declined sometimes — have a backup' }
+      ],
+      caveat: 'KorailTalk became Korail+ on 3 Aug 2026. If the app asks for a Korean mobile number, book on the English website (korail.com/global/eng) as a non-member with email + a 6–13 digit password and pay by Visa / Mastercard / JCB. Tickets open 2 months before departure at 07:00 KST. If a card fails twice, use the station counter or a third-party seller.',
+      steps: [
+        'Install Korail+ (old KorailTalk updates to it) — or skip the app and open korail.com/global/eng.',
+        'Search route, date and time (Seoul, Yongsan and Suseo are separate stations).',
+        'Prefer the website if the app asks for a Korean mobile number.',
+        'Pay with a foreign Visa / Mastercard / JCB card.',
+        'Keep your ticket in the app or “My Ticket” — screenshots are not valid tickets.'
+      ],
+      links: {
+        ios: 'https://apps.apple.com/app/id1000558562',
+        android: 'https://play.google.com/store/apps/details?id=com.korail.talk',
+        web: 'https://www.korail.com/global/eng'
+      }
+    },
+    {
+      id: 'coupang',
+      icon: '📦',
+      name: 'Coupang',
+      ko: '쿠팡',
+      category: 'money',
+      categoryLabel: 'Money & shopping',
+      verdict: 'Rocket delivery — handy for long stays; short-term visitors can skip it.',
+      badges: [
+        { tone: 'ok', text: 'English UI (since 2025)' },
+        { tone: 'warn', text: 'Phone verification often trips up visitors' },
+        { tone: 'warn', text: 'Foreign cards — mixed results' }
+      ],
+      caveat: 'Coupang says short-term visitors can sign up without a Korean number, pay with an overseas card and deliver to a hotel (from Aug 2026) — but guides still report phone-verification failures. If it does not work, shop at Olive Young or Daiso in person. Residents with an ARC and a phone in their own name can use Coupay and WOW membership.',
+      steps: [
+        'Install Coupang (developer: Coupang Corp.).',
+        'My Coupang → Settings → Country/Region & Language → English.',
+        'Sign up with email + phone number; try your home number for the SMS code (data-only eSIMs cannot receive SMS).',
+        'Ask your hotel first whether the front desk accepts parcels; add the Korean address + room number + door code.',
+        'Pay with a foreign Visa / Mastercard — if declined, check your bank app for a fraud alert.'
+      ],
+      links: {
+        ios: 'https://apps.apple.com/app/id454434967',
+        android: 'https://play.google.com/store/apps/details?id=com.coupang.mobile',
+        web: 'https://www.coupang.com'
+      }
+    }
+  ];
+
+  /* ------------------------------------------------------------------------
+   * 6. 10-minute arrival checklist
+   * ---------------------------------------------------------------------- */
+  var CHECKLIST = [
+    { id: 'esim', icon: '📶', title: 'Get data that can receive SMS', time: '2 min', desc: 'Install your travel eSIM or roaming plan before landing. Pick one that can receive texts — Korean apps send verification codes by SMS. Data-only eSIMs cannot.', appId: null },
+    { id: 'wowpass', icon: '💳', title: 'Get WOWPASS — or a Climate Card / T-money', time: '3 min', desc: 'WOWPASS: prepaid card + T-money, issued by passport at airport kiosks. Or buy a T-money card at any convenience store and top up with KRW cash.', appId: 'wowpass' },
+    { id: 'naver-map', icon: '🗺️', title: 'Set NAVER Map to English', time: '2 min', desc: 'Install it, switch the language to English, star your hotel and first stops. Do the passport verification if you want to book or pay in-app.', appId: 'naver-map' },
+    { id: 'kride', icon: '🚕', title: 'Install k.ride and add a card', time: '2 min', desc: 'Sign up with Google, Apple or email and add a foreign card before you need a taxi from the airport.', appId: 'k-ride' },
+    { id: 'catchtable', icon: '🍽️', title: 'Set up CATCHTABLE (Book Restaurants)', time: '2 min', desc: 'Get the “Book Restaurants” version — not the Korean-only app. Sign up with email and save one restaurant you want to try.', appId: 'catchtable' },
+    { id: 'papago', icon: '🈯', title: 'Download Papago’s offline Korean pack', time: '1 min', desc: 'Menu (≡) → Offline translation → download Korean + your language. Works in subway dead zones.', appId: 'papago' }
+  ];
+
+  /* ------------------------------------------------------------------------
+   * 7. Airport Mode data (checked December 2026 — confirm signs on site)
+   * ---------------------------------------------------------------------- */
+  var AIRPORTS = {
+    icn1: {
+      id: 'icn1',
+      pickerLabel: 'ICN Terminal 1',
+      name: 'Incheon Airport Terminal 1',
+      shortName: 'Incheon T1',
+      lat: 37.44957,
+      lng: 126.45212,
+      radiusKm: 1.8,
+      groups: [
+        {
+          id: 'money', icon: '💱', title: 'Currency exchange & WOWPASS',
+          items: [
+            { name: 'WOWPASS kiosk — CU T1 Store 1', where: '1F Arrival Hall, near Exit 2 (toward Hall A)', hours: '06:00–23:59', note: 'Issue, reissue or top up a WOWPASS card with KRW cash only — no exchange or cash withdrawal here.', mapQuery: '인천공항 제1여객터미널 CU 1호점' },
+            { name: 'WOWPASS voucher pickup — CU stores #2, #3, #4', where: 'CU convenience stores in the 1F Arrival Hall', hours: '24h', note: 'Pre-ordered WOWPASS card vouchers are collected here with the barcode. Register the card in the app with your passport.', mapQuery: '인천공항 제1여객터미널 CU' },
+            { name: 'Currency exchange — 1F Arrival Hall', where: 'KB near Arrival Hall B (24h) and near Exit 9 · Hana Bank near Exit 4 and at Baggage Claim E', hours: 'KB at Hall B: 24h · others vary', note: 'On the departure level (3F) there is also a 24h KB exchange near Check-in Counter F.', mapQuery: '인천공항 제1여객터미널 환전소' },
+            { name: 'T-money card', where: 'CU & GS25 stores on the 1F Arrival Hall', hours: '24h', note: 'Blank card ≈ ₩3,000–5,000. Top up with KRW cash at the store or a station machine.', mapQuery: '인천공항 제1여객터미널 편의점' }
+          ]
+        },
+        {
+          id: 'sim', icon: '📱', title: 'eSIM / SIM pickup & roaming',
+          items: [
+            { name: '24h roaming centers — Arrival Hall F (west), 1F', where: 'SK Telecom · KT · LG U+ desks near Arrival Hall F', hours: '24h', note: 'Prepaid SIM, eSIM setup and Wi-Fi routers. Bring your passport.', mapQuery: '인천공항 제1여객터미널 로밍센터' },
+            { name: 'Roaming centers — Arrival Hall A (east), 1F', where: 'SKT · KT · LG U+ near Hall A · Wifi Dosirak', hours: '06:00–22:00', note: 'Often shorter queues than Hall F. SIM/eSIM stock can vary by desk.', mapQuery: '인천공항 제1여객터미널 A입국장 로밍센터' },
+            { name: 'Departure level counters — 3F', where: 'LG U+ near Departure Hall 3 (east) · KT and SKT near Halls 3–4', hours: '06:00–22:00', note: 'Handy for returning a Wi-Fi router. Prepaid SIM/eSIM is listed at the LG U+ desk.', mapQuery: '인천공항 제1여객터미널 3층 로밍센터' }
+          ]
+        },
+        {
+          id: 'transit', icon: '🚆', title: 'Transit — AREX, limousine bus & taxis',
+          items: [
+            { name: 'AREX train — Transportation Center, B1 (platforms B4)', where: 'Follow “Airport Railroad” signs from 1F to the Transportation Center B1. Ticket counters, machines and the Express desk are on B1; platforms on B4.', hours: 'Express 05:24–22:48 · last all-stop to Seoul Station 23:38', note: 'Express: ₩13,000, 43 min, non-stop to Seoul Station, reserved seat. All-stop: ₩4,750 with T-money, ~59 min, stops at Hongdae and Gimpo Airport. Buy an Express ticket before boarding; later all-stop trains may end at Digital Media City.', mapQuery: '인천공항 제1여객터미널 교통센터' },
+            { name: 'Airport limousine bus — 1F curbside (exits 3–7)', where: 'Outside 1F arrivals. Ticket booths inside near exits 4 & 9, and outside. Stops are marked by door + lane, e.g. 4A, 5B, 6A.', hours: 'Varies by route · night buses run to Seoul', note: 'Seoul limousine fare ₩16,000–18,000. Examples: 6015 Myeongdong (5B) · 6001 Dongdaemun (5B) · 6500 Gangnam (4A) · 6705A Jamsil (4A).', mapQuery: '인천공항 제1여객터미널 리무진버스' },
+            { name: 'Taxi stands — 1F arrivals', where: 'Regular 5C, 6C, 6D · Deluxe 7C · Jumbo 8C · International Taxi (English) 4C · Pre-booked / app taxis 1C, 14C', hours: '24h', note: 'Use only the official stands — ignore anyone offering a ride inside the hall. Ask for the meter and card payment.', mapQuery: '인천공항 제1여객터미널 택시 승강장' },
+            { name: 'Information desks', where: '1F Arrival Hall near exits 5 and 10', hours: '24h', note: 'English-speaking staff, free maps and transit directions. A free shuttle train links T1 ↔ T2.', mapQuery: '인천공항 제1여객터미널 안내소' }
+          ]
+        },
+        {
+          id: 'stores', icon: '🏪', title: '24h convenience stores & tax refund',
+          items: [
+            { name: '24h convenience stores — 1F Arrivals', where: 'CU near Entrance 2 · CU near Arrival Hall B · CU near Arrival Hall E · CU near Entrance 13', hours: '24h', note: 'Snacks, drinks, T-money cash top-ups.', mapQuery: '인천공항 제1여객터미널 CU' },
+            { name: '24h convenience stores — 3F Departures', where: 'CU near Check-in Counter H (before security) · CU near Gate 10 & GS25 near Gate 45 (after security)', hours: '24h', note: 'Late flights: the airside stores stay open 24h in the airport facility data.', mapQuery: '인천공항 제1여객터미널 3층 GS25' },
+            { name: 'Tax refund — before security (3F departure hall)', where: 'Tax refund kiosks near check-in areas B, D, J and L, 3F public departure hall', hours: 'Kiosks', note: 'Scan your passport at a kiosk (and see customs if the screen asks) BEFORE handing over any checked bag containing refund items.', mapQuery: '인천공항 제1여객터미널 세금환급' },
+            { name: 'Tax refund — after security (3F duty-free zone)', where: 'Staffed desk near Gate 28 · 24h kiosks near Gate 28 and at Concourse 3F beside the central pharmacy', hours: 'Desk 07:00–22:00 · kiosks 24h', note: 'Bring your passport, refund voucher, receipt and the unopened goods. Refund operators deduct a fee.', mapQuery: '인천공항 제1여객터미널 28번 게이트 세금환급' }
+          ]
+        }
+      ]
+    },
+    icn2: {
+      id: 'icn2',
+      pickerLabel: 'ICN Terminal 2',
+      name: 'Incheon Airport Terminal 2',
+      shortName: 'Incheon T2',
+      lat: 37.46847,
+      lng: 126.43474,
+      radiusKm: 1.8,
+      groups: [
+        {
+          id: 'money', icon: '💱', title: 'Currency exchange & WOWPASS',
+          items: [
+            { name: 'WOWPASS kiosk — CU T2 Store 3', where: 'CU convenience store, 1F (Terminal 2 arrival area)', hours: '06:00–23:59', note: 'Issue, reissue or top up a WOWPASS card with KRW cash only — no exchange or withdrawal.', mapQuery: '인천공항 제2여객터미널 CU 3호점' },
+            { name: 'WOWPASS voucher pickup — CU T2 Store 2', where: '1F Arrival Hall, left of Arrival Floor A', hours: '24h', note: 'Collect a pre-ordered card with the barcode; register it in the app with your passport.', mapQuery: '인천공항 제2여객터미널 CU 2호점' },
+            { name: 'Currency exchange — 1F Arrival Hall', where: 'Hana Bank near Exit 4 and Exit 10 · KB Bank between Exits 1–2 and near Hall B · Woori Bank near Hall A', hours: 'Varies · 3F KB near Exit 4: 24h', note: 'Departure level 3F also has KB exchanges near Departure Hall 1 (public area) and Check-in Counter L.', mapQuery: '인천공항 제2여객터미널 환전소' },
+            { name: 'T-money card', where: 'CU & GS25 stores on the 1F Arrival Hall', hours: '24h', note: 'Blank card ≈ ₩3,000–5,000. Top up with KRW cash.', mapQuery: '인천공항 제2여객터미널 편의점' }
+          ]
+        },
+        {
+          id: 'sim', icon: '📱', title: 'eSIM / SIM pickup & roaming',
+          items: [
+            { name: '24h roaming center — near Exit 4, 1F', where: 'KT and LG U+ desks near Exit 4', hours: '24h', note: 'Prepaid SIM, eSIM and Wi-Fi routers. Bring your passport.', mapQuery: '인천공항 제2여객터미널 KT 로밍센터' },
+            { name: '24h roaming center — near Exit 7, 1F', where: 'SK Telecom near Exit 7 · LG U+ near Exit 7 (06:00–22:00) · Wifi Dosirak near Exit 3 (06:00–22:00)', hours: 'SKT 24h', note: 'Backup if the Exit 4 counters are busy.', mapQuery: '인천공항 제2여객터미널 SKT 로밍센터' },
+            { name: 'Departure level counters — 3F', where: 'KT · LG U+ · SKT between Check-in Counters F and G', hours: '06:00–22:00', note: 'Roaming and Wi-Fi router desks — prepaid SIM is not listed there, so use 1F for a visitor SIM.', mapQuery: '인천공항 제2여객터미널 로밍센터' }
+          ]
+        },
+        {
+          id: 'transit', icon: '🚆', title: 'Transit — AREX, limousine bus & taxis',
+          items: [
+            { name: 'AREX train — Transportation Center, B1 (platforms B3)', where: 'Follow “Airport Railroad” signs from 1F to the Transportation Center B1. Ticket hall and Express desk on B1; platforms on B3.', hours: 'Express 05:16–22:40 · last all-stop to Seoul Station 23:32', note: 'Express: ₩13,000, 51 min, non-stop to Seoul Station. All-stop: ₩5,350 to Seoul Station (~66 min) with T-money. Buy Express tickets before boarding.', mapQuery: '인천공항 제2여객터미널 교통센터' },
+            { name: 'Airport limousine bus — Transportation Center, B1', where: 'Bus platforms 11–35 in the B1 Transportation Center', hours: 'Varies by route · late-night buses exist', note: 'Examples: 6015 Myeongdong & 6005 City Hall → platform 28 · 6701 City Hall → 18 · 6500 Gangnam → 15 · 6705A Jamsil → 19 · 6001 Dongdaemun → 29. Fare ₩16,000–18,000.', mapQuery: '인천공항 제2여객터미널 버스터미널' },
+            { name: 'Taxi stands — 1F arrivals', where: 'Seoul regular 7C · Incheon 5D · Gyeonggi 6D · Other cities 5C · Yeongjong Island 4D · Deluxe & large 7D · International Taxi 3C · Pre-booked 1C, 10C', hours: '24h', note: 'Use only the official stands; pay by meter or card.', mapQuery: '인천공항 제2여객터미널 택시 승강장' },
+            { name: 'Information desks', where: '1F Arrival Hall near exits 4 and 9', hours: '24h', note: 'English-speaking help. A free shuttle train links T2 ↔ T1.', mapQuery: '인천공항 제2여객터미널 안내소' }
+          ]
+        },
+        {
+          id: 'stores', icon: '🏪', title: '24h convenience stores & tax refund',
+          items: [
+            { name: '24h convenience stores — 1F Arrivals', where: 'GS25 near Arrival Hall A · CU at the center of the 1F public area · CU near Entrance 10', hours: '24h', note: 'Snacks, drinks, T-money cash top-ups.', mapQuery: '인천공항 제2여객터미널 GS25' },
+            { name: '24h convenience stores — B1 & 3F', where: 'CU at the center of the B1 Transportation Center · GS25 near Gate 232 & at the 3F center · CU near Gate 254', hours: '24h', note: 'Handy while waiting for a train, bus or a late flight.', mapQuery: '인천공항 제2여객터미널 3층 편의점' },
+            { name: 'Tax refund — before security (3F departure hall)', where: 'Tax refund kiosks near check-in areas F and G, 3F public departure hall', hours: 'Kiosks', note: 'Scan your passport + voucher and see customs if asked BEFORE checking bags that hold refund items.', mapQuery: '인천공항 제2여객터미널 세금환급' },
+            { name: 'Tax refund — after security (3F duty-free zone)', where: 'Staffed desk near Gate 253, across from Gate 250 · 24h kiosks near Gate 253', hours: 'Desk 07:00–21:30 · kiosks 24h', note: 'Bring your passport, refund voucher, receipt and the unopened goods.', mapQuery: '인천공항 제2여객터미널 253번 게이트 세금환급' }
+          ]
+        }
+      ]
+    },
+    gmp: {
+      id: 'gmp',
+      pickerLabel: 'Gimpo (GMP)',
+      name: 'Gimpo Airport (International Terminal)',
+      shortName: 'Gimpo',
+      lat: 37.56606,
+      lng: 126.80102,
+      radiusKm: 2.2,
+      groups: [
+        {
+          id: 'money', icon: '💱', title: 'Currency exchange & WOWPASS',
+          items: [
+            { name: 'Currency exchange — International Terminal 1F', where: 'Exchange booth in the 1F arrival lobby (another on 2F between Exits 2–3)', hours: 'When flights operate', note: 'Airport rates are usually worse than in the city — change only what you need for the first day.', mapQuery: '김포국제공항 국제선 환전소' },
+            { name: 'WOWPASS / WOW Exchange kiosk', where: 'Inside the International Terminal 1F arrival lobby, near the arrival exit', hours: 'Varies', note: 'Unmanned kiosk: exchange foreign cash onto a WOWPASS card. Pre-ordered WOWPASS packages can be collected at the SKT counter near Door 1, 1F.', mapQuery: '김포국제공항 WOWPASS' },
+            { name: 'T-money card', where: 'CU on 3F of the International Terminal public area (07:00–23:00); convenience stores near Gimpo Airport Station', hours: '07:00–23:00', note: 'Stock varies — ask before paying. Top up with KRW cash. A NAMANE kiosk is at the 7-Eleven in Gimpo Airport Station B2.', mapQuery: '김포국제공항 CU' }
+          ]
+        },
+        {
+          id: 'sim', icon: '📱', title: 'eSIM / SIM pickup & roaming',
+          items: [
+            { name: 'SIM & roaming counters — 1F near Door 1', where: 'KT next to Door 1 · LG U+ between Door 1 and the subway escalator', hours: 'LG U+ 06:30–23:00 · KT when flights operate', note: 'Bring your passport and booking confirmation. Test your data before leaving the counter.', mapQuery: '김포국제공항 국제선 로밍센터' },
+            { name: 'Pre-ordered eSIM / SIM pickup', where: 'At the carrier counter named in your booking (usually 1F near Door 1)', hours: 'Check your voucher', note: 'Need Wi-Fi to activate? Free “Gimpo_Airport” Wi-Fi is available in the terminal.', mapQuery: '김포국제공항 1번 출입구' }
+          ]
+        },
+        {
+          id: 'transit', icon: '🚆', title: 'Transit — AREX, bus & taxis',
+          items: [
+            { name: 'AREX all-stop & subway — Gimpo Airport Station', where: 'From the west end of International Terminal 1F, follow subway signs down to Gimpo Airport Station B1 (gates); Seoul-bound platforms on B3', hours: 'First ~05:30 · last ~23:30', note: 'Only the all-stop train stops here (the Express does not). Gimpo Airport → Hongdae ₩1,650 (~14 min) · → Seoul Station ₩1,750 (~22 min) with T-money. Lines 5 and 9 also stop here.', mapQuery: '김포공항역' },
+            { name: 'Buses & limousine — 1F stands', where: 'City buses: Stand 4 · City-bound limousine 6003/6014/6101: Stand 6 · Incheon Airport-bound 6003/6014: Stand 7 · Intercity buses: 2F Stands 1–3', hours: 'Varies by route', note: 'No downtown Myeongdong/Seoul Station limousine from Gimpo — take the subway or a city bus (₩1,500). Limousine to southwest Seoul ₩8,000.', mapQuery: '김포국제공항 국제선 버스승강장' },
+            { name: 'Taxi stand — 1F arrivals', where: 'Right outside the 1F arrival exit', hours: '24h', note: 'Check the meter; cards are usually accepted. To central Seoul, the subway or a taxi takes 25–50 min depending on traffic.', mapQuery: '김포국제공항 국제선 택시승강장' },
+            { name: 'Domestic Terminal', where: 'Separate building next door — follow the signs / short walk via the station', hours: '—', note: 'If you arrive on a domestic flight, use the Domestic Terminal for SIM, T-money and taxis; the International Terminal is next door.', mapQuery: '김포국제공항 국내선터미널' }
+          ]
+        },
+        {
+          id: 'stores', icon: '🏪', title: 'Convenience stores & tax refund',
+          items: [
+            { name: 'Convenience stores', where: 'CU on 3F of the International Terminal public area · 7-Eleven at Gimpo Airport Station B2', hours: '07:00–23:00', note: 'Late night: look for convenience stores around the station.', mapQuery: '김포공항역 편의점' },
+            { name: 'Tax refund — 2F departure hall', where: 'Customs declaration desk / tax refund kiosk near Exit 3, 2F', hours: 'When flights operate', note: 'Scan your passport and refund voucher before check-in; customs may inspect the goods.', mapQuery: '김포국제공항 국제선 세관' },
+            { name: 'Information desk', where: '1F arrival lobby', hours: 'When flights operate', note: 'Ask for directions in English; free airport Wi-Fi.', mapQuery: '김포국제공항 안내소' }
+          ]
+        }
+      ]
+    }
+  };
+  var AIRPORT_ORDER = ['icn1', 'icn2', 'gmp'];
+
+  /* ------------------------------------------------------------------------
+   * 8. Nearby Essentials (GPS) — $0: NAVER Map search URLs only
+   * ---------------------------------------------------------------------- */
+  var NEARBY = [
+    { id: 'restroom', icon: '🚻', label: 'Public restrooms', hint: 'Public & open restrooms', query: '공중화장실 개방화장실' },
+    { id: 'pharmacy', icon: '💊', label: 'Pharmacy', hint: 'Open pharmacies', query: '약국' },
+    { id: 'er', icon: '🏥', label: 'Hospital / ER', hint: 'Emergency rooms', query: '병원 응급실' },
+    { id: 'clinic', icon: '🩺', label: 'English-friendly clinic', hint: 'Foreign patient clinics', query: '외국인 진료 병원' },
+    { id: 'cvs', icon: '🏪', label: '24h convenience store', hint: 'CU · GS25 · 7-Eleven', query: '편의점' },
+    { id: 'locker', icon: '🧳', label: 'Luggage locker', hint: 'Stations & malls', query: '물품보관함' },
+    { id: 'atm', icon: '🏧', label: 'Global ATM / exchange', hint: 'Foreign-card ATMs & money exchange', query: '글로벌 ATM 환전소' },
+    { id: 'cafe', icon: '☕', label: 'Cafe', hint: 'Coffee & a seat', query: '카페' }
+  ];
+  var RESTROOM_CARD = {
+    ko: '실례지만 화장실이 어디예요?',
+    ro: 'Sillyejiman hwajangsiri eodiyeyo?',
+    en: 'Excuse me, where is the restroom?',
+    kicker: 'RESTROOM · SHOW THIS TO ANYONE'
+  };
+  var HOSPITAL_CARD = {
+    ko: '안녕하세요, 몸이 아파서 진료 받으러 왔습니다. 여권과 여행자 보험이 있습니다.',
+    ro: 'Annyeonghaseyo, momi apaseo jinryo badeureo wasseumnida. Yeogwon-gwa yeohaengja boheomi isseumnida.',
+    en: 'Hello, I’m sick and need to see a doctor. I have my passport and travel insurance.',
+    kicker: 'HOSPITAL · SHOW THIS AT THE RECEPTION DESK'
+  };
+  var NEARBY_ZOOM = '16.00';
+
+  /* ------------------------------------------------------------------------
+   * 9. NAVER Map links (free: web search URL + optional nmap:// scheme)
+   * ---------------------------------------------------------------------- */
+  function naverWebUrl(query, center, zoom) {
+    var base = 'https://map.naver.com/p/search/' + encodeURIComponent(query);
+    if (center) {
+      return base + '?c=' + (zoom || NEARBY_ZOOM) + ',' + center.lng.toFixed(5) + ',' + center.lat.toFixed(5) + ',0,dh';
+    }
+    return base;
+  }
+
+  function openNaverMap(anchor) {
+    var query = anchor.dataset.mapQuery;
+    if (!query) return;
+    var lat = parseFloat(anchor.dataset.mapLat);
+    var lng = parseFloat(anchor.dataset.mapLng);
+    var zoom = anchor.dataset.mapZoom || NEARBY_ZOOM;
+    var hasCenter = isFinite(lat) && isFinite(lng);
+    var web = naverWebUrl(query, hasCenter ? { lat: lat, lng: lng } : null, zoom);
+    var isAndroid = /Android/i.test(navigator.userAgent || '');
+
+    if (isAndroid) {
+      /* Try the NAVER Map app first, fall back to the web search after ~1.2 s. */
+      var nmap = 'nmap://search?query=' + encodeURIComponent(query) + '&appname=com.kpass.pwa';
+      var openedApp = false;
+      var onHide = function () { openedApp = true; };
+      document.addEventListener('visibilitychange', onHide, { once: true });
+      window.setTimeout(function () {
+        document.removeEventListener('visibilitychange', onHide);
+        if (!openedApp && !document.hidden) window.open(web, '_blank', 'noopener');
+      }, 1200);
+      try { window.location.href = nmap; } catch (e) { window.open(web, '_blank', 'noopener'); }
+      return;
+    }
+    window.open(web, '_blank', 'noopener');
+  }
+
+  /* ------------------------------------------------------------------------
+   * 10. App state
+   * ---------------------------------------------------------------------- */
+  var state = {
+    tab: 'cards',
+    presetId: 'taxi',
+    modeByPreset: { pharmacy: 'pharmacy' },
+    mods: new Set(),
+    drafts: {},
+    current: { ko: '', ro: '', en: '', kicker: '', emergency: false },
+    appFilter: 'all',
+    checks: {},
+    airport: null,          /* selected/detected terminal id */
+    position: null,         /* { lat, lng, accuracy } */
+    locating: false,
+    overlay: null
+  };
+
+  /* ========================================================================
+   * 11. Theme
+   * ====================================================================== */
+  function applyTheme(mode) {
+    var root = document.documentElement;
+    root.setAttribute('data-theme', mode);
+    var meta = document.querySelector('meta[name="theme-color"]');
+    if (meta) meta.setAttribute('content', mode === 'dark' ? '#0B0F17' : '#1F45D6');
+    var btn = $('#btnTheme');
+    if (btn) {
+      btn.setAttribute('aria-label', mode === 'dark' ? 'Switch to light theme' : 'Switch to dark theme');
+      btn.setAttribute('title', mode === 'dark' ? 'Light mode' : 'Dark mode');
+      btn.dataset.theme = mode;
+    }
+  }
+  function initTheme() {
+    var mode = document.documentElement.getAttribute('data-theme');
+    if (mode !== 'light' && mode !== 'dark') {
+      mode = window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light';
+    }
+    applyTheme(mode);
+    var btn = $('#btnTheme');
+    if (btn) {
+      btn.addEventListener('click', function () {
+        var next = document.documentElement.getAttribute('data-theme') === 'dark' ? 'light' : 'dark';
+        applyTheme(next);
+        try { window.localStorage.setItem(KEYS.theme, next); } catch (e) { /* ignore */ }
+      });
+    }
+    if (window.matchMedia) {
+      var mq = window.matchMedia('(prefers-color-scheme: dark)');
+      var onChange = function (e) {
+        var stored = null;
+        try { stored = window.localStorage.getItem(KEYS.theme); } catch (err) { /* ignore */ }
+        if (stored !== 'light' && stored !== 'dark') applyTheme(e.matches ? 'dark' : 'light');
+      };
+      if (mq.addEventListener) mq.addEventListener('change', onChange);
+      else if (mq.addListener) mq.addListener(onChange);
+    }
+  }
+
+  /* ========================================================================
+   * 12. Main tabs
+   * ====================================================================== */
+  var TABS = ['cards', 'apps', 'checklist', 'survival'];
+  function activateTab(tab, opts) {
+    opts = opts || {};
+    if (TABS.indexOf(tab) === -1) tab = 'cards';
+    state.tab = tab;
+    $$('.tabbar [role="tab"]').forEach(function (btn) {
+      var on = btn.getAttribute('data-tab') === tab;
+      btn.setAttribute('aria-selected', on ? 'true' : 'false');
+      btn.tabIndex = on ? 0 : -1;
+      btn.classList.toggle('is-active', on);
+    });
+    $$('.panel').forEach(function (panel) {
+      var on = panel.id === 'panel-' + tab;
+      panel.hidden = !on;
+      panel.classList.toggle('is-active', on);
+    });
+    if (opts.updateUrl !== false) {
+      try {
+        var url = new URL(window.location.href);
+        if (tab === 'cards') url.searchParams.delete('tab'); else url.searchParams.set('tab', tab);
+        window.history.replaceState(null, '', url.toString());
+      } catch (e) { /* ignore */ }
+    }
+    if (opts.focus) {
+      var panel = document.getElementById('panel-' + tab);
+      if (panel) panel.focus({ preventScroll: true });
+    }
+    if (opts.scroll) window.scrollTo({ top: 0, behavior: 'smooth' });
+  }
+  function initTabs() {
+    var tabs = $$('.tabbar [role="tab"]');
+    tabs.forEach(function (btn) {
+      btn.addEventListener('click', function () {
+        activateTab(btn.getAttribute('data-tab'), { scroll: true });
+      });
+      btn.addEventListener('keydown', function (ev) {
+        var idx = tabs.indexOf(btn);
+        var next = null;
+        if (ev.key === 'ArrowRight') next = tabs[(idx + 1) % tabs.length];
+        if (ev.key === 'ArrowLeft') next = tabs[(idx - 1 + tabs.length) % tabs.length];
+        if (ev.key === 'Home') next = tabs[0];
+        if (ev.key === 'End') next = tabs[tabs.length - 1];
+        if (next) {
+          ev.preventDefault();
+          next.focus();
+          activateTab(next.getAttribute('data-tab'));
+        }
+      });
+    });
+    var params = new URLSearchParams(window.location.search);
+    var fromUrl = params.get('tab');
+    activateTab(TABS.indexOf(fromUrl) !== -1 ? fromUrl : 'cards', { updateUrl: false });
+  }
+
+  /* ========================================================================
+   * 13. Speech, copy, fullscreen overlay
+   * ====================================================================== */
+  var koVoice = null;
+  var speakingTimer = null;
+  var speakingBtn = null;
+  function refreshVoices() {
+    if (!('speechSynthesis' in window)) return;
+    try {
+      var voices = window.speechSynthesis.getVoices() || [];
+      koVoice = voices.find(function (v) { return (v.lang || '').toLowerCase().indexOf('ko') === 0; }) || null;
+    } catch (e) { koVoice = null; }
+  }
+  function setSpeaking(btn, on) {
+    if (!btn) return;
+    if (on) {
+      if (!btn.dataset.label) btn.dataset.label = btn.textContent;
+      btn.textContent = '🔊 Speaking…';
+      btn.classList.add('is-speaking');
+    } else {
+      if (btn.dataset.label) btn.textContent = btn.dataset.label;
+      btn.classList.remove('is-speaking');
+    }
+  }
+  function speakKorean(text, btn, rate) {
+    if (!text) return;
+    var speed = (typeof rate === 'number' && rate > 0) ? rate : 1;
+    if (!('speechSynthesis' in window) || typeof window.SpeechSynthesisUtterance !== 'function') {
+      toast('Speech is not supported on this browser. Copy or show the card, or use the pronunciation hint to practice.');
+      return;
+    }
+    try {
+      window.speechSynthesis.cancel();
+      if (speakingBtn && speakingBtn !== btn) setSpeaking(speakingBtn, false);
+      if (!koVoice) refreshVoices();
+      var voices = [];
+      try { voices = window.speechSynthesis.getVoices() || []; } catch (e0) { voices = []; }
+      if (voices.length && !koVoice) {
+        if (speakingBtn) { setSpeaking(speakingBtn, false); speakingBtn = null; }
+        toast('No Korean voice is installed on this device. Add Korean text-to-speech in your phone settings — for now, use the pronunciation hint to practice.');
+        return;
+      }
+      var utter = new window.SpeechSynthesisUtterance(text);
+      utter.lang = 'ko-KR';
+      utter.rate = speed;
+      utter.pitch = 1;
+      if (koVoice) utter.voice = koVoice;
+      speakingBtn = btn || null;
+      setSpeaking(btn, true);
+      window.clearTimeout(speakingTimer);
+      var reset = function () { setSpeaking(btn, false); if (speakingBtn === btn) speakingBtn = null; };
+      utter.onend = reset;
+      utter.onerror = function (ev) {
+        reset();
+        if (ev && (ev.error === 'language-unavailable' || ev.error === 'voice-unavailable' || ev.error === 'synthesis-unavailable' || ev.error === 'not-allowed')) {
+          toast('No Korean voice is available on this device. Copy or show the card, or use the pronunciation hint to practice.');
+        }
+      };
+      speakingTimer = window.setTimeout(reset, Math.max(14000, text.length * 450));
+      window.speechSynthesis.speak(utter);
+    } catch (e) {
+      setSpeaking(btn, false);
+      if (speakingBtn === btn) speakingBtn = null;
+      toast('Could not play speech. Copy or show the card, or use the pronunciation hint to practice.');
+    }
+  }
+  function legacyCopy(text) {
+    try {
+      var ta = document.createElement('textarea');
+      ta.value = text;
+      ta.setAttribute('readonly', '');
+      ta.style.position = 'fixed';
+      ta.style.top = '-1000px';
+      ta.style.opacity = '0';
+      document.body.appendChild(ta);
+      ta.select();
+      ta.setSelectionRange(0, ta.value.length);
+      var ok = document.execCommand('copy');
+      document.body.removeChild(ta);
+      return ok;
+    } catch (e) { return false; }
+  }
+  function copyText(text, okMessage, failMessage) {
+    if (!text) return;
+    var ok = okMessage || 'Korean copied — paste it anywhere.';
+    var fail = failMessage || 'Could not copy automatically. Long-press the Korean text to copy.';
+    if (navigator.clipboard && navigator.clipboard.writeText) {
+      navigator.clipboard.writeText(text).then(function () {
+        toast(ok);
+      }).catch(function () {
+        if (legacyCopy(text)) toast(ok);
+        else toast(fail);
+      });
+    } else if (legacyCopy(text)) {
+      toast(ok);
+    } else {
+      toast(fail);
+    }
+  }
+
+  var wakeLock = null;
+  function requestWakeLock() {
+    try {
+      if (navigator.wakeLock && navigator.wakeLock.request) {
+        navigator.wakeLock.request('screen').then(function (lock) { wakeLock = lock; }).catch(function () { /* ignore */ });
+      }
+    } catch (e) { /* ignore */ }
+  }
+  function releaseWakeLock() {
+    try { if (wakeLock && wakeLock.release) wakeLock.release(); } catch (e) { /* ignore */ }
+    wakeLock = null;
+  }
+  function openFullscreen(payload) {
+    var overlay = $('#fsOverlay');
+    if (!overlay) return;
+    state.overlay = payload;
+    $('#fsKicker').textContent = payload.kicker || 'SHOW THIS SCREEN';
+    $('#fsKo').textContent = payload.ko;
+    var pairEl = $('#fsPair');
+    if (pairEl) {
+      if (payload.pair && payload.pair.ko) {
+        pairEl.textContent = payload.pair.ko + ' (' + payload.pair.en + ')';
+        pairEl.hidden = false;
+      } else {
+        pairEl.textContent = '';
+        pairEl.hidden = true;
+      }
+    }
+    var roEl = $('#fsRo');
+    roEl.textContent = payload.ro || '';
+    roEl.hidden = !payload.ro;
+    var enEl = $('#fsEn');
+    enEl.textContent = payload.en || '';
+    enEl.hidden = !payload.en;
+    overlay.hidden = false;
+    window.requestAnimationFrame(function () { overlay.classList.add('is-open'); });
+    document.body.classList.add('no-scroll');
+    requestWakeLock();
+    try { if (overlay.requestFullscreen) overlay.requestFullscreen().catch(function () { /* ignore */ }); } catch (e) { /* ignore */ }
+    var closeBtn = $('#fsClose');
+    if (closeBtn) window.setTimeout(function () { closeBtn.focus(); }, 60);
+  }
+  function closeFullscreen() {
+    var overlay = $('#fsOverlay');
+    if (!overlay) return;
+    overlay.classList.remove('is-open');
+    overlay.hidden = true;
+    document.body.classList.remove('no-scroll');
+    releaseWakeLock();
+    try { if (document.fullscreenElement && document.exitFullscreen) document.exitFullscreen().catch(function () { /* ignore */ }); } catch (e) { /* ignore */ }
+  }
+  function initOverlay() {
+    var overlay = $('#fsOverlay');
+    if (!overlay) return;
+    $('#fsClose').addEventListener('click', closeFullscreen);
+    $('#fsSpeak').addEventListener('click', function () {
+      if (state.overlay) speakKorean(state.overlay.ko, this, 1.0);
+    });
+    var fsSlow = $('#fsSlow');
+    if (fsSlow) {
+      fsSlow.addEventListener('click', function () {
+        if (state.overlay) speakKorean(state.overlay.ko, this, 0.7);
+      });
+    }
+    $('#fsCopy').addEventListener('click', function () {
+      if (state.overlay) copyText(state.overlay.ko);
+    });
+    document.addEventListener('keydown', function (ev) {
+      if (ev.key === 'Escape' && !overlay.hidden) closeFullscreen();
+    });
+    document.addEventListener('fullscreenchange', function () {
+      if (!document.fullscreenElement && !overlay.hidden && overlay.classList.contains('is-open')) {
+        /* user left fullscreen via Esc — keep the overlay usable; Esc handler closes it */
+      }
+    });
+  }
+
+  /* ========================================================================
+   * 14. Korean Action Cards
+   * ====================================================================== */
+  function getPreset() {
+    return PRESETS.find(function (p) { return p.id === state.presetId; }) || PRESETS[0];
+  }
+  function getMode(preset) {
+    if (!preset.modes) return preset;
+    var modeId = state.modeByPreset[preset.id] || preset.modes[0].id;
+    return preset.modes.find(function (m) { return m.id === modeId; }) || preset.modes[0];
+  }
+  function renderPresetStrip() {
+    var strip = $('#presetStrip');
+    if (!strip) return;
+    clear(strip);
+    PRESETS.forEach(function (p) {
+      var btn = el('button', {
+        type: 'button',
+        class: 'preset' + (p.id === state.presetId ? ' is-active' : ''),
+        'aria-pressed': p.id === state.presetId ? 'true' : 'false',
+        dataset: { preset: p.id },
+        onclick: function () { selectPreset(p.id); }
+      }, [
+        el('span', { class: 'preset-icon', 'aria-hidden': 'true', text: p.icon }),
+        el('span', { class: 'preset-text' }, [
+          el('span', { class: 'preset-name', text: p.name }),
+          el('span', { class: 'preset-ko', lang: 'ko', text: p.koLabel })
+        ])
+      ]);
+      strip.appendChild(btn);
+    });
+  }
+  function selectPreset(id) {
+    if (state.presetId === id) return;
+    /* remember what was typed for the old preset */
+    var input = $('#cardInput');
+    if (input) state.drafts[state.presetId] = input.value;
+    state.presetId = id;
+    var preset = getPreset();
+    var config = getMode(preset);
+    state.mods = new Set(config.defaultMods || []);
+    renderPresetStrip();
+    renderPresetFields({ restoreDraft: true });
+    renderMods();
+    updateCard();
+  }
+  function renderModeToggle(preset) {
+    var wrap = $('#modeToggle');
+    if (!wrap) return;
+    clear(wrap);
+    if (!preset.modes) { wrap.hidden = true; return; }
+    wrap.hidden = false;
+    var active = getMode(preset).id;
+    preset.modes.forEach(function (m) {
+      wrap.appendChild(el('button', {
+        type: 'button',
+        class: 'mode-btn' + (m.id === active ? ' is-active' : ''),
+        'aria-pressed': m.id === active ? 'true' : 'false',
+        text: m.label,
+        onclick: function () {
+          if (state.modeByPreset[preset.id] === m.id) return;
+          state.modeByPreset[preset.id] = m.id;
+          state.mods = new Set(m.defaultMods || []);
+          renderPresetFields({ restoreDraft: false });
+          renderMods();
+          updateCard();
+        }
+      }));
+    });
+  }
+  function renderPresetFields(opts) {
+    opts = opts || {};
+    var preset = getPreset();
+    var config = getMode(preset);
+    var input = $('#cardInput');
+    var label = $('#cardInputLabel');
+    var hint = $('#cardInputHint');
+    var note = $('#presetNote');
+    var kicker = $('#cardKicker');
+    var kickerIcon = $('#cardKickerIcon');
+
+    if (label) label.textContent = config.inputLabel;
+    if (input) {
+      input.placeholder = config.placeholder;
+      var draft = state.drafts[preset.id];
+      input.value = opts.restoreDraft && typeof draft === 'string' ? draft : config.defaultValue;
+      input.setAttribute('aria-label', config.inputLabel);
+    }
+    if (hint) hint.textContent = config.inputHint;
+    if (note) note.textContent = config.note || '';
+    if (note) note.hidden = !config.note;
+    if (kicker) kicker.textContent = config.kicker;
+    if (kickerIcon) kickerIcon.textContent = preset.icon;
+
+    renderModeToggle(preset);
+
+    /* suggestion chips */
+    var chips = $('#suggestionChips');
+    if (chips) {
+      clear(chips);
+      var items = tagSuggestions(config.suggestionTag, config.suggestions).filter(function (e) {
+        return config.suggestions.length === 0 ? false : config.suggestions.indexOf(e.en) !== -1;
+      });
+      if (config.suggestionTag && items.length) {
+        chips.hidden = false;
+        items.forEach(function (entry) {
+          chips.appendChild(el('button', {
+            type: 'button',
+            class: 'chip',
+            'aria-label': 'Use ' + (entry.short || entry.en),
+            text: entry.short || entry.en,
+            onclick: function () {
+              input.value = entry.en;
+              state.drafts[preset.id] = input.value;
+              updateCard();
+              input.focus();
+            }
+          }));
+        });
+      } else {
+        chips.hidden = true;
+      }
+    }
+
+    /* NAVER Map lookup under the input */
+    var mapLink = $('#mapLookup');
+    if (mapLink) {
+      mapLink.hidden = !preset.mapLookup;
+      if (preset.mapLookup) mapLink.dataset.mapZoom = '16.00';
+    }
+    var emergencyBar = $('#emergencyBar');
+    if (emergencyBar) emergencyBar.hidden = !config.emergency;
+  }
+  function renderMods() {
+    var row = $('#modifierPills');
+    if (!row) return;
+    clear(row);
+    var config = getMode(getPreset());
+    (config.mods || []).forEach(function (m) {
+      var on = state.mods.has(m.id);
+      row.appendChild(el('button', {
+        type: 'button',
+        class: 'pill' + (on ? ' is-on' : ''),
+        'aria-pressed': on ? 'true' : 'false',
+        text: m.label,
+        onclick: function () {
+          if (state.mods.has(m.id)) state.mods.delete(m.id); else state.mods.add(m.id);
+          renderMods();
+          updateCard();
+        }
+      }));
+    });
+  }
+  function updateCard() {
+    var preset = getPreset();
+    var config = getMode(preset);
+    var input = $('#cardInput');
+    var raw = (input && input.value.trim()) || config.defaultValue || '';
+    var value = localize(raw);
+    var mods = (config.mods || []).filter(function (m) { return state.mods.has(m.id); });
+    var built = config.build(value, mods);
+    if (value.kind === 'korean') built.en = '';
+    if (value.kind === 'empty') { built.ko = ''; built.ro = ''; built.en = ''; }
+
+    var koEl = $('#cardKo');
+    var roEl = $('#cardRo');
+    var enEl = $('#cardEn');
+    var hintEl = $('#cardHint');
+    var mapLink = $('#mapLookup');
+
+    if (koEl) koEl.textContent = built.ko;
+    if (roEl) roEl.textContent = built.ro;
+    var pronBlock = $('#pronBlock');
+    if (pronBlock) pronBlock.hidden = !built.ro;
+    if (enEl) { enEl.textContent = built.en; enEl.hidden = !built.en; }
+
+    /* Bilingual pair: the English the user typed + its Korean translation side by side */
+    var showPair = value.matched && (value.kind === 'exact' || value.kind === 'composed' || value.kind === 'mixed');
+    var bi = $('#bilingual');
+    if (bi) {
+      bi.hidden = !showPair;
+      if (showPair) {
+        $('#biKo').textContent = value.ko;
+        $('#biEn').textContent = '(' + raw + ')';
+        var biRo = $('#biRo');
+        if (biRo) {
+          biRo.textContent = value.ro ? '🗣 ' + value.ro : '';
+          biRo.hidden = !value.ro;
+        }
+      }
+    }
+    var pair = showPair ? { ko: value.ko, en: raw } : null;
+
+    var hint = '';
+    if (value.kind === 'raw') hint = 'No Korean name found for that text, so it stays in English. Try a suggestion, or search it on NAVER Map and paste the Korean name.';
+    else if (value.kind === 'korean') hint = 'You typed Korean — using your text as typed. The pronunciation hint is approximate.';
+    else if (value.kind === 'mixed') hint = 'Some words were translated from your English. Check the Korean name before showing it.';
+    if (hintEl) { hintEl.textContent = hint; hintEl.hidden = !hint; }
+
+    state.current = { ko: built.ko, ro: built.ro, en: built.en, kicker: config.kicker, emergency: !!config.emergency, raw: raw, pair: pair };
+
+    if (mapLink && preset.mapLookup) {
+      mapLink.dataset.mapQuery = raw;
+      mapLink.setAttribute('href', naverWebUrl(raw));
+      var mapLabel = $('#mapLookupLabel');
+      if (mapLabel) mapLabel.textContent = preset.mapHint || 'Look up on NAVER Map';
+    }
+  }
+  function initCards() {
+    var input = $('#cardInput');
+    if (!input) return;
+    var preset = getPreset();
+    var config = getMode(preset);
+    state.mods = new Set(config.defaultMods || []);
+    renderPresetStrip();
+    renderPresetFields({ restoreDraft: false });
+    renderMods();
+    updateCard();
+
+    input.addEventListener('input', function () {
+      var p = getPreset();
+      state.drafts[p.id] = input.value;
+      updateCard();
+    });
+    input.addEventListener('keydown', function (ev) {
+      if (ev.key === 'Enter' && state.current.ko) {
+        ev.preventDefault();
+        openFullscreen(state.current);
+      }
+    });
+
+    $('#btnCopy').addEventListener('click', function () { copyText(state.current.ko); });
+    $('#btnListen').addEventListener('click', function () { speakKorean(state.current.ko, this, 1.0); });
+    $('#btnSlow').addEventListener('click', function () { speakKorean(state.current.ko, this, 0.7); });
+    $('#btnFullscreen').addEventListener('click', function () { openFullscreen(state.current); });
+    $('#btnEmergencyFullscreen').addEventListener('click', function () { openFullscreen(state.current); });
+
+    if ('speechSynthesis' in window) {
+      refreshVoices();
+      if (window.speechSynthesis.addEventListener) {
+        window.speechSynthesis.addEventListener('voiceschanged', refreshVoices);
+      } else {
+        window.speechSynthesis.onvoiceschanged = refreshVoices;
+      }
+    }
+  }
+
+  /* ========================================================================
+   * 15. Essential Korea Apps directory
+   * ====================================================================== */
+  function linkButton(href, label, ariaLabel, extraClass) {
+    return el('a', {
+      class: 'btn-link' + (extraClass ? ' ' + extraClass : ''),
+      href: href,
+      target: '_blank',
+      rel: 'noopener noreferrer',
+      'aria-label': ariaLabel,
+      text: label
+    });
+  }
+  function buildAppCard(app) {
+    var badges = el('div', { class: 'badges' }, app.badges.map(function (b) {
+      return el('span', { class: 'badge badge-' + b.tone, text: b.text });
+    }));
+    var steps = el('ol', { class: 'app-steps' }, app.steps.map(function (s) { return el('li', { text: s }); }));
+
+    var links = el('div', { class: 'app-links' }, [
+      app.links.ios ? linkButton(app.links.ios, 'App Store ↗', app.name + ' on the App Store (opens in a new tab)') : null,
+      app.links.android ? linkButton(app.links.android, 'Google Play ↗', app.name + ' on Google Play (opens in a new tab)') : null,
+      app.links.web ? linkButton(app.links.web, 'Website ↗', app.name + ' website (opens in a new tab)', 'btn-link-ghost') : null
+    ]);
+
+    var details = el('details', { class: 'app-guide', dataset: { appGuide: app.id } }, [
+      el('summary', { class: 'app-guide-summary' }, [
+        el('span', { text: 'Step-by-step setup' }),
+        el('span', { class: 'chev', 'aria-hidden': 'true', text: '▾' })
+      ]),
+      steps
+    ]);
+
+    var card = el('article', { class: 'app-card', dataset: { app: app.id }, 'aria-labelledby': 'app-title-' + app.id }, [
+      el('div', { class: 'app-head' }, [
+        el('span', { class: 'app-icon', 'aria-hidden': 'true', text: app.icon }),
+        el('div', { class: 'app-heading' }, [
+          el('h3', { class: 'app-name', id: 'app-title-' + app.id, text: app.name }),
+          el('p', { class: 'app-ko' }, [
+            el('span', { lang: 'ko', text: app.ko }),
+            el('span', { class: 'dot', 'aria-hidden': 'true', text: ' · ' }),
+            el('span', { text: app.categoryLabel })
+          ])
+        ])
+      ]),
+      el('p', { class: 'app-verdict', text: app.verdict }),
+      badges,
+      el('p', { class: 'app-caveat', text: app.caveat }),
+      details,
+      links,
+      el('p', { class: 'app-checked' }, [
+        el('span', { class: 'checked-dot', 'aria-hidden': 'true', text: '✓' }),
+        ' Checked December 2026 — app rules change; confirm in the store listing before you rely on it.'
+      ])
+    ]);
+    return card;
+  }
+  function renderApps() {
+    var grid = $('#appGrid');
+    if (!grid) return;
+    clear(grid);
+    var list = APPS.filter(function (a) { return state.appFilter === 'all' || a.category === state.appFilter; });
+    list.forEach(function (app) { grid.appendChild(buildAppCard(app)); });
+    var count = $('#appCount');
+    if (count) count.textContent = 'Showing ' + list.length + ' of ' + APPS.length + ' apps';
+    var empty = $('#appEmpty');
+    if (empty) empty.hidden = list.length !== 0;
+  }
+  function initApps() {
+    var filters = $('#appFilters');
+    if (!filters) return;
+    clear(filters);
+    APP_CATEGORIES.forEach(function (cat) {
+      var count = cat.id === 'all' ? APPS.length : APPS.filter(function (a) { return a.category === cat.id; }).length;
+      filters.appendChild(el('button', {
+        type: 'button',
+        class: 'chip chip-filter' + (cat.id === state.appFilter ? ' is-active' : ''),
+        'aria-pressed': cat.id === state.appFilter ? 'true' : 'false',
+        dataset: { filter: cat.id },
+        onclick: function () {
+          state.appFilter = cat.id;
+          $$('#appFilters .chip').forEach(function (b) {
+            var on = b.getAttribute('data-filter') === cat.id;
+            b.classList.toggle('is-active', on);
+            b.setAttribute('aria-pressed', on ? 'true' : 'false');
+          });
+          renderApps();
+        }
+      }, [cat.label + ' ', el('span', { class: 'chip-count', text: String(count) })]));
+    });
+    renderApps();
+  }
+  function openAppGuide(appId) {
+    var app = APPS.find(function (a) { return a.id === appId; });
+    if (!app) return;
+    if (state.appFilter !== 'all' && app.category !== state.appFilter) {
+      state.appFilter = 'all';
+      $$('#appFilters .chip').forEach(function (b) {
+        var on = b.getAttribute('data-filter') === 'all';
+        b.classList.toggle('is-active', on);
+        b.setAttribute('aria-pressed', on ? 'true' : 'false');
+      });
+      renderApps();
+    }
+    activateTab('apps', { updateUrl: true });
+    var card = document.querySelector('.app-card[data-app="' + appId + '"]');
+    if (!card) return;
+    var details = card.querySelector('details');
+    if (details) details.open = true;
+    window.requestAnimationFrame(function () {
+      card.scrollIntoView({ behavior: 'smooth', block: 'center' });
+      card.classList.add('is-flash');
+      window.setTimeout(function () { card.classList.remove('is-flash'); }, 1600);
+    });
+  }
+
+  /* ========================================================================
+   * 16. 10-Minute Arrival Checklist
+   * ====================================================================== */
+  function loadChecklist() {
+    var saved = storage.get(KEYS.checklist, {});
+    var checks = {};
+    CHECKLIST.forEach(function (item) { checks[item.id] = !!(saved && saved[item.id]); });
+    return checks;
+  }
+  function updateChecklistProgress() {
+    var done = CHECKLIST.filter(function (i) { return state.checks[i.id]; }).length;
+    var total = CHECKLIST.length;
+    var pct = Math.round((done / total) * 100);
+    var count = $('#checkCount');
+    var fill = $('#checkFill');
+    var bar = $('#checkProgress');
+    var status = $('#checkStatus');
+    var doneMsg = $('#checkDone');
+    if (count) count.textContent = done + ' of ' + total + ' done';
+    if (fill) fill.style.width = pct + '%';
+    if (bar) bar.setAttribute('aria-valuenow', String(done));
+    if (status) {
+      if (done === 0) status.textContent = 'Start with data that can receive SMS.';
+      else if (done === total) status.textContent = 'All set — you’re ready for Korea!';
+      else if (done >= total - 2) status.textContent = 'Almost there — ' + (total - done) + ' to go.';
+      else status.textContent = 'Nice start — ' + (total - done) + ' to go.';
+    }
+    if (doneMsg) doneMsg.hidden = done !== total;
+    return done;
+  }
+  function renderChecklist() {
+    var list = $('#checkList');
+    if (!list) return;
+    clear(list);
+    CHECKLIST.forEach(function (item) {
+      var input = el('input', {
+        type: 'checkbox',
+        class: 'check-input',
+        id: 'check-' + item.id,
+        checked: state.checks[item.id] ? true : false
+      });
+      input.addEventListener('change', function () {
+        state.checks[item.id] = input.checked;
+        storage.set(KEYS.checklist, state.checks);
+        li.classList.toggle('is-done', input.checked);
+        updateChecklistProgress();
+      });
+      var label = el('label', { class: 'check-main', for: 'check-' + item.id }, [
+        el('span', { class: 'check-icon', 'aria-hidden': 'true', text: item.icon }),
+        el('span', { class: 'check-text' }, [
+          el('span', { class: 'check-titleline' }, [
+            el('span', { class: 'check-title', text: item.title }),
+            el('span', { class: 'check-time', text: item.time })
+          ]),
+          el('span', { class: 'check-desc', text: item.desc })
+        ])
+      ]);
+      var li = el('li', { class: 'check-item' + (state.checks[item.id] ? ' is-done' : ''), dataset: { check: item.id } }, [
+        input,
+        label,
+        item.appId ? el('button', {
+          type: 'button',
+          class: 'check-link',
+          'aria-label': 'Open the ' + item.title + ' guide',
+          text: 'Guide →',
+          onclick: function () { openAppGuide(item.appId); }
+        }) : null
+      ]);
+      list.appendChild(li);
+    });
+    updateChecklistProgress();
+  }
+  function initChecklist() {
+    if (!$('#checkList')) return;
+    state.checks = loadChecklist();
+    renderChecklist();
+    var reset = $('#checkReset');
+    if (reset) {
+      reset.addEventListener('click', function () {
+        state.checks = {};
+        storage.remove(KEYS.checklist);
+        renderChecklist();
+        toast('Checklist reset.');
+      });
+    }
+  }
+
+  /* ========================================================================
+   * 17. Airport Mode (location-based)
+   * ====================================================================== */
+  function haversineKm(a, b) {
+    var R = 6371;
+    var toRad = function (d) { return (d * Math.PI) / 180; };
+    var dLat = toRad(b.lat - a.lat);
+    var dLng = toRad(b.lng - a.lng);
+    var lat1 = toRad(a.lat);
+    var lat2 = toRad(b.lat);
+    var h = Math.sin(dLat / 2) * Math.sin(dLat / 2) + Math.cos(lat1) * Math.cos(lat2) * Math.sin(dLng / 2) * Math.sin(dLng / 2);
+    return 2 * R * Math.asin(Math.min(1, Math.sqrt(h)));
+  }
+  function fmtKm(km) {
+    if (km < 1) return Math.round(km * 1000) + ' m';
+    if (km < 10) return km.toFixed(1) + ' km';
+    return Math.round(km) + ' km';
+  }
+
+  function renderTerminalPicker() {
+    var picker = $('#terminalPicker');
+    if (!picker) return;
+    clear(picker);
+    AIRPORT_ORDER.forEach(function (id) {
+      var ap = AIRPORTS[id];
+      var on = state.airport === id;
+      picker.appendChild(el('button', {
+        type: 'button',
+        class: 'terminal-btn' + (on ? ' is-active' : ''),
+        'aria-pressed': on ? 'true' : 'false',
+        dataset: { terminal: id },
+        onclick: function () { selectAirport(id, { manual: true }); }
+      }, [
+        el('span', { class: 'terminal-code', text: id === 'gmp' ? 'GMP' : id.toUpperCase().replace('ICN', 'ICN ') }),
+        el('span', { class: 'terminal-name', text: ap.pickerLabel })
+      ]));
+    });
+  }
+  function selectAirport(id, opts) {
+    if (!AIRPORTS[id]) return;
+    state.airport = id;
+    storage.set(KEYS.airport, id);
+    renderTerminalPicker();
+    renderAirportGroups();
+    if (opts && opts.manual) setAirportStatus('Showing ' + AIRPORTS[id].name + ' — tap a spot to open it in NAVER Map.', false);
+  }
+  function setAirportStatus(text, isDetected) {
+    var elStatus = $('#airportStatus');
+    if (!elStatus) return;
+    elStatus.textContent = text;
+    elStatus.classList.toggle('is-detected', !!isDetected);
+  }
+  function renderAirportGroups() {
+    var wrap = $('#airportGroups');
+    if (!wrap) return;
+    clear(wrap);
+    var ap = state.airport ? AIRPORTS[state.airport] : null;
+    if (!ap) {
+      wrap.appendChild(el('div', { class: 'airport-empty' }, [
+        el('p', { text: 'Pick a terminal above (or tap “Use my location” when you land) to see currency exchange, SIM counters, transit and tax-refund spots.' })
+      ]));
+      return;
+    }
+    var center = { lat: ap.lat, lng: ap.lng };
+    var summary = el('p', { class: 'airport-summary' }, [
+      el('strong', { text: ap.name }),
+      ' — ' + ap.groups.reduce(function (n, g) { return n + g.items.length; }, 0) + ' spots shown. Locations checked December 2026; follow the signs on the day.'
+    ]);
+    wrap.appendChild(summary);
+    ap.groups.forEach(function (group) {
+      var items = group.items.map(function (item) {
+        var web = naverWebUrl(item.mapQuery, center, '17.00');
+        var mapLink = el('a', {
+          class: 'spot-map',
+          href: web,
+          target: '_blank',
+          rel: 'noopener noreferrer',
+          dataset: { mapQuery: item.mapQuery, mapLat: String(ap.lat), mapLng: String(ap.lng), mapZoom: '17.00' },
+          'aria-label': 'Open ' + item.name + ' in NAVER Map (opens in a new tab)'
+        }, ['Open in NAVER Map ', el('span', { 'aria-hidden': 'true', text: '↗' })]);
+        return el('li', { class: 'spot' }, [
+          el('div', { class: 'spot-head' }, [
+            el('h5', { class: 'spot-name', text: item.name }),
+            mapLink
+          ]),
+          el('p', { class: 'spot-where' }, [el('span', { class: 'spot-pin', 'aria-hidden': 'true', text: '📍' }), ' ' + item.where]),
+          item.hours ? el('p', { class: 'spot-hours' }, [el('span', { 'aria-hidden': 'true', text: '🕒' }), ' ' + item.hours]) : null,
+          item.note ? el('p', { class: 'spot-note', text: item.note }) : null
+        ]);
+      });
+      wrap.appendChild(el('section', { class: 'airport-group', 'aria-label': group.title }, [
+        el('h4', { class: 'airport-group-title' }, [
+          el('span', { class: 'group-icon', 'aria-hidden': 'true', text: group.icon }),
+          group.title,
+          el('span', { class: 'group-count', text: String(group.items.length) })
+        ]),
+        el('ul', { class: 'spot-list' }, items)
+      ]));
+    });
+  }
+  function applyAirportFromPosition(pos) {
+    var nearest = null;
+    AIRPORT_ORDER.forEach(function (id) {
+      var ap = AIRPORTS[id];
+      var d = haversineKm(pos, { lat: ap.lat, lng: ap.lng });
+      if (!nearest || d < nearest.dist) nearest = { id: id, ap: ap, dist: d };
+    });
+    if (!nearest) return;
+    if (nearest.dist <= nearest.ap.radiusKm) {
+      state.airport = nearest.id;
+      storage.set(KEYS.airport, nearest.id);
+      renderTerminalPicker();
+      renderAirportGroups();
+      setAirportStatus('You’re at ' + nearest.ap.name + ' (about ' + fmtKm(nearest.dist) + ' away). Showing this terminal’s spots.', true);
+    } else {
+      setAirportStatus('You don’t seem to be at ICN or Gimpo — nearest is ' + nearest.ap.pickerLabel + ' (~' + fmtKm(nearest.dist) + '). Pick a terminal above to browse.', false);
+    }
+  }
+  function initAirport() {
+    if (!$('#airport')) return;
+    var saved = storage.get(KEYS.airport, null);
+    state.airport = (saved && AIRPORTS[saved]) ? saved : null;
+    renderTerminalPicker();
+    renderAirportGroups();
+    if (state.airport) {
+      setAirportStatus('Showing ' + AIRPORTS[state.airport].name + ' (saved choice). Tap “Use my location” when you land to auto-detect.', false);
+    }
+    var locateBtn = $('#btnLocate');
+    if (locateBtn) locateBtn.addEventListener('click', function () { requestLocation(); });
+  }
+
+  /* ========================================================================
+   * 18. Nearby Essentials (GPS)
+   * ====================================================================== */
+  function renderNearby() {
+    var grid = $('#nearbyGrid');
+    if (!grid) return;
+    clear(grid);
+    var pos = state.position;
+    NEARBY.forEach(function (item) {
+      var web = naverWebUrl(item.query, pos || null, NEARBY_ZOOM);
+      var attrs = {
+        class: 'nearby-item' + (pos ? ' is-centered' : ''),
+        href: web,
+        target: '_blank',
+        rel: 'noopener noreferrer',
+        dataset: { mapQuery: item.query, nearby: item.id },
+        'aria-label': item.label + ' — open NAVER Map search' + (pos ? ' centred on your location' : '')
+      };
+      if (pos) {
+        attrs.dataset.mapLat = String(pos.lat);
+        attrs.dataset.mapLng = String(pos.lng);
+        attrs.dataset.mapZoom = NEARBY_ZOOM;
+      }
+      grid.appendChild(el('a', attrs, [
+        el('span', { class: 'nearby-icon', 'aria-hidden': 'true', text: item.icon }),
+        el('span', { class: 'nearby-text' }, [
+          el('span', { class: 'nearby-label', text: item.label }),
+          el('span', { class: 'nearby-hint', text: item.hint + ' · ' + item.query })
+        ]),
+        el('span', { class: 'nearby-arrow', 'aria-hidden': 'true', text: '↗' })
+      ]));
+    });
+
+    /* “Nearby restaurants” banner: NAVER Map (맛집) centred on the user */
+    var food = $('#nearbyFoodLink');
+    if (food) {
+      food.setAttribute('href', naverWebUrl('맛집', pos || null, NEARBY_ZOOM));
+      food.dataset.mapQuery = '맛집';
+      food.dataset.mapZoom = NEARBY_ZOOM;
+      if (pos) {
+        food.dataset.mapLat = String(pos.lat);
+        food.dataset.mapLng = String(pos.lng);
+        food.classList.add('is-centered');
+      } else {
+        delete food.dataset.mapLat;
+        delete food.dataset.mapLng;
+        food.classList.remove('is-centered');
+      }
+    }
+  }
+  function setNearbyStatus(text, isActive) {
+    var s = $('#nearbyStatus');
+    if (!s) return;
+    s.textContent = text;
+    s.classList.toggle('is-active', !!isActive);
+  }
+  function applyNearbyFromPosition(pos) {
+    renderNearby();
+    var acc = Math.round(pos.accuracy || 0);
+    setNearbyStatus(
+      'Centred on you: ' + pos.lat.toFixed(5) + ', ' + pos.lng.toFixed(5) + (acc ? ' (±' + acc + ' m)' : '') + '. Tap a category to open NAVER Map right around you.',
+      true
+    );
+  }
+  function initNearby() {
+    if (!$('#nearby')) return;
+    renderNearby();
+    var btn = $('#btnNearbyLocate');
+    if (btn) btn.addEventListener('click', function () { requestLocation(); });
+    var restroomBtn = $('#btnRestroomCard');
+    if (restroomBtn) {
+      restroomBtn.addEventListener('click', function () {
+        openFullscreen({
+          ko: RESTROOM_CARD.ko,
+          ro: RESTROOM_CARD.ro,
+          en: RESTROOM_CARD.en,
+          kicker: RESTROOM_CARD.kicker
+        });
+      });
+    }
+    var hospitalBtn = $('#btnHospitalCard');
+    if (hospitalBtn) {
+      hospitalBtn.addEventListener('click', function () {
+        openFullscreen({
+          ko: HOSPITAL_CARD.ko,
+          ro: HOSPITAL_CARD.ro,
+          en: HOSPITAL_CARD.en,
+          kicker: HOSPITAL_CARD.kicker
+        });
+      });
+    }
+  }
+
+  /* ========================================================================
+   * 19. Shared geolocation (only on tap; nothing leaves the device)
+   * ====================================================================== */
+  function setLocateBusy(busy) {
+    $$('#btnLocate, #btnNearbyLocate').forEach(function (b) {
+      if (busy) {
+        if (!b.dataset.label) b.dataset.label = b.textContent;
+        b.textContent = '📍 Locating…';
+        b.disabled = true;
+        b.classList.add('is-busy');
+      } else {
+        if (b.dataset.label) b.textContent = b.dataset.label;
+        b.disabled = false;
+        b.classList.remove('is-busy');
+      }
+    });
+  }
+  function locationFailed(reason) {
+    setAirportStatus(reason + '. You can still pick your terminal above.', false);
+    setNearbyStatus(reason + '. The buttons below still open NAVER Map — it will use your current map area.', false);
+    toast(reason + '. Check your browser’s location permission and try again.');
+  }
+  function requestLocation() {
+    if (state.locating) return;
+    if (!('geolocation' in navigator)) {
+      locationFailed('This browser cannot share location');
+      return;
+    }
+    state.locating = true;
+    setLocateBusy(true);
+    setNearbyStatus('Getting your location…', false);
+    try {
+      navigator.geolocation.getCurrentPosition(
+        function (geo) {
+          state.locating = false;
+          setLocateBusy(false);
+          state.position = { lat: geo.coords.latitude, lng: geo.coords.longitude, accuracy: geo.coords.accuracy };
+          applyNearbyFromPosition(state.position);
+          applyAirportFromPosition(state.position);
+        },
+        function (err) {
+          state.locating = false;
+          setLocateBusy(false);
+          var reason = 'Location is unavailable';
+          if (err && err.code === 1) reason = 'Location permission was blocked';
+          else if (err && err.code === 2) reason = 'Your location is unavailable right now';
+          else if (err && err.code === 3) reason = 'Location timed out';
+          locationFailed(reason);
+        },
+        { enableHighAccuracy: true, timeout: 12000, maximumAge: 60000 }
+      );
+    } catch (e) {
+      state.locating = false;
+      setLocateBusy(false);
+      locationFailed('Location is unavailable');
+    }
+  }
+
+  /* ========================================================================
+   * 20. Delegated NAVER Map link handler
+   * ====================================================================== */
+  function initMapLinks() {
+    document.addEventListener('click', function (ev) {
+      var target = ev.target && ev.target.closest ? ev.target.closest('a[data-map-query], span[data-map-query]') : null;
+      if (!target) return;
+      ev.preventDefault();
+      openNaverMap(target);
+    });
+    document.addEventListener('click', function (ev) {
+      var goto = ev.target && ev.target.closest ? ev.target.closest('[data-goto-app]') : null;
+      if (!goto) return;
+      ev.preventDefault();
+      openAppGuide(goto.getAttribute('data-goto-app'));
+    });
+  }
+
+  /* ========================================================================
+   * 20b. Feedback & Update Requests — privacy-safe, no backend
+   * ====================================================================== */
+  var FEEDBACK_CATEGORIES = [
+    {
+      id: 'bug',
+      label: '🐛 Bug / Broken Link',
+      placeholder: 'What broke? Paste the link or name the section — e.g. “Airport Mode → T1 taxi stand link opens an error”.'
+    },
+    {
+      id: 'status',
+      label: '📱 App Status Changed',
+      placeholder: 'Which app or rule changed, and where did you see it? — e.g. “CATCHTABLE now takes English bookings without a Korean number (checked on their site)”.'
+    },
+    {
+      id: 'feature',
+      label: '✨ Feature Request',
+      placeholder: 'What would help you in Korea? — e.g. “A Korean card for asking for a taxi receipt”.'
+    }
+  ];
+  var feedback = {
+    category: 'bug',
+    lastTrigger: null
+  };
+
+  function feedbackCategory(id) {
+    return FEEDBACK_CATEGORIES.find(function (c) { return c.id === id; }) || FEEDBACK_CATEGORIES[0];
+  }
+  /* Only http(s) URLs from config.js are accepted; anything else = not configured. */
+  function getFeedbackUrl() {
+    var cfg = window.KPASS_CONFIG || {};
+    var raw = typeof cfg.feedbackUrl === 'string' ? cfg.feedbackUrl.trim() : '';
+    if (!raw) return '';
+    try {
+      var u = new URL(raw, window.location.href);
+      if (u.protocol !== 'https:' && u.protocol !== 'http:') return '';
+      return u.href;
+    } catch (e) { return ''; }
+  }
+  function isGitHubIssueUrl(href) {
+    try {
+      var u = new URL(href);
+      return /(^|\.)github\.com$/i.test(u.hostname) && /\/issues\/new\/?$/i.test(u.pathname);
+    } catch (e) { return false; }
+  }
+  function feedbackInputs() {
+    var sectionEl = $('#feedbackSection');
+    var messageEl = $('#feedbackMessage');
+    return {
+      section: sectionEl ? sectionEl.value.trim() : '',
+      message: messageEl ? messageEl.value.trim() : ''
+    };
+  }
+  function feedbackTitle(cat, section) {
+    return '[K-Pass] ' + cat.label + (section ? ' — ' + section : '');
+  }
+  function buildFeedbackSummary() {
+    var cat = feedbackCategory(feedback.category);
+    var input = feedbackInputs();
+    var lines = [];
+    lines.push('[K-Pass feedback] ' + cat.label + (input.section ? ' — ' + input.section : ''));
+    lines.push('');
+    if (input.section) lines.push('App / section: ' + input.section);
+    lines.push('Message:');
+    lines.push(input.message || '(Describe the bug, status change or feature request here.)');
+    lines.push('');
+    lines.push('— Sent from K-Pass (no account, no personal details included).');
+    return lines.join('\n');
+  }
+  /* GitHub Issues URLs get title + body prefilled. A form URL is opened as-is
+   * (the summary is copied to the clipboard first so the visitor can paste it). */
+  function buildFeedbackSubmitUrl() {
+    var base = getFeedbackUrl();
+    if (!base) return '';
+    if (!isGitHubIssueUrl(base)) return base;
+    var cat = feedbackCategory(feedback.category);
+    var input = feedbackInputs();
+    try {
+      var u = new URL(base);
+      u.searchParams.set('title', feedbackTitle(cat, input.section));
+      u.searchParams.set('body', buildFeedbackSummary());
+      return u.href;
+    } catch (e) { return base; }
+  }
+  function refreshFeedbackSummary() {
+    var cat = feedbackCategory(feedback.category);
+    var messageEl = $('#feedbackMessage');
+    if (messageEl) messageEl.placeholder = cat.placeholder;
+    var summaryEl = $('#feedbackSummary');
+    if (summaryEl) {
+      var summary = buildFeedbackSummary();
+      summaryEl.value = summary;
+      /* Grow the read-only box to fit the summary (capped so huge messages still scroll). */
+      var rows = summary.split('\n').reduce(function (n, line) {
+        return n + Math.max(1, Math.ceil(line.length / 48));
+      }, 0) + 1;
+      summaryEl.rows = Math.max(6, Math.min(18, rows));
+    }
+    var sendBtn = $('#feedbackSend');
+    if (sendBtn && !sendBtn.hidden) {
+      sendBtn.textContent = isGitHubIssueUrl(getFeedbackUrl())
+        ? 'Open GitHub issue (prefilled) ↗'
+        : 'Open feedback form ↗';
+    }
+  }
+  function selectFeedbackCategory(id) {
+    feedback.category = feedbackCategory(id).id;
+    $$('#feedbackPills [data-feedback-category]').forEach(function (btn) {
+      var on = btn.getAttribute('data-feedback-category') === feedback.category;
+      btn.classList.toggle('is-on', on);
+      btn.setAttribute('aria-pressed', on ? 'true' : 'false');
+    });
+    refreshFeedbackSummary();
+  }
+  function syncFeedbackMode() {
+    var url = getFeedbackUrl();
+    var sendBtn = $('#feedbackSend');
+    var fallback = $('#feedbackFallback');
+    var fallbackNote = $('#feedbackFallbackNote');
+    var sendNote = $('#feedbackSendNote');
+    if (url && isGitHubIssueUrl(url)) {
+      if (sendBtn) sendBtn.hidden = false;
+      if (fallback) fallback.hidden = true;
+      if (sendNote) {
+        sendNote.textContent = 'Nothing is sent until you press GitHub’s green “Submit new issue” button in the new tab. Issues are public — remove anything personal first.';
+      }
+      if (sendBtn) sendBtn.textContent = 'Open GitHub issue (prefilled) ↗';
+    } else if (url) {
+      if (sendBtn) sendBtn.hidden = false;
+      if (fallback) fallback.hidden = true;
+      if (sendNote) {
+        sendNote.textContent = 'The form opens in a new tab and your summary is copied so you can paste it in. Please don’t add personal details.';
+      }
+      if (sendBtn) sendBtn.textContent = 'Open feedback form ↗';
+    } else {
+      if (sendBtn) sendBtn.hidden = true;
+      if (sendNote) sendNote.textContent = '';
+      if (fallback) fallback.hidden = false;
+      if (fallbackNote) {
+        fallbackNote.textContent = 'Online sending isn’t set up yet (config.js → feedbackUrl). Copy your summary below and share it with us in the chat where you received K-Pass.';
+      }
+    }
+    refreshFeedbackSummary();
+  }
+  function openFeedback(trigger) {
+    var modal = $('#feedbackModal');
+    if (!modal) return;
+    feedback.lastTrigger = trigger || document.activeElement;
+    syncFeedbackMode();
+    modal.hidden = false;
+    window.requestAnimationFrame(function () { modal.classList.add('is-open'); });
+    document.body.classList.add('no-scroll');
+    var dialog = $('#feedbackDialog');
+    if (dialog) window.setTimeout(function () { dialog.focus(); }, 60);
+  }
+  function closeFeedback() {
+    var modal = $('#feedbackModal');
+    if (!modal || modal.hidden) return;
+    modal.classList.remove('is-open');
+    modal.hidden = true;
+    document.body.classList.remove('no-scroll');
+    var back = feedback.lastTrigger;
+    feedback.lastTrigger = null;
+    if (back && typeof back.focus === 'function' && document.contains(back)) {
+      try { back.focus(); } catch (e) { /* ignore */ }
+    }
+  }
+  function onFeedbackSend() {
+    var url = buildFeedbackSubmitUrl();
+    if (!url) return;
+    var summary = buildFeedbackSummary();
+    if (isGitHubIssueUrl(url)) {
+      window.open(url, '_blank', 'noopener,noreferrer');
+      toast('Opening a prefilled GitHub issue — review it, then press Submit.');
+    } else {
+      copyText(summary, 'Summary copied — paste it into the form in the new tab.', 'Could not copy automatically. Use “Copy feedback summary” before pasting.');
+      window.open(url, '_blank', 'noopener,noreferrer');
+    }
+  }
+  function trapFeedbackFocus(ev) {
+    if (ev.key !== 'Tab') return;
+    var modal = $('#feedbackModal');
+    if (!modal || modal.hidden) return;
+    var dialog = $('#feedbackDialog');
+    if (!dialog) return;
+    var nodes = $$('button, [href], input, textarea, select, [tabindex]:not([tabindex="-1"])', dialog).filter(function (node) {
+      if (node.disabled || node.hidden) return false;
+      if (node.closest('[hidden]')) return false;
+      return node.offsetParent !== null || node === document.activeElement;
+    });
+    if (!nodes.length) return;
+    var first = nodes[0];
+    var last = nodes[nodes.length - 1];
+    if (ev.shiftKey && (document.activeElement === first || document.activeElement === dialog)) {
+      ev.preventDefault();
+      last.focus();
+    } else if (!ev.shiftKey && document.activeElement === last) {
+      ev.preventDefault();
+      first.focus();
+    }
+  }
+  function initFeedback() {
+    var modal = $('#feedbackModal');
+    if (!modal) return;
+    document.addEventListener('click', function (ev) {
+      var target = ev.target && ev.target.closest ? ev.target : null;
+      if (!target) return;
+      var opener = target.closest('[data-open-feedback]');
+      if (opener) {
+        ev.preventDefault();
+        openFeedback(opener);
+        return;
+      }
+      if (target.closest('[data-close-feedback]')) {
+        ev.preventDefault();
+        closeFeedback();
+      }
+    });
+    var closeBtn = $('#feedbackClose');
+    if (closeBtn) closeBtn.addEventListener('click', closeFeedback);
+    $$('#feedbackPills [data-feedback-category]').forEach(function (btn) {
+      btn.addEventListener('click', function () {
+        selectFeedbackCategory(btn.getAttribute('data-feedback-category'));
+      });
+    });
+    ['#feedbackSection', '#feedbackMessage'].forEach(function (sel) {
+      var node = $(sel);
+      if (node) node.addEventListener('input', refreshFeedbackSummary);
+    });
+    var sendBtn = $('#feedbackSend');
+    if (sendBtn) sendBtn.addEventListener('click', onFeedbackSend);
+    var copyBtn = $('#feedbackCopy');
+    if (copyBtn) {
+      copyBtn.addEventListener('click', function () {
+        refreshFeedbackSummary();
+        copyText(buildFeedbackSummary(), 'Feedback summary copied — paste it wherever you send feedback.', 'Could not copy automatically. Select the summary text in the box and copy it.');
+      });
+    }
+    document.addEventListener('keydown', function (ev) {
+      if (modal.hidden) return;
+      if (ev.key === 'Escape') {
+        ev.preventDefault();
+        closeFeedback();
+      } else if (ev.key === 'Tab') {
+        trapFeedbackFocus(ev);
+      }
+    });
+    syncFeedbackMode();
+  }
+
+  /* ========================================================================
+   * 21. Online / offline status + PWA install + service worker
+   * ====================================================================== */
+  function initOnlineStatus() {
+    var pill = $('#netStatus');
+    if (!pill) return;
+    var update = function () {
+      var online = navigator.onLine !== false;
+      pill.classList.toggle('is-offline', !online);
+      pill.classList.toggle('is-online', online);
+      pill.textContent = online ? 'Online' : 'Offline · still works';
+    };
+    window.addEventListener('online', update);
+    window.addEventListener('offline', update);
+    update();
+  }
+  function initPwa() {
+    var installBtn = $('#btnInstall');
+    var deferredPrompt = null;
+    window.addEventListener('beforeinstallprompt', function (ev) {
+      ev.preventDefault();
+      deferredPrompt = ev;
+      if (installBtn) installBtn.hidden = false;
+    });
+    if (installBtn) {
+      installBtn.addEventListener('click', function () {
+        if (!deferredPrompt) return;
+        deferredPrompt.prompt();
+        deferredPrompt.userChoice.then(function (choice) {
+          if (choice && choice.outcome === 'accepted') toast('K-Pass installed — open it from your home screen.');
+          deferredPrompt = null;
+          installBtn.hidden = true;
+        }).catch(function () {
+          deferredPrompt = null;
+          installBtn.hidden = true;
+        });
+      });
+    }
+    window.addEventListener('appinstalled', function () {
+      if (installBtn) installBtn.hidden = true;
+      toast('K-Pass installed — open it from your home screen.');
+    });
+
+    if ('serviceWorker' in navigator && /^https?:$/.test(window.location.protocol)) {
+      window.addEventListener('load', function () {
+        navigator.serviceWorker.register('./sw.js').then(function (reg) {
+          var mark = function () {
+            var pill = $('#netStatus');
+            if (pill && navigator.onLine !== false) pill.title = 'Offline-ready: this app has been cached on your device.';
+          };
+          if (navigator.serviceWorker.controller) mark();
+          reg.addEventListener('updatefound', function () {
+            var worker = reg.installing;
+            if (!worker) return;
+            worker.addEventListener('statechange', function () {
+              if (worker.state === 'installed' && navigator.serviceWorker.controller) {
+                toast('A new version of K-Pass is ready — reopen the app to load it.');
+              }
+            });
+          });
+        }).catch(function () { /* SW is an enhancement; the app still works without it */ });
+      });
+    }
+  }
+
+  /* ========================================================================
+   * 22. Monetization hooks — OFF by default (see config.js + README)
+   * ====================================================================== */
+  function initMonetization() {
+    var cfg = window.KPASS_CONFIG || {};
+    var slots = $$('.ad-slot[data-ad-slot]');
+    if (!slots.length) return;
+
+    /* --- Travel affiliate / partner banners (simple data-driven, no HTML injection) --- */
+    var affiliates = Array.isArray(cfg.affiliate) ? cfg.affiliate : [];
+    affiliates.forEach(function (item) {
+      if (!item || !item.slot) return;
+      var host = document.querySelector('.ad-slot[data-ad-slot="' + item.slot + '"]');
+      if (!host) return;
+      var link = el('a', {
+        class: 'affiliate-card',
+        href: item.url || '#',
+        target: '_blank',
+        rel: 'sponsored noopener noreferrer'
+      }, [
+        el('span', { class: 'affiliate-label', text: item.label || 'Partner' }),
+        el('span', { class: 'affiliate-text', text: item.text || '' }),
+        item.cta ? el('span', { class: 'affiliate-cta', text: item.cta + ' ↗' }) : null
+      ]);
+      host.appendChild(link);
+      host.hidden = false;
+    });
+
+    /* --- Google AdSense (loads only when a publisher ID is configured) --- */
+    var ads = cfg.adsense || {};
+    var client = typeof ads.client === 'string' ? ads.client.trim() : '';
+    if (!/^ca-pub-\d{10,}$/.test(client)) return;
+
+    if (!document.querySelector('script[data-kpass-adsense]')) {
+      var script = document.createElement('script');
+      script.async = true;
+      script.crossOrigin = 'anonymous';
+      script.dataset.kpassAdsense = '1';
+      script.src = 'https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=' + encodeURIComponent(client);
+      document.head.appendChild(script);
+    }
+    slots.forEach(function (host) {
+      var slotId = ads.slots && ads.slots[host.dataset.adSlot] ? String(ads.slots[host.dataset.adSlot]).trim() : '';
+      if (!/^\d{6,}$/.test(slotId)) return;
+      var ins = document.createElement('ins');
+      ins.className = 'adsbygoogle';
+      ins.style.display = 'block';
+      ins.setAttribute('data-ad-client', client);
+      ins.setAttribute('data-ad-slot', slotId);
+      ins.setAttribute('data-ad-format', 'auto');
+      ins.setAttribute('data-full-width-responsive', 'true');
+      host.appendChild(ins);
+      host.hidden = false;
+      try { (window.adsbygoogle = window.adsbygoogle || []).push({}); } catch (e) { /* ignore */ }
+    });
+  }
+
+  /* ========================================================================
+   * 23. Boot
+   * ====================================================================== */
+  function init() {
+    initTheme();
+    initTabs();
+    initCards();
+    initApps();
+    initChecklist();
+    initAirport();
+    initNearby();
+    initOverlay();
+    initMapLinks();
+    initOnlineStatus();
+    initFeedback();
+    initPwa();
+    initMonetization();
+  }
+  if (document.readyState === 'loading') {
+    document.addEventListener('DOMContentLoaded', init);
+  } else {
+    init();
+  }
+})();
