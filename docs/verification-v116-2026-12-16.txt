@@ -1,0 +1,304 @@
+K-FreePass v1.1.16 — automated verification (2026-12-16, Playwright Chromium headless)
+Command: python3 tools/verify_v116.py (static server 127.0.0.1:8768)
+Coverage: country-aware Emergency / Medical / Pharmacy / Police cards outside Korea —
+          local card text + speechSynthesis lang (JP ja/ja-JP, US/GB/AU/EU English + en-*,
+          CN zh-Hans/zh-CN, TW zh-Hant/zh-TW, TH Thai + English subtitle / th-TH with English fallback),
+          KR unchanged Korean + ko-KR, “Card language: … (auto)” chip, ambulance/emergency numbers
+          (119 KR/JP/TW, 911 US, 999 GB, 112 EU, 120 CN, 1669 TH, 000 AU), police numbers
+          (112 KR/EU, 110 JP/CN/TW, 911 US, 999 GB, 191 TH, 000 AU), Survival hospital + 4 police/lost
+          quick cards + fullscreen call button, typed symptom/phrase translations, EN/KO/JA/ZH UI labels,
+          390/320 layout, sw.js v1.1.16 cache, zero console errors.
+
+PASS sw.js VERSION is v1.1.16
+PASS app.js carries the v1.1.16 card locale table and call numbers
+PASS app.js has the Police & Lost preset + quick cards
+PASS index.html has the card language chip, fullscreen chip and call button
+PASS index.html has the police & lost items section and 4 quick cards
+PASS i18n.js honours translate="no"
+PASS styles.css styles the chip and emergency call button
+PASS [ko] dictionary has the v1.1.16 labels
+PASS [ko] rules carry the v1.1.16 patterns
+PASS [ja] dictionary has the v1.1.16 labels
+PASS [ja] rules carry the v1.1.16 patterns
+PASS [zh] dictionary has the v1.1.16 labels
+PASS [zh] rules carry the v1.1.16 patterns
+PASS served sw.js reports v1.1.16
+PASS service worker cache carries v1.1.16
+PASS static checks: zero console errors
+PASS [GPS Tokyo] country = jp
+PASS [GPS Tokyo] hospital quick card language + chip
+PASS [GPS Tokyo] Survival medical call link = 119
+PASS [GPS Tokyo] Survival police call link = 110
+PASS [GPS Tokyo] emergency card text = 助けてください！救急車を呼んでください！
+PASS [GPS Tokyo] card lang=ja
+PASS [GPS Tokyo] emergency call uses 119
+PASS [GPS Tokyo] ambulance button label mentions 119
+PASS [GPS Tokyo] card language chip
+PASS [GPS Tokyo] chip is visible and card text is translate=no
+PASS [GPS Tokyo] English subtitle present
+PASS [GPS Tokyo] speech lang is ja-JP
+PASS [GPS Tokyo] speech reads the local card text
+PASS [GPS Tokyo → US] English card + 911
+PASS [GPS Tokyo → US] chip flips to English
+PASS [GPS Tokyo → CN] Simplified Chinese card + 120
+PASS [GPS Tokyo → KR] back to Korean card + 119 + no chip
+PASS [GPS Tokyo] zero console errors
+PASS [GPS Seoul] country = kr
+PASS [GPS Seoul] hospital quick card language + chip
+PASS [GPS Seoul] Survival medical call link = 119
+PASS [GPS Seoul] Survival police call link = 112
+PASS [GPS Seoul] emergency card text = 도와주세요! 119 불러주세요!
+PASS [GPS Seoul] card lang=ko
+PASS [GPS Seoul] emergency call uses 119
+PASS [GPS Seoul] ambulance button label mentions 119
+PASS [GPS Seoul] card language chip
+PASS [GPS Seoul] Korea keeps the Korean card with no chip
+PASS [GPS Seoul] speech lang is ko-KR
+PASS [GPS Seoul] zero console errors
+PASS [GPS New York] country = us
+PASS [GPS New York] hospital quick card language + chip
+PASS [GPS New York] Survival medical call link = 911
+PASS [GPS New York] Survival police call link = 911
+PASS [GPS New York] emergency card text = Help! Please call an ambulance!
+PASS [GPS New York] card lang=en
+PASS [GPS New York] emergency call uses 911
+PASS [GPS New York] ambulance button label mentions 911
+PASS [GPS New York] card language chip
+PASS [GPS New York] chip is visible and card text is translate=no
+PASS [GPS New York] English card has no duplicate subtitle
+PASS [GPS New York] speech lang is en-US
+PASS [GPS New York] speech reads the local card text
+PASS [GPS New York] zero console errors
+PASS [GPS Beijing] country = cn
+PASS [GPS Beijing] hospital quick card language + chip
+PASS [GPS Beijing] Survival medical call link = 120
+PASS [GPS Beijing] Survival police call link = 110
+PASS [GPS Beijing] emergency card text = 请帮帮我！请叫救护车！
+PASS [GPS Beijing] card lang=zh-Hans
+PASS [GPS Beijing] emergency call uses 120
+PASS [GPS Beijing] ambulance button label mentions 120
+PASS [GPS Beijing] card language chip
+PASS [GPS Beijing] chip is visible and card text is translate=no
+PASS [GPS Beijing] English subtitle present
+PASS [GPS Beijing] speech lang is zh-CN
+PASS [GPS Beijing] speech reads the local card text
+PASS [GPS Beijing] zero console errors
+PASS [GPS Taipei] country = tw
+PASS [GPS Taipei] hospital quick card language + chip
+PASS [GPS Taipei] Survival medical call link = 119
+PASS [GPS Taipei] Survival police call link = 110
+PASS [GPS Taipei] emergency card text = 請幫幫我！請叫救護車！
+PASS [GPS Taipei] card lang=zh-Hant
+PASS [GPS Taipei] emergency call uses 119
+PASS [GPS Taipei] ambulance button label mentions 119
+PASS [GPS Taipei] card language chip
+PASS [GPS Taipei] chip is visible and card text is translate=no
+PASS [GPS Taipei] English subtitle present
+PASS [GPS Taipei] speech lang is zh-TW
+PASS [GPS Taipei] speech reads the local card text
+PASS [GPS Taipei] zero console errors
+PASS [GPS Bangkok] country = th
+PASS [GPS Bangkok] hospital quick card language + chip
+PASS [GPS Bangkok] Survival medical call link = 1669
+PASS [GPS Bangkok] Survival police call link = 191
+PASS [GPS Bangkok] emergency card text = ช่วยด้วย! ช่วยเรียกรถพยาบาลด้วย!
+PASS [GPS Bangkok] card lang=th
+PASS [GPS Bangkok] emergency call uses 1669
+PASS [GPS Bangkok] ambulance button label mentions 1669
+PASS [GPS Bangkok] card language chip
+PASS [GPS Bangkok] chip is visible and card text is translate=no
+PASS [GPS Bangkok] Thai card has an English subtitle
+PASS [GPS Bangkok] speech lang is th-TH
+PASS [GPS Bangkok] speech reads the local card text
+PASS [GPS Bangkok] zero console errors
+PASS [GPS London] country = gb
+PASS [GPS London] hospital quick card language + chip
+PASS [GPS London] Survival medical call link = 999
+PASS [GPS London] Survival police call link = 999
+PASS [GPS London] emergency card text = Help! Please call an ambulance!
+PASS [GPS London] card lang=en
+PASS [GPS London] emergency call uses 999
+PASS [GPS London] ambulance button label mentions 999
+PASS [GPS London] card language chip
+PASS [GPS London] chip is visible and card text is translate=no
+PASS [GPS London] English card has no duplicate subtitle
+PASS [GPS London] speech lang is en-GB
+PASS [GPS London] speech reads the local card text
+PASS [GPS London] zero console errors
+PASS [GPS Paris] country = eu
+PASS [GPS Paris] hospital quick card language + chip
+PASS [GPS Paris] Survival medical call link = 112
+PASS [GPS Paris] Survival police call link = 112
+PASS [GPS Paris] emergency card text = Help! Please call an ambulance!
+PASS [GPS Paris] card lang=en
+PASS [GPS Paris] emergency call uses 112
+PASS [GPS Paris] ambulance button label mentions 112
+PASS [GPS Paris] card language chip
+PASS [GPS Paris] chip is visible and card text is translate=no
+PASS [GPS Paris] English card has no duplicate subtitle
+PASS [GPS Paris] speech lang is en-GB
+PASS [GPS Paris] speech reads the local card text
+PASS [GPS Paris] zero console errors
+PASS [GPS Sydney] country = au
+PASS [GPS Sydney] hospital quick card language + chip
+PASS [GPS Sydney] Survival medical call link = 000
+PASS [GPS Sydney] Survival police call link = 000
+PASS [GPS Sydney] emergency card text = Help! Please call an ambulance!
+PASS [GPS Sydney] card lang=en
+PASS [GPS Sydney] emergency call uses 000
+PASS [GPS Sydney] ambulance button label mentions 000
+PASS [GPS Sydney] card language chip
+PASS [GPS Sydney] chip is visible and card text is translate=no
+PASS [GPS Sydney] English card has no duplicate subtitle
+PASS [GPS Sydney] speech lang is en-AU
+PASS [GPS Sydney] speech reads the local card text
+PASS [GPS Sydney] zero console errors
+PASS [KR] pharmacy default card unchanged Korean
+PASS [KR] no language chip inside Korea
+PASS [KR] copy button says Copy Korean
+PASS [KR] study tip visible inside Korea
+PASS [KR] emergency mode call 119 + Korean card
+PASS [KR] hospital preset Korean default
+PASS [KR] Police & Lost preset Korean default
+PASS [KR] police call link 112
+PASS [KR] hospital quick card Korean, no chip
+PASS [KR] btnPoliceCard Korean + no chip
+PASS [KR] btnPoliceStationCard Korean + no chip
+PASS [KR] btnLostPassportCard Korean + no chip
+PASS [KR] btnLostWalletCard Korean + no chip
+PASS [KR] police quick fullscreen Korean + call 112
+PASS [KR] fullscreen speech ko-KR
+PASS [KR] zero console errors
+PASS [JP] pharmacy card is Japanese (symptom + recommend)
+PASS [JP] pharmacy chip
+PASS [JP] pharmacy English subtitle
+PASS [JP] copy button switched to Copy card text
+PASS [JP] pharmacy note carries 119
+PASS [JP] study slow uses ja-JP + rate 0.7
+PASS [JP] emergency mode text
+PASS [JP] emergency mode call 119 (ambulance/fire)
+PASS [JP] emergency note mentions 119
+PASS [JP] emergency + police mod is Japanese
+PASS [JP] hospital preset text
+PASS [JP] police preset default text
+PASS [JP] police preset call 110
+PASS [JP] police preset note mentions 110
+PASS [JP] typed “I lost my passport” → Japanese
+PASS [JP] chip “Police station” → 一番近い警察署までお願いします。
+PASS [JP] Taxi preset stays Korean (not medical)
+PASS [JP] Taxi has no emergency bar
+PASS [JP] Restaurant preset stays Korean
+PASS [JP] Restroom preset stays Korean
+PASS [JP] hospital quick card Japanese + chip
+PASS [JP] hospital quick card English subtitle kept
+PASS [JP] police row chip
+PASS [JP] 4 police quick cards are Japanese + chip
+PASS [JP] lost passport fullscreen Japanese + chip + call 110
+PASS [JP] fullscreen English subtitle
+PASS [JP] fullscreen speak ja-JP
+PASS [JP] zero console errors
+PASS [manual cn] emergency card text/lang
+PASS [manual cn] emergency dial 120
+PASS [manual cn] police card + dial 110
+PASS [manual cn] police quick card localized
+PASS [manual cn] lost-passport quick card localized
+PASS [CN] Simplified Chinese chip
+PASS [manual cn] zero console errors
+PASS [manual tw] emergency card text/lang
+PASS [manual tw] emergency dial 119
+PASS [manual tw] police card + dial 110
+PASS [manual tw] police quick card localized
+PASS [manual tw] lost-passport quick card localized
+PASS [TW] Traditional Chinese chip
+PASS [manual tw] zero console errors
+PASS [manual th] emergency card text/lang
+PASS [manual th] emergency dial 1669
+PASS [manual th] police card + dial 191
+PASS [manual th] police quick card localized
+PASS [manual th] lost-passport quick card localized
+PASS [TH] Thai card shows English subtitle
+PASS [TH] Thai quick card chip
+PASS [manual th] zero console errors
+PASS [manual us] emergency card text/lang
+PASS [manual us] emergency dial 911
+PASS [manual us] police card + dial 911
+PASS [manual us] police quick card localized
+PASS [manual us] lost-passport quick card localized
+PASS [manual us] zero console errors
+PASS [manual gb] emergency card text/lang
+PASS [manual gb] emergency dial 999
+PASS [manual gb] police card + dial 999
+PASS [manual gb] police quick card localized
+PASS [manual gb] lost-passport quick card localized
+PASS [manual gb] zero console errors
+PASS [manual eu] emergency card text/lang
+PASS [manual eu] emergency dial 112
+PASS [manual eu] police card + dial 112
+PASS [manual eu] police quick card localized
+PASS [manual eu] lost-passport quick card localized
+PASS [manual eu] zero console errors
+PASS [manual au] emergency card text/lang
+PASS [manual au] emergency dial 000
+PASS [manual au] police card + dial 000
+PASS [manual au] police quick card localized
+PASS [manual au] lost-passport quick card localized
+PASS [manual au] zero console errors
+PASS [US] hospital preset default English
+PASS [US] English card has no subtitle
+PASS [US] typed “Headache and nausea” composes English
+PASS [US] unknown text stays as typed
+PASS [JP] typed Japanese “熱と喉の痛み” → 熱と喉の痛みがあります
+PASS [JP] pharmacy unknown input keeps the typed text in Japanese form
+PASS [TH voice] Thai card speaks th-TH
+PASS [TH fallback] speaks English subtitle with en-US voice
+PASS [TH fallback] toast explains English fallback
+PASS [JP no voice] no utterance + notice
+PASS [JP voice] ja-JP voice + text
+PASS [CN voice] zh-CN voice + Simplified text
+PASS [en] police section title translated
+PASS [en] Police & Lost preset name translated
+PASS [en] jp chip translated
+PASS [en] jp police call label translated
+PASS [en] Japanese card text stays Japanese
+PASS [en] US card text stays English
+PASS [en] US call label translated
+PASS [en] zero console errors
+PASS [ko] police section title translated
+PASS [ko] Korean police quick card subtitle translated
+PASS [ko] Police & Lost preset name translated
+PASS [ko] new suggestion chips translated
+PASS [ko] jp chip translated
+PASS [ko] jp police call label translated
+PASS [ko] Japanese card text stays Japanese
+PASS [ko] US card text stays English
+PASS [ko] US call label translated
+PASS [ko] zero console errors
+PASS [ja] police section title translated
+PASS [ja] Korean police quick card subtitle translated
+PASS [ja] Police & Lost preset name translated
+PASS [ja] new suggestion chips translated
+PASS [ja] jp chip translated
+PASS [ja] jp police call label translated
+PASS [ja] Japanese card text stays Japanese
+PASS [ja] US card text stays English
+PASS [ja] US call label translated
+PASS [ja] zero console errors
+PASS [zh] police section title translated
+PASS [zh] Korean police quick card subtitle translated
+PASS [zh] Police & Lost preset name translated
+PASS [zh] new suggestion chips translated
+PASS [zh] jp chip translated
+PASS [zh] jp police call label translated
+PASS [zh] Japanese card text stays Japanese
+PASS [zh] US card text stays English
+PASS [zh] US call label translated
+PASS [zh] zero console errors
+PASS saved Japan → card localized right after reload
+PASS [390px survival] no horizontal overflow
+PASS [390px cards] Japanese card + chip + call button fit
+PASS [390px] zero console errors
+PASS [320px survival] no horizontal overflow
+PASS [320px cards] Japanese card + chip + call button fit
+PASS [320px] zero console errors
+
+291 checks, 0 failures
