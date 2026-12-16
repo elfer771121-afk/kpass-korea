@@ -1,0 +1,66 @@
+K-FreePass v1.1.18 — LIVE verification of https://elfer771121-afk.github.io/kpass-korea/ (2026-12-16, Playwright Chromium headless)
+Command: python3 tools/verify_v118_live.py
+Coverage: HTTP 200 for the shell and dictionaries, live sw.js v1.1.18 + cache, the live HTML
+          and dictionaries carrying the new 120 copy with the old strings gone, and the
+          rendered 120 card in live EN/KO/JA/ZH at 390 px (heading, description, meta, tel:120,
+          no English leaks, no overflow, zero console errors).
+
+PASS live / answers HTTP 200
+PASS live index.html answers HTTP 200
+PASS live sw.js answers HTTP 200
+PASS live lang/ko.js answers HTTP 200
+PASS live lang/ja.js answers HTTP 200
+PASS live lang/zh.js answers HTTP 200
+PASS live README.md answers HTTP 200
+PASS live sw.js reports v1.1.18
+PASS live HTML has the new 120 description
+PASS live HTML has the new 120 meta line
+PASS live HTML no longer has the old 120 description
+PASS live HTML no longer has the old 120 meta line
+PASS live lang/ko.js has the new description translation
+PASS live lang/ko.js has the new meta translation
+PASS live lang/ko.js has no old keys
+PASS live lang/ja.js has the new description translation
+PASS live lang/ja.js has the new meta translation
+PASS live lang/ja.js has no old keys
+PASS live lang/zh.js has the new description translation
+PASS live lang/zh.js has the new meta translation
+PASS live lang/zh.js has no old keys
+PASS [live] service worker cache carries v1.1.18
+PASS [live en] 120 card found
+PASS [live en] heading
+PASS [live en] description
+PASS [live en] meta line
+PASS [live en] dial number + href
+PASS [live en]<html lang>
+PASS [live en] no horizontal overflow
+PASS [live en] zero console errors
+PASS [live ko] 120 card found
+PASS [live ko] heading
+PASS [live ko] description
+PASS [live ko] meta line
+PASS [live ko] dial number + href
+PASS [live ko]<html lang>
+PASS [live ko] no English words left in the card
+PASS [live ko] no horizontal overflow
+PASS [live ko] zero console errors
+PASS [live ja] 120 card found
+PASS [live ja] heading
+PASS [live ja] description
+PASS [live ja] meta line
+PASS [live ja] dial number + href
+PASS [live ja]<html lang>
+PASS [live ja] no English words left in the card
+PASS [live ja] no horizontal overflow
+PASS [live ja] zero console errors
+PASS [live zh] 120 card found
+PASS [live zh] heading
+PASS [live zh] description
+PASS [live zh] meta line
+PASS [live zh] dial number + href
+PASS [live zh]<html lang>
+PASS [live zh] no English words left in the card
+PASS [live zh] no horizontal overflow
+PASS [live zh] zero console errors
+
+57 checks, 0 failures
