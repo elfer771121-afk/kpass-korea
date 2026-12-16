@@ -753,6 +753,24 @@ window.KPASS_I18N_DICT.ja = {
   "No voice is installed for this language on this device. Copy or show the card, or add a text-to-speech voice in your phone settings.": "この言語の音声がこの端末にありません。カードをコピーするか見せてください。端末の設定で読み上げ音声を追加できます。",
   "No voice is available for this language on this device. Copy or show the card.": "この端末にこの言語の音声がありません。カードをコピーするか見せてください。",
   "No voice is installed for this language — playing the English text instead.": "この言語の音声がないため、英語で読み上げます。",
+  /* v1.1.17 — Share K-FreePass modal (native share · copy link · offline QR) */
+  "Share K-FreePass": "K-FreePass をシェア",
+  "SHARE K-FREEPASS": "K-FREEPASS をシェア",
+  "Travelling with someone? Send them the app.": "一緒に旅する人がいたら、アプリを送ってあげましょう。",
+  "One link or one scan — no account, no app store. Their cards, airport help and emergency numbers keep working offline once it opens.": "リンク1つ、またはQRを1回読み取るだけ — アカウントもアプリストアも不要です。一度開けば、カード・空港案内・緊急番号はオフラインでも動きます。",
+  "🔗 Share K-FreePass": "🔗 K-FreePass をシェア",
+  "Send the link to a friend’s phone, or let them scan the code from your screen — the cards, airport help and emergency numbers all work offline once it opens.": "友だちのスマホにリンクを送るか、画面のQRコードを読み取ってもらいましょう。一度開けば、カード・空港案内・緊急番号はオフラインでも使えます。",
+  "Point a phone camera at the code — it opens K-FreePass straight away.": "スマホのカメラをQRコードに向けると、すぐにK-FreePassが開きます。",
+  "Share…": "シェア…",
+  "Copy link": "リンクをコピー",
+  "Free · no account · no app store — it works offline after the first open.": "無料・アカウント不要・アプリストア不要 — 一度開けばオフラインでも使えます。",
+  "Close share dialog": "シェア画面を閉じる",
+  "QR code that opens K-FreePass": "K-FreePass が開くQRコード",
+  "Link copied — paste it into any chat or note.": "リンクをコピーしました — チャットやメモに貼り付けてください。",
+  "Sharing isn’t available in this browser — the link is copied instead.": "このブラウザではシェア機能が使えません — 代わりにリンクをコピーしました。",
+  "Could not share or copy automatically. Long-press the link to copy it.": "シェアも自動コピーもできませんでした。リンクを長押ししてコピーしてください。",
+  "Could not copy automatically. Long-press the link to copy it.": "自動コピーできませんでした。リンクを長押ししてコピーしてください。",
+  "Free offline Korean phrase cards, airport help and emergency numbers for Korea. No account needed.": "韓国旅行のためのオフライン韓国語カード・空港案内・緊急番号を無料で。アカウント不要。"
 };
 window.KPASS_I18N_RULES = window.KPASS_I18N_RULES || {};
 window.KPASS_I18N_RULES.ja = [

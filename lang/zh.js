@@ -753,6 +753,24 @@ window.KPASS_I18N_DICT.zh = {
   "No voice is installed for this language on this device. Copy or show the card, or add a text-to-speech voice in your phone settings.": "此设备未安装该语言的语音。请复制或出示卡片，或在手机设置中添加文字转语音。",
   "No voice is available for this language on this device. Copy or show the card.": "此设备没有该语言的语音。请复制或出示卡片。",
   "No voice is installed for this language — playing the English text instead.": "没有该语言的语音，改用英语朗读。",
+  /* v1.1.17 — Share K-FreePass modal (native share · copy link · offline QR) */
+  "Share K-FreePass": "分享 K-FreePass",
+  "SHARE K-FREEPASS": "分享 K-FREEPASS",
+  "Travelling with someone? Send them the app.": "和朋友一起旅行？把应用发给他。",
+  "One link or one scan — no account, no app store. Their cards, airport help and emergency numbers keep working offline once it opens.": "一个链接或扫一次码 — 无需账号，无需应用商店。打开一次后，卡片、机场指南和紧急电话离线也能用。",
+  "🔗 Share K-FreePass": "🔗 分享 K-FreePass",
+  "Send the link to a friend’s phone, or let them scan the code from your screen — the cards, airport help and emergency numbers all work offline once it opens.": "把链接发到朋友的手机，或让他们扫描你屏幕上的二维码。打开一次后，卡片、机场指南和紧急电话离线也能用。",
+  "Point a phone camera at the code — it opens K-FreePass straight away.": "用手机相机对准二维码，即可直接打开 K-FreePass。",
+  "Share…": "分享…",
+  "Copy link": "复制链接",
+  "Free · no account · no app store — it works offline after the first open.": "免费 · 无需账号 · 无需应用商店 — 打开一次后可离线使用。",
+  "Close share dialog": "关闭分享窗口",
+  "QR code that opens K-FreePass": "打开 K-FreePass 的二维码",
+  "Link copied — paste it into any chat or note.": "已复制链接 — 可粘贴到聊天或备忘录。",
+  "Sharing isn’t available in this browser — the link is copied instead.": "此浏览器不支持分享功能 — 已改为复制链接。",
+  "Could not share or copy automatically. Long-press the link to copy it.": "无法分享或自动复制。请长按链接复制。",
+  "Could not copy automatically. Long-press the link to copy it.": "无法自动复制。请长按链接复制。",
+  "Free offline Korean phrase cards, airport help and emergency numbers for Korea. No account needed.": "韩国旅行用的离线韩语卡片、机场指南和紧急电话，免费使用。无需账号。"
 };
 window.KPASS_I18N_RULES = window.KPASS_I18N_RULES || {};
 window.KPASS_I18N_RULES.zh = [
