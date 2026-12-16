@@ -139,14 +139,14 @@
 
   <a class="skip-link" href="#main">Skip to main content</a>
 
-  <div id="kpassIntro" role="presentation" style="position:fixed;inset:0;z-index:9999;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:14px;background:linear-gradient(155deg,#1836B8 0%,#1F45D6 55%,#2F5CFF 100%);color:#fff;text-align:center;padding:24px;transition:opacity 0.4s ease,visibility 0.4s ease;cursor:pointer;">
+  <div id="kpassIntro" role="presentation" style="position:fixed;inset:0;z-index:9999;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:14px;background:linear-gradient(155deg,#1836B8 0%,#1F45D6 55%,#2F5CFF 100%);color:#fff;text-align:center;padding:24px;transition:opacity 0.2s ease,visibility 0.2s ease;cursor:pointer;">
     <svg viewBox="0 0 220 220" width="112" height="112" style="filter:drop-shadow(0 14px 28px rgba(0,0,0,0.28));animation:kokoHop 0.9s ease-in-out infinite alternate;">
       <use href="#koko"/>
     </svg>
     <div style="font-size:32px;font-weight:900;letter-spacing:-0.02em;line-height:1;">K-FreePass</div>
     <div style="font-size:14px;opacity:0.9;font-weight:500;">Your Korea Action Companion · with Koko</div>
     <div style="width:150px;height:4px;border-radius:999px;background:rgba(255,255,255,0.24);overflow:hidden;margin-top:4px;">
-      <div style="height:100%;width:0%;background:#FFB54D;border-radius:999px;animation:kpassLoad 2.1s cubic-bezier(.22,.61,.36,1) forwards;"></div>
+      <div style="height:100%;width:0%;background:#FFB54D;border-radius:999px;animation:kpassLoad 1.05s cubic-bezier(.22,.61,.36,1) forwards;"></div>
     </div>
     <div style="font-size:11.5px;opacity:0.7;margin-top:6px;">Tap anywhere to skip</div>
   </div>
@@ -164,10 +164,11 @@
       function closeIntro() {
         intro.style.opacity = '0';
         intro.style.visibility = 'hidden';
-        setTimeout(function () { if (intro && intro.parentNode) intro.parentNode.removeChild(intro); }, 420);
+        /* v1.1.20 — the whole splash is half its old 2.3 s length (fade 0.2 s, remove 0.22 s). */
+        setTimeout(function () { if (intro && intro.parentNode) intro.parentNode.removeChild(intro); }, 220);
       }
       intro.addEventListener('click', closeIntro);
-      setTimeout(closeIntro, 2300);
+      setTimeout(closeIntro, 1150);
     })();
   </script>
 
