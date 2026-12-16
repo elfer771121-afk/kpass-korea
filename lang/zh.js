@@ -1,4 +1,4 @@
-/* K-Pass — Simplified Chinese (中文) UI dictionary. Keys are the exact English strings from index.html / app.js.
+/* K-FreePass — Simplified Chinese (中文) UI dictionary. Keys are the exact English strings from index.html / app.js.
    Strings not listed here stay in English. */
 window.KPASS_I18N_DICT = window.KPASS_I18N_DICT || {};
 window.KPASS_I18N_DICT.zh = {
@@ -70,7 +70,7 @@ window.KPASS_I18N_DICT.zh = {
   "3 months": "3个月",
   "7 languages incl. English": "7种语言（含英文）",
   "A Korean road-name address works best — copy it from your booking, then add the room number.": "最好用韩文道路名地址 — 从预订确认单复制，再加上房间号。",
-  "A new version of K-Pass is ready — reopen the app to load it.": "K-Pass有新版本 — 请重新打开应用。",
+  "A new version of K-FreePass is ready — reopen the app to load it.": "K-FreePass有新版本 — 请重新打开应用。",
   "A prepaid KRW card for foreign visitors with a T-money transit balance built in (topped up separately). Get the card at a WOW Exchange kiosk with your passport, then top it up with a foreign card in the app or KRW cash at a kiosk. Machines at Incheon Airport take KRW cash only — no exchange or withdrawal there.": "面向外国旅客的韩元预付卡，内含T-money交通余额（需单独充值）。带护照在WOW Exchange自助机上取卡。消费余额和交通余额需在应用中分别充值。",
   "A receipt, please.": "请给我收据。",
   "A restroom, pharmacy, hospital or convenience store — right around you.": "洗手间、药房、医院或便利店 — 就在你周围。",
@@ -194,7 +194,7 @@ window.KPASS_I18N_DICT.zh = {
   "Essentials": "必备",
   "Excuse me, where is the restroom?": "不好意思，洗手间在哪里？",
   "Feedback & Update Requests": "反馈 & 更新请求",
-  "Support K-Pass ($1)": "赞助 K-Pass（$1）",
+  "Support K-FreePass ($1)": "赞助 K-FreePass（$1）",
   "FEEDBACK & UPDATE REQUESTS": "反馈 & 更新请求",
   "Feedback category": "反馈类别",
   "Fever": "发烧",
@@ -283,9 +283,9 @@ window.KPASS_I18N_DICT.zh = {
   "I’m here to see a doctor.": "我来就诊。",
   "Japchae": "杂菜",
   "K-beauty": "K-beauty",
-  "K-Pass home": "K-Pass 首页",
-  "K-Pass installed — open it from your home screen.": "K-Pass已安装 — 从主屏幕打开即可。",
-  "K-Pass — Korea Travel Companion": "K-Pass — 韩国旅行伴侣",
+  "K-FreePass home": "K-FreePass 首页",
+  "K-FreePass installed — open it from your home screen.": "K-FreePass已安装 — 从主屏幕打开即可。",
+  "K-FreePass — Korea Travel Companion": "K-FreePass — 韩国旅行伴侣",
   "K-pop merch": "K-pop周边",
   "k.ride on Google Play (opens in a new tab)": "k.ride 在Google Play打开（新标签页）",
   "k.ride on the App Store (opens in a new tab)": "k.ride 在App Store打开（新标签页）",
@@ -372,7 +372,7 @@ window.KPASS_I18N_DICT.zh = {
   "On the ground in Korea? Start with Airport Mode or Nearby Essentials. Everything opens free NAVER Map searches — no API keys, no accounts.": "已经在韩国了？先看机场模式或周边必备设施。全部打开免费的NAVER地图搜索 — 不需要API密钥，也不需要账号。",
   "Online": "在线",
   "Online extras: copy text to translate from any app, or paste a URL to translate a page.": "在线时可以把其他应用里的文字复制过来翻译，或粘贴网址翻译整页。",
-  "Online sending isn’t set up yet (config.js → feedbackUrl). Copy your summary below and share it with us in the chat where you received K-Pass.": "尚未设置在线发送（config.js → feedbackUrl）。请复制下面的摘要，在收到K-Pass的聊天里发给我们。",
+  "Online sending isn’t set up yet (config.js → feedbackUrl). Copy your summary below and share it with us in the chat where you received K-FreePass.": "尚未设置在线发送（config.js → feedbackUrl）。请复制下面的摘要，在收到K-FreePass的聊天里发给我们。",
   "Open feedback & update requests": "打开反馈 & 更新请求",
   "Open feedback form ↗": "打开反馈表单 ↗",
   "Open GitHub issue (prefilled) ↗": "打开GitHub issue（已预填）↗",
@@ -544,9 +544,9 @@ window.KPASS_I18N_DICT.zh = {
   "Weekdays 09:00–22:00": "工作日 09:00~22:00",
   "What broke? Paste the link or name the section — e.g. “Airport Mode → T1 taxi stand link opens an error”.": "哪里坏了？粘贴链接或写出页面名称 — 例如\"机场模式 → T1 出租车乘车点链接打不开\"。",
   "What happened or what would you like?": "发生了什么？你希望怎样？",
-  "What K-Pass can and cannot do at $0": "K-Pass在$0下能做到和做不到的",
-  "What K-Pass can do at $0": "K-Pass在$0下能做到的",
-  "What K-Pass cannot do at $0": "K-Pass在$0下做不到的",
+  "What K-FreePass can and cannot do at $0": "K-FreePass在$0下能做到和做不到的",
+  "What K-FreePass can do at $0": "K-FreePass在$0下能做到的",
+  "What K-FreePass cannot do at $0": "K-FreePass在$0下做不到的",
   "What works for visitors — and what to install instead.": "旅行者真正用得上的 — 以及该换用什么。",
   "What would help you in Korea? — e.g. “A Korean card for asking for a taxi receipt”.": "在韩国什么会对你有帮助？ — 例如\"要出租车收据的韩语卡片\"。",
   "What would you like to order?": "想点些什么？",
@@ -567,7 +567,7 @@ window.KPASS_I18N_DICT.zh = {
   "· free · offline-ready · no account": "· 免费 · 可离线 · 无需账号",
   "— iPhone does not let websites or other apps draw over other apps": "— 苹果不允许网站或其他应用绘制在其他应用之上",
   "— iPhones do not let a website or another app draw over other apps.": "— 苹果不允许网站或其他应用绘制在其他应用之上。",
-  "— K-Pass has no backend, no accounts and no budget; we link to the official app instead.": "— K-Pass没有后端、没有账号也没有预算；我们改为链接到官方应用。",
+  "— K-FreePass has no backend, no accounts and no budget; we link to the official app instead.": "— K-FreePass没有后端、没有账号也没有预算；我们改为链接到官方应用。",
   "— no backend, no accounts; we link to the official app instead": "— 没有后端、没有账号；我们改为链接到官方应用",
   "— no free official API, and map/delivery apps block scraping": "— 没有免费的官方API，地图和外卖应用也禁止抓取",
   "— no free official API, and map/delivery sites block scraping.": "— 没有免费的官方API，地图和外卖网站也禁止抓取。",
@@ -616,7 +616,7 @@ window.KPASS_I18N_DICT.zh = {
   "🥦 Vegetarian": "🥦 素食",
   "🦐 Shellfish allergy": "🦐 甲壳类过敏",
   "🧭 I am lost": "🧭 我迷路了",
-  "🧭 What K-Pass can & cannot do at $0": "🧭 K-Pass在$0下能做到和做不到的",
+  "🧭 What K-FreePass can & cannot do at $0": "🧭 K-FreePass在$0下能做到和做不到的",
   "🧳 Trunk": "🧳 后备箱",
   "🧾 Receipt": "🧾 收据",
   "🧾 Receipt & breakdown": "🧾 收据和明细",
@@ -647,6 +647,14 @@ window.KPASS_I18N_DICT.zh = {
   "Could not read that photo. Try another one.": "无法读取这张照片，请换一张试试。",
   "That file is not a photo.": "这个文件不是照片。",
   "Polaroid deleted": "拍立得已删除",
+  /* v1.1.13 — footer privacy & disclaimer */
+  "Privacy & disclaimer": "隐私与免责声明",
+  "Unofficial, independent guide.": "非官方独立指南。",
+  "K-FreePass is a personal travel helper, not an official service. It is not affiliated with, endorsed by or operated by South Korea’s official K-Pass transit refund program, or by NAVER, Kakao Mobility, Woowa Brothers, WAD, Orange Square, KORAIL or Coupang — those app names and trademarks belong to their owners.": "K-FreePass 是个人制作的旅行助手，并非官方服务。它与韩国政府的官方 K-Pass（交通费退还）项目，以及 NAVER、Kakao Mobility、Woowa Brothers、WAD、Orange Square、KORAIL、Coupang 均无关联、未获其认可，也不由其运营；相关应用名称与商标归各自所有者所有。",
+  "Reference only — not medical or legal advice.": "仅供参考 — 不构成医疗或法律建议。",
+  "Restaurant prices, medical cost ranges, pharmacy and hospital cards, fares and app statuses are estimates checked in December 2026 and can change. Ask the official source before you rely on them; in an emergency, call 119.": "餐厅价格、医疗费用范围、药店与医院卡片、票价和应用状态均为 2026 年 12 月核对的估算值，可能发生变化。依赖前请向官方渠道确认；紧急情况请拨打 119。",
+  "Privacy & cookies.": "隐私与 Cookie。",
+  "K-FreePass uses Google Analytics 4, which sets the _ga cookie, to count visits and countries in aggregate only — no ads, no profiles. Your Snap photos, checklist, cards, theme, language and last terminal choice stay in this browser on your device and are never uploaded, and location is used only when you tap “Use my location”.": "K-FreePass 使用 Google Analytics 4（会写入 _ga Cookie）仅以汇总方式统计访问量和国家，无广告、无用户画像。您的快拍照片、清单、卡片、主题、语言和上次选择的航站楼只保存在本设备的浏览器中，绝不上传；只有您点击“使用我的位置”时才会读取位置。",
 };
 window.KPASS_I18N_RULES = window.KPASS_I18N_RULES || {};
 window.KPASS_I18N_RULES.zh = [

@@ -1,4 +1,4 @@
-/* K-Pass — Korean (한국어) UI dictionary. Keys are the exact English strings from index.html / app.js.
+/* K-FreePass — Korean (한국어) UI dictionary. Keys are the exact English strings from index.html / app.js.
    Strings not listed here stay in English. */
 window.KPASS_I18N_DICT = window.KPASS_I18N_DICT || {};
 window.KPASS_I18N_DICT.ko = {
@@ -70,7 +70,7 @@ window.KPASS_I18N_DICT.ko = {
   "3 months": "3개월",
   "7 languages incl. English": "영어 포함 7개 언어",
   "A Korean road-name address works best — copy it from your booking, then add the room number.": "한국어 도로명 주소가 가장 좋습니다 — 예약 확인서에서 복사한 뒤 호실을 더하세요.",
-  "A new version of K-Pass is ready — reopen the app to load it.": "K-Pass 새 버전이 준비되었습니다 — 앱을 다시 열어 주세요.",
+  "A new version of K-FreePass is ready — reopen the app to load it.": "K-FreePass 새 버전이 준비되었습니다 — 앱을 다시 열어 주세요.",
   "A prepaid KRW card for foreign visitors with a T-money transit balance built in (topped up separately). Get the card at a WOW Exchange kiosk with your passport, then top it up with a foreign card in the app or KRW cash at a kiosk. Machines at Incheon Airport take KRW cash only — no exchange or withdrawal there.": "외국인 방문객용 원화 선불카드로, 티머니 교통 잔액이 함께 들어 있습니다(충전은 별도). 여권을 가지고 WOW Exchange 키오스크에서 카드를 받으세요. 결제 잔액과 교통 잔액은 앱에서 각각 충전합니다.",
   "A receipt, please.": "영수증 주세요.",
   "A restroom, pharmacy, hospital or convenience store — right around you.": "화장실, 약국, 병원, 편의점 — 바로 주변에서.",
@@ -194,7 +194,7 @@ window.KPASS_I18N_DICT.ko = {
   "Essentials": "필수",
   "Excuse me, where is the restroom?": "실례지만 화장실이 어디예요?",
   "Feedback & Update Requests": "피드백 & 업데이트 요청",
-  "Support K-Pass ($1)": "1달러로 K-Pass 후원하기",
+  "Support K-FreePass ($1)": "1달러로 K-FreePass 후원하기",
   "FEEDBACK & UPDATE REQUESTS": "피드백 & 업데이트 요청",
   "Feedback category": "피드백 카테고리",
   "Fever": "열",
@@ -283,9 +283,9 @@ window.KPASS_I18N_DICT.ko = {
   "I’m here to see a doctor.": "진료 받으러 왔습니다.",
   "Japchae": "잡채",
   "K-beauty": "K-뷰티",
-  "K-Pass home": "K-Pass 홈",
-  "K-Pass installed — open it from your home screen.": "K-Pass를 설치했습니다 — 홈 화면에서 열어보세요.",
-  "K-Pass — Korea Travel Companion": "K-Pass — 한국 여행 동반자",
+  "K-FreePass home": "K-FreePass 홈",
+  "K-FreePass installed — open it from your home screen.": "K-FreePass를 설치했습니다 — 홈 화면에서 열어보세요.",
+  "K-FreePass — Korea Travel Companion": "K-FreePass — 한국 여행 동반자",
   "K-pop merch": "K-pop 굿즈",
   "k.ride on Google Play (opens in a new tab)": "k.ride Google Play에서 열기 (새 탭)",
   "k.ride on the App Store (opens in a new tab)": "k.ride App Store에서 열기 (새 탭)",
@@ -372,7 +372,7 @@ window.KPASS_I18N_DICT.ko = {
   "On the ground in Korea? Start with Airport Mode or Nearby Essentials. Everything opens free NAVER Map searches — no API keys, no accounts.": "한국에 도착했다면 공항 모드나 주변 필수 시설부터 보세요. 모두 무료 NAVER 지도 검색으로 열립니다 — API 키도 계정도 필요 없습니다.",
   "Online": "온라인",
   "Online extras: copy text to translate from any app, or paste a URL to translate a page.": "온라인에서는 다른 앱의 글자를 복사해 번역하거나, URL을 붙여넣어 페이지를 번역할 수 있습니다.",
-  "Online sending isn’t set up yet (config.js → feedbackUrl). Copy your summary below and share it with us in the chat where you received K-Pass.": "온라인 전송이 아직 설정되지 않았습니다(config.js → feedbackUrl). 아래 요약을 복사해 K-Pass를 받은 채팅에 보내주세요.",
+  "Online sending isn’t set up yet (config.js → feedbackUrl). Copy your summary below and share it with us in the chat where you received K-FreePass.": "온라인 전송이 아직 설정되지 않았습니다(config.js → feedbackUrl). 아래 요약을 복사해 K-FreePass를 받은 채팅에 보내주세요.",
   "Open feedback & update requests": "피드백 & 업데이트 요청 열기",
   "Open feedback form ↗": "피드백 양식 열기 ↗",
   "Open GitHub issue (prefilled) ↗": "GitHub 이슈 열기 (미리 채워짐) ↗",
@@ -544,9 +544,9 @@ window.KPASS_I18N_DICT.ko = {
   "Weekdays 09:00–22:00": "평일 09:00~22:00",
   "What broke? Paste the link or name the section — e.g. “Airport Mode → T1 taxi stand link opens an error”.": "무엇이 고장 났나요? 링크를 붙여넣거나 화면 이름을 적어주세요 — 예: \"공항 모드 → T1 택시 승강장 링크가 오류\".",
   "What happened or what would you like?": "어떤 문제가 있었나요? 무엇이 필요하신가요?",
-  "What K-Pass can and cannot do at $0": "K-Pass가 $0로 할 수 있는 것과 없는 것",
-  "What K-Pass can do at $0": "K-Pass가 $0로 할 수 있는 것",
-  "What K-Pass cannot do at $0": "K-Pass가 $0로 할 수 없는 것",
+  "What K-FreePass can and cannot do at $0": "K-FreePass가 $0로 할 수 있는 것과 없는 것",
+  "What K-FreePass can do at $0": "K-FreePass가 $0로 할 수 있는 것",
+  "What K-FreePass cannot do at $0": "K-FreePass가 $0로 할 수 없는 것",
   "What works for visitors — and what to install instead.": "방문객에게 실제로 되는 것 — 그리고 대신 설치할 것.",
   "What would help you in Korea? — e.g. “A Korean card for asking for a taxi receipt”.": "한국에서 어떤 점이 도움이 될까요? — 예: \"택시 영수증 요청 한국어 카드\".",
   "What would you like to order?": "무엇을 주문하시겠어요?",
@@ -567,7 +567,7 @@ window.KPASS_I18N_DICT.ko = {
   "· free · offline-ready · no account": "· 무료 · 오프라인 · 계정 불필요",
   "— iPhone does not let websites or other apps draw over other apps": "— 아이폰은 웹사이트나 다른 앱이 다른 앱 위에 그리는 것을 허용하지 않습니다",
   "— iPhones do not let a website or another app draw over other apps.": "— 아이폰은 웹사이트나 다른 앱이 다른 앱 위에 그리는 것을 허용하지 않습니다.",
-  "— K-Pass has no backend, no accounts and no budget; we link to the official app instead.": "— K-Pass에는 백엔드도 계정도 예산도 없습니다. 대신 공식 앱으로 연결합니다.",
+  "— K-FreePass has no backend, no accounts and no budget; we link to the official app instead.": "— K-FreePass에는 백엔드도 계정도 예산도 없습니다. 대신 공식 앱으로 연결합니다.",
   "— no backend, no accounts; we link to the official app instead": "— 백엔드도 계정도 없습니다. 대신 공식 앱으로 연결합니다",
   "— no free official API, and map/delivery apps block scraping": "— 무료 공식 API가 없고, 지도·배달 앱은 스크래핑을 막습니다",
   "— no free official API, and map/delivery sites block scraping.": "— 무료 공식 API가 없고, 지도·배달 사이트는 스크래핑을 막습니다.",
@@ -616,7 +616,7 @@ window.KPASS_I18N_DICT.ko = {
   "🥦 Vegetarian": "🥦 채식",
   "🦐 Shellfish allergy": "🦐 갑각류 알레르기",
   "🧭 I am lost": "🧭 길을 잃었어요",
-  "🧭 What K-Pass can & cannot do at $0": "🧭 K-Pass가 $0로 할 수 있는 것과 없는 것",
+  "🧭 What K-FreePass can & cannot do at $0": "🧭 K-FreePass가 $0로 할 수 있는 것과 없는 것",
   "🧳 Trunk": "🧳 트렁크",
   "🧾 Receipt": "🧾 영수증",
   "🧾 Receipt & breakdown": "🧾 영수증·세부내역",
@@ -647,6 +647,14 @@ window.KPASS_I18N_DICT.ko = {
   "Could not read that photo. Try another one.": "그 사진을 읽지 못했습니다. 다른 사진으로 시도해 보세요.",
   "That file is not a photo.": "사진 파일이 아닙니다.",
   "Polaroid deleted": "폴라로이드 삭제 완료",
+  /* v1.1.13 — footer privacy & disclaimer */
+  "Privacy & disclaimer": "개인정보 및 면책 안내",
+  "Unofficial, independent guide.": "비공식·독립 안내서입니다.",
+  "K-FreePass is a personal travel helper, not an official service. It is not affiliated with, endorsed by or operated by South Korea’s official K-Pass transit refund program, or by NAVER, Kakao Mobility, Woowa Brothers, WAD, Orange Square, KORAIL or Coupang — those app names and trademarks belong to their owners.": "K-FreePass는 개인이 만든 여행 도우미로, 공식 서비스가 아닙니다. 대한민국 정부의 공식 K-Pass(교통비 환급) 프로그램이나 NAVER, 카카오모빌리티, 우아한형제들, WAD, 오렌지스퀘어, KORAIL, 쿠팡과 제휴·승인·운영 관계가 없습니다. 해당 앱 이름과 상표는 각 소유자에게 있습니다.",
+  "Reference only — not medical or legal advice.": "참고용 — 의료·법률 조언이 아닙니다.",
+  "Restaurant prices, medical cost ranges, pharmacy and hospital cards, fares and app statuses are estimates checked in December 2026 and can change. Ask the official source before you rely on them; in an emergency, call 119.": "식당 가격, 의료비 범위, 약국·병원 카드, 요금과 앱 상태는 2026년 12월에 확인한 추정치이며 달라질 수 있습니다. 의지하기 전에 공식 출처에 확인하세요. 응급 상황에서는 119에 전화하세요.",
+  "Privacy & cookies.": "개인정보 및 쿠키.",
+  "K-FreePass uses Google Analytics 4, which sets the _ga cookie, to count visits and countries in aggregate only — no ads, no profiles. Your Snap photos, checklist, cards, theme, language and last terminal choice stay in this browser on your device and are never uploaded, and location is used only when you tap “Use my location”.": "K-FreePass는 방문자 수와 국가를 집계로만 확인하기 위해 Google Analytics 4를 사용하며, 이때 _ga 쿠키가 저장됩니다. 광고도, 프로필 작성도 없습니다. 스냅 사진, 체크리스트, 카드, 테마, 언어, 마지막 터미널 선택은 기기의 이 브라우저에만 저장되고 절대 업로드되지 않으며, 위치는 “내 위치 사용”을 누를 때만 사용합니다.",
 };
 window.KPASS_I18N_RULES = window.KPASS_I18N_RULES || {};
 window.KPASS_I18N_RULES.ko = [
