@@ -56,6 +56,7 @@ eSIM with SMS · WOWPASS or Climate Card / T-money · NAVER Map in English · k.
   - Location-denied fallback: buttons still open NAVER Map without the centre parameter.
 - **🍲 Korean Food Fair Price Guide** — Kimchi Jjigae ₩9–11k · Samgyeopsal ₩15–19k/portion · Korean Fried Chicken ₩20–24k · Bibimbap ₩10–13k · Street Tteokbokki ₩4–6k · Americano ₩2–5k.
 - **🚨 Emergency & help numbers — country directory, GPS auto-switch (v1.1.15, English · 한국어 · 日本語 · 中文)** — the section now shows the **right emergency number for the country you are in**, with **South Korea as the default** (112 Police, 119 Fire & Ambulance, 1330 Korea Travel Hotline, 1339 Medical advice (KDCA), 1345 Immigration, 120 Dasan Call Center — all tappable `tel:` links).
+  - **120 Dasan Call Center copy (`v1.1.18`)** — the card now says what the line is actually good for: *“Seoul 24/7 info: directions, transit, lost & found, and complaints. Press 9 for foreign languages.”* with the meta line *“Within Seoul 120 · outside Seoul 02-120 · local call rate”*, so travellers read it as a 24-hour info and lost-and-found hotline rather than a complaints desk. Translated in all four languages.
   - **📍 Auto-detect my country** runs on `navigator.geolocation` (only on tap) and matches the position against **lat/lon bounding boxes compiled into `app.js` (`GEO_BOXES`) — no geocoding API, no key, no network**, so it works offline and costs nothing. The existing **“Use my location”** button in Airport Mode and Nearby Essentials runs the same match.
   - **Country dropdown right beside it** — 9 destinations: 🇰🇷 South Korea · 🇯🇵 Japan · 🇺🇸🇨🇦 USA & Canada · 🇬🇧 United Kingdom · 🇪🇺 Europe (EU) · 🇨🇳 China · 🇹🇼 Taiwan · 🇹🇭 Thailand · 🇦🇺 Australia. The status line always says which country is showing — *“Detected by GPS: 🇯🇵 Japan — tap to change if you’re near a border.”* — so a border or GPS miss is one tap from fixed. The choice is saved in `localStorage` (`kpass.country.v1`).
   - Numbers per country: Japan 110 / 119 / JNTO 050-3816-2787 (`tel:+815038162787`) · USA & Canada 911 · UK 999 + NHS 111 · EU 112 · China 110 / 120 / 119 · Taiwan 110 / 119 · Thailand 191 / 1669 / 1155 · Australia 000 / 112. Every card is a `tel:` link; matching happens on the device and nothing about the position leaves it.
@@ -174,7 +175,7 @@ All asset paths are relative (`./styles.css`, `./icons/…`, `manifest start_url
 2. Root Directory: `projects/kpass-web` · Framework Preset: **Other** · Build Command: *(none)* · Output Directory: *(leave default / `.`)*.
 3. Deploy → `https://<project>.vercel.app`.
 
-**Updating a deployed app:** after editing any shell file, bump `VERSION` in `sw.js` (current: `v1.1.17`) and redeploy. The new service worker precaches the shell, removes old `kpass-*` caches and takes over immediately (`skipWaiting` + `clients.claim`); the next launch shows a “new version” toast.
+**Updating a deployed app:** after editing any shell file, bump `VERSION` in `sw.js` (current: `v1.1.18`) and redeploy. The new service worker precaches the shell, removes old `kpass-*` caches and takes over immediately (`skipWaiting` + `clients.claim`); the next launch shows a “new version” toast.
 
 ## Adding or changing a UI language
 
