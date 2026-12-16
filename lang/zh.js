@@ -647,6 +647,14 @@ window.KPASS_I18N_DICT.zh = {
   "Could not read that photo. Try another one.": "无法读取这张照片，请换一张试试。",
   "That file is not a photo.": "这个文件不是照片。",
   "Polaroid deleted": "拍立得已删除",
+  /* v1.1.14 — Polaroid quiz share button, dialog and 📍 Where / ❓ What toggle */
+  "📤 Share": "📤 分享(猜猜这是哪里？)",
+  "Share this polaroid": "分享这张拍立得",
+  "📍 Where": "📍 这是哪里？",
+  "❓ What": "❓ 这是什么？",
+  "Share": "分享",
+  "Quiz question": "竞猜问题",
+  "Polaroid preview": "拍立得预览",
   /* v1.1.13 — footer privacy & disclaimer */
   "Privacy & disclaimer": "隐私与免责声明",
   "Unofficial, independent guide.": "非官方独立指南。",

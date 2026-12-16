@@ -647,6 +647,14 @@ window.KPASS_I18N_DICT.ja = {
   "Could not read that photo. Try another one.": "その写真を読み込めませんでした。別の写真でお試しください。",
   "That file is not a photo.": "写真ファイルではありません。",
   "Polaroid deleted": "ポラロイドを削除しました",
+  /* v1.1.14 — Polaroid quiz share button, dialog and 📍 Where / ❓ What toggle */
+  "📤 Share": "📤 シェア(ここはどこ？)",
+  "Share this polaroid": "このポラロイドをシェア",
+  "📍 Where": "📍 ここはどこ？",
+  "❓ What": "❓ これは何？",
+  "Share": "シェアする",
+  "Quiz question": "クイズの質問",
+  "Polaroid preview": "ポラロイドのプレビュー",
   /* v1.1.13 — footer privacy & disclaimer */
   "Privacy & disclaimer": "プライバシーと免責事項",
   "Unofficial, independent guide.": "非公式・独立のガイドです。",

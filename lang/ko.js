@@ -647,6 +647,14 @@ window.KPASS_I18N_DICT.ko = {
   "Could not read that photo. Try another one.": "그 사진을 읽지 못했습니다. 다른 사진으로 시도해 보세요.",
   "That file is not a photo.": "사진 파일이 아닙니다.",
   "Polaroid deleted": "폴라로이드 삭제 완료",
+  /* v1.1.14 — Polaroid quiz share button, dialog and 📍 Where / ❓ What toggle */
+  "📤 Share": "📤 공유(어디일까요?)",
+  "Share this polaroid": "이 폴라로이드 공유하기",
+  "📍 Where": "📍 어디일까요?",
+  "❓ What": "❓ 무엇일까요?",
+  "Share": "공유하기",
+  "Quiz question": "퀴즈 질문",
+  "Polaroid preview": "폴라로이드 미리보기",
   /* v1.1.13 — footer privacy & disclaimer */
   "Privacy & disclaimer": "개인정보 및 면책 안내",
   "Unofficial, independent guide.": "비공식·독립 안내서입니다.",
