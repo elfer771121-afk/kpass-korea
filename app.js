@@ -1970,16 +1970,112 @@
    * file input with capture="environment" when the browser has no camera API,
    * the permission is denied, or the page runs inside a WebView. “From Gallery”
    * is a plain photo picker. Either way the photo is redrawn on a canvas at
-   * 720px and kept as a JPEG data URL in localStorage — nothing is uploaded.
+   * 720px and kept as a JPEG data URL in IndexedDB (kpass-db → snaps, up to
+   * 100 polaroids) — nothing is uploaded. When IndexedDB is unavailable (some
+   * restricted WebViews) it falls back to localStorage (kpass.photos.v1), and
+   * polaroids saved there by older versions are migrated on first load.
    * ====================================================================== */
-  var SNAP_KEY = 'kpass.photos.v1';
-  var SNAP_MAX = 15;
+  var SNAP_KEY = 'kpass.photos.v1'; /* legacy localStorage store + fallback */
+  var SNAP_DB_NAME = 'kpass-db';
+  var SNAP_STORE = 'snaps';
+  var SNAP_MAX = 100; /* MAX_PHOTOS */
   var SNAP_SIDE = 720;
   var SNAP_QUALITY = 0.78;
   var snapPhotos = [];
   var snapStream = null; /* MediaStream while the live viewfinder is open */
+  var snapDb = null; /* IDBDatabase when IndexedDB is available */
+  var snapQueue = Promise.resolve(); /* serialises the initial load and writes */
 
-  function snapWrite(list) {
+  function snapRun(task) {
+    var next = snapQueue.then(task, task);
+    snapQueue = next.then(function () {}, function () {});
+    return next;
+  }
+
+  function snapNormalize(p) {
+    if (!p || typeof p.data !== 'string' || !/^data:image\//.test(p.data)) return null;
+    return {
+      id: String(p.id || 'p' + p.ts),
+      ts: Number(p.ts) || Date.now(),
+      data: p.data,
+      note: typeof p.note === 'string' ? p.note : ''
+    };
+  }
+
+  function snapSort(list) {
+    return list.sort(function (a, b) { return b.ts - a.ts; });
+  }
+
+  /* ---- IndexedDB store: kpass-db / objectStore “snaps”, keyed by id ---- */
+
+  function snapIdbOpen() {
+    return new Promise(function (resolve) {
+      if (!window.indexedDB) { resolve(null); return; }
+      var req;
+      try { req = window.indexedDB.open(SNAP_DB_NAME, 1); } catch (e) { resolve(null); return; }
+      req.onupgradeneeded = function () {
+        try {
+          var db = req.result;
+          if (db && !db.objectStoreNames.contains(SNAP_STORE)) {
+            db.createObjectStore(SNAP_STORE, { keyPath: 'id' });
+          }
+        } catch (e) { /* handled by the request's error event */ }
+      };
+      req.onsuccess = function () { resolve(req.result || null); };
+      req.onerror = function () { resolve(null); };
+      req.onblocked = function () { resolve(null); };
+    });
+  }
+
+  function snapIdbAll() {
+    return new Promise(function (resolve, reject) {
+      if (!snapDb) { reject(new Error('idb-unavailable')); return; }
+      var rows = [];
+      var tx;
+      try {
+        tx = snapDb.transaction(SNAP_STORE, 'readonly');
+        var req = tx.objectStore(SNAP_STORE).openCursor();
+        req.onsuccess = function () {
+          var cursor = req.result;
+          if (cursor) { rows.push(cursor.value); cursor.continue(); }
+        };
+        req.onerror = function () { reject(req.error || new Error('idb-read')); };
+        tx.oncomplete = function () { resolve(rows); };
+        tx.onerror = function () { reject(tx.error || new Error('idb-read')); };
+        tx.onabort = function () { reject(tx.error || new Error('idb-abort')); };
+      } catch (e) { reject(e); }
+    });
+  }
+
+  function snapIdbWrite(puts, deletes) {
+    return new Promise(function (resolve, reject) {
+      if (!snapDb) { reject(new Error('idb-unavailable')); return; }
+      var tx;
+      try { tx = snapDb.transaction(SNAP_STORE, 'readwrite'); } catch (e) { reject(e); return; }
+      try {
+        var store = tx.objectStore(SNAP_STORE);
+        (puts || []).forEach(function (p) { store.put(p); });
+        (deletes || []).forEach(function (id) { store.delete(id); });
+      } catch (e) {
+        try { tx.abort(); } catch (e2) { /* ignore */ }
+        reject(e);
+        return;
+      }
+      tx.oncomplete = function () { resolve(true); };
+      tx.onerror = function () { reject(tx.error || new Error('idb-write')); };
+      tx.onabort = function () { reject(tx.error || new Error('idb-abort')); };
+    });
+  }
+
+  /* ---- localStorage fallback (restricted WebViews without IndexedDB) ---- */
+
+  function snapLocalRead() {
+    var raw = storage.get(SNAP_KEY, []);
+    if (!Array.isArray(raw)) return [];
+    return snapSort(raw.map(snapNormalize).filter(Boolean)).slice(0, SNAP_MAX);
+  }
+
+  function snapLocalWrite(list) {
     try {
       window.localStorage.setItem(SNAP_KEY, JSON.stringify(list));
       return true;
@@ -1988,31 +2084,73 @@
     }
   }
 
-  /* Save the list, dropping the oldest polaroids until it fits. */
-  function snapStore(candidate) {
-    var list = candidate.slice();
-    while (list.length) {
-      if (snapWrite(list)) return list;
-      if (list.length === 1) return null;
-      list.pop();
+  /* Move polaroids saved by v1.1.10 and earlier (localStorage) into IndexedDB. */
+  function snapMigrateLegacy() {
+    var raw;
+    try { raw = window.localStorage.getItem(SNAP_KEY); } catch (e) { return Promise.resolve(false); }
+    if (raw === null) return Promise.resolve(false);
+    var parsed;
+    try { parsed = JSON.parse(raw); } catch (e) { parsed = null; }
+    var legacy = Array.isArray(parsed) ? parsed.map(snapNormalize).filter(Boolean) : [];
+    if (!legacy.length) {
+      try { window.localStorage.removeItem(SNAP_KEY); } catch (e) { /* ignore */ }
+      return Promise.resolve(false);
     }
-    return null;
+    return snapIdbAll().then(function (rows) {
+      var seen = {};
+      var merged = [];
+      rows.map(snapNormalize).filter(Boolean).forEach(function (p) {
+        if (!seen[p.id]) { seen[p.id] = true; merged.push(p); }
+      });
+      legacy.forEach(function (p) {
+        if (!seen[p.id]) { seen[p.id] = true; merged.push(p); }
+      });
+      merged = snapSort(merged).slice(0, SNAP_MAX);
+      return snapIdbWrite(merged, []).then(function () {
+        /* Only drop the old key once the IndexedDB transaction committed. */
+        try { window.localStorage.removeItem(SNAP_KEY); } catch (e) { /* ignore */ }
+        return true;
+      });
+    }).catch(function () { return false; });
   }
 
-  function loadSnap() {
-    var raw = storage.get(SNAP_KEY, []);
-    if (!Array.isArray(raw)) return [];
-    return raw
-      .filter(function (p) { return p && typeof p.data === 'string' && /^data:image\//.test(p.data); })
-      .map(function (p) {
-        return {
-          id: String(p.id || 'p' + p.ts),
-          ts: Number(p.ts) || Date.now(),
-          data: p.data,
-          note: typeof p.note === 'string' ? p.note : ''
-        };
-      })
-      .slice(0, SNAP_MAX);
+  function snapLoadAll() {
+    if (!snapDb) return Promise.resolve(snapLocalRead());
+    return snapIdbAll().then(function (rows) {
+      return snapSort(rows.map(snapNormalize).filter(Boolean)).slice(0, SNAP_MAX);
+    });
+  }
+
+  /* Save the new list, dropping the oldest polaroids if the quota is full. */
+  function snapPersistCandidate(candidate) {
+    if (!snapDb) {
+      var list = candidate.slice();
+      while (list.length) {
+        if (snapLocalWrite(list)) return Promise.resolve(list);
+        if (list.length === 1) return Promise.resolve(null);
+        list.pop();
+      }
+      return Promise.resolve(null);
+    }
+    var attempt = function (target) {
+      var prevIds = {};
+      snapPhotos.forEach(function (p) { prevIds[p.id] = true; });
+      var keep = {};
+      target.forEach(function (p) { keep[p.id] = true; });
+      var puts = target.filter(function (p) { return !prevIds[p.id]; });
+      var deletes = snapPhotos.filter(function (p) { return !keep[p.id]; })
+        .map(function (p) { return p.id; });
+      return snapIdbWrite(puts, deletes).then(function () {
+        return target;
+      }).catch(function () {
+        if (target.length <= 1) return null;
+        var dropped = target[target.length - 1];
+        return snapIdbWrite([], [dropped.id]).catch(function () {}).then(function () {
+          return attempt(target.slice(0, -1));
+        });
+      });
+    };
+    return attempt(candidate);
   }
 
   function snapPad(n) { return (n < 10 ? '0' : '') + n; }
@@ -2109,7 +2247,14 @@
       note.addEventListener('input', function () {
         photo.note = note.value;
         window.clearTimeout(noteTimer);
-        noteTimer = window.setTimeout(function () { snapWrite(snapPhotos); }, 500);
+        noteTimer = window.setTimeout(function () {
+          snapRun(function () {
+            if (snapPhotos.indexOf(photo) === -1) return Promise.resolve();
+            if (snapDb) return snapIdbWrite([photo], []).catch(function () {});
+            snapLocalWrite(snapPhotos);
+            return Promise.resolve();
+          });
+        }, 500);
       });
       cap.appendChild(note);
 
@@ -2139,32 +2284,58 @@
       data: dataUrl,
       note: ''
     };
-    var candidate = [item].concat(snapPhotos);
-    if (candidate.length > SNAP_MAX) candidate = candidate.slice(0, SNAP_MAX);
-    var stored = snapStore(candidate);
-    if (!stored) {
-      toast('Storage is full — delete a polaroid and try again.');
-      return;
-    }
-    var dropped = stored.length < candidate.length;
-    snapPhotos = stored;
-    renderSnap();
-    toast(dropped ? 'Saved — the oldest polaroid was removed to make room.' : 'Polaroid saved');
+    snapRun(function () {
+      var merged = [item].concat(snapPhotos);
+      var overflow = merged.length > SNAP_MAX;
+      var candidate = overflow ? merged.slice(0, SNAP_MAX) : merged;
+      return snapPersistCandidate(candidate).then(function (stored) {
+        if (!stored) {
+          toast('Storage is full — delete a polaroid and try again.');
+          return;
+        }
+        var dropped = overflow || stored.length < candidate.length;
+        snapPhotos = stored;
+        renderSnap();
+        toast(dropped ? 'Saved — the oldest polaroid was removed to make room.' : 'Polaroid saved');
+      });
+    });
   }
 
   function deleteSnap(id) {
-    var next = snapPhotos.filter(function (p) { return p.id !== id; });
-    snapPhotos = next;
-    snapWrite(next);
-    renderSnap();
-    toast('Polaroid deleted');
+    snapRun(function () {
+      var next = snapPhotos.filter(function (p) { return p.id !== id; });
+      if (next.length === snapPhotos.length) return Promise.resolve();
+      var remove = function () {
+        if (snapDb) return snapIdbWrite([], [id]).catch(function () {});
+        snapLocalWrite(next);
+        return Promise.resolve();
+      };
+      return remove().then(function () {
+        snapPhotos = next;
+        renderSnap();
+        toast('Polaroid deleted');
+      });
+    });
   }
 
   function initSnap() {
     var grid = $('#snapGrid');
     if (!grid) return;
-    snapPhotos = loadSnap();
     renderSnap();
+
+    /* Open IndexedDB, migrate any v1 localStorage polaroids, then show them. */
+    snapQueue = snapIdbOpen().then(function (db) {
+      snapDb = db;
+      if (!db) return snapLocalRead();
+      return snapMigrateLegacy().then(function () { return snapLoadAll(); });
+    }).then(function (list) {
+      snapPhotos = list;
+      renderSnap();
+    }).catch(function () {
+      snapDb = null;
+      snapPhotos = snapLocalRead();
+      renderSnap();
+    });
 
     var camBtn = $('#snapCameraBtn');
     var galleryBtn = $('#snapGalleryBtn');
