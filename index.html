@@ -201,6 +201,11 @@
         </label>
         <span class="net-pill" id="netStatus" role="status" aria-live="polite">Online</span>
         <button class="icon-btn" id="btnInstall" type="button" hidden><span aria-hidden="true">⬇︎</span> <span>Install</span></button>
+        <button class="icon-btn icon-btn-share" id="btnShareApp" type="button" data-open-share aria-label="Share K-FreePass" title="Share K-FreePass">
+          <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M12 15.4V3.7"/><path d="m7.9 7.8 4.1-4.1 4.1 4.1"/><path d="M5.2 12.6v6.2A1.9 1.9 0 0 0 7.1 20.7h9.8a1.9 1.9 0 0 0 1.9-1.9v-6.2"/>
+          </svg>
+        </button>
         <button class="icon-btn icon-btn-theme" id="btnTheme" type="button" aria-label="Switch theme" title="Theme">
           <svg class="ico-sun" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true">
             <circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/>
@@ -261,6 +266,7 @@
             <h1 class="panel-title">Show it. Say it. Get it done in Korean.</h1>
             <p class="lead">Pick a situation, type the details and show or play the Korean sentence. Everything works offline — no account, no Korean phone number.</p>
             <p class="hero-note"><svg class="koko-mini" viewBox="0 0 220 220" aria-hidden="true"><use href="#koko"/></svg><span>Meet <strong>Koko</strong>, your tiger travel buddy — type in English and see the Korean right beside it.</span></p>
+            <p class="hero-share"><button class="share-pill" type="button" data-open-share><svg class="share-ico" viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 15.4V3.7"/><path d="m7.9 7.8 4.1-4.1 4.1 4.1"/><path d="M5.2 12.6v6.2A1.9 1.9 0 0 0 7.1 20.7h9.8a1.9 1.9 0 0 0 1.9-1.9v-6.2"/></svg> <span>Share K-FreePass</span></button></p>
           </div>
         </div>
         <div class="hero-mascot" id="heroMascot" aria-hidden="true">
@@ -839,6 +845,16 @@
         <p class="price-note">Who qualifies: visitors staying 6 months or less. Workers in Korea, diplomats and opened/used goods don’t qualify; services (restaurant meals, massages) aren’t refundable. Refund operators deduct a fee, so you don’t get the full 10% back. Checked Dec 2026 (VisitKorea · Incheon Airport · Seoul City).</p>
       </section>
 
+      <!-- SHARE K-FREEPASS (v1.1.17) — link, native share sheet and an offline QR code. -->
+      <section class="feature share-card" id="share-app" aria-labelledby="shareCardTitle">
+        <p class="section-tag"><span aria-hidden="true">🔗</span> Share K-FreePass</p>
+        <h2 class="section-title" id="shareCardTitle">Travelling with someone? Send them the app.</h2>
+        <p class="section-lead">One link or one scan — no account, no app store. Their cards, airport help and emergency numbers keep working offline once it opens.</p>
+        <div class="share-card-row">
+          <button class="btn btn-primary" type="button" data-open-share><svg class="share-ico" viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 15.4V3.7"/><path d="m7.9 7.8 4.1-4.1 4.1 4.1"/><path d="M5.2 12.6v6.2A1.9 1.9 0 0 0 7.1 20.7h9.8a1.9 1.9 0 0 0 1.9-1.9v-6.2"/></svg> Share K-FreePass</button>
+        </div>
+      </section>
+
       <!-- FEEDBACK & UPDATE REQUESTS -->
       <section class="feature feedback-card" id="feedback" aria-labelledby="feedbackTitle">
         <p class="section-tag"><span aria-hidden="true">💬</span> Feedback &amp; Update Requests</p>
@@ -955,7 +971,7 @@
       </ul>
     </section>
 
-    <p class="footer-actions"><button class="footer-link" type="button" data-open-feedback><span aria-hidden="true">💬</span> Feedback &amp; Update Requests</button><a class="footer-link footer-support" id="supportLink" href="#" target="_blank" rel="noopener noreferrer" hidden><span aria-hidden="true">☕</span> <span>Support K-FreePass ($1)</span></a></p>
+    <p class="footer-actions"><button class="footer-link" type="button" data-open-share><span aria-hidden="true">🔗</span> Share K-FreePass</button><button class="footer-link" type="button" data-open-feedback><span aria-hidden="true">💬</span> Feedback &amp; Update Requests</button><a class="footer-link footer-support" id="supportLink" href="#" target="_blank" rel="noopener noreferrer" hidden><span aria-hidden="true">☕</span> <span>Support K-FreePass ($1)</span></a></p>
   </footer>
 
   <!-- Feedback & Update Requests modal (opened from the footer or Survival tab) -->
@@ -1023,6 +1039,36 @@
           <label class="fb-label" for="feedbackSummary">Copyable feedback summary</label>
           <textarea class="text-input fb-textarea fb-summary" id="feedbackSummary" rows="6" readonly></textarea>
         </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Share K-FreePass modal (v1.1.17) — opened by the header icon, the Cards hero pill,
+       the Survival share card and the footer link. The QR is drawn from a pre-built
+       matrix in app.js (tools/make-share-qr.py): no QR service, works offline. -->
+  <div class="share-modal" id="shareModal" role="dialog" aria-modal="true" aria-labelledby="shareModalTitle" hidden>
+    <div class="share-backdrop" data-close-share></div>
+    <div class="share-dialog" id="shareDialog" tabindex="-1">
+      <div class="share-top">
+        <span class="share-kicker">SHARE K-FREEPASS</span>
+        <button class="share-close" id="shareClose" type="button" aria-label="Close share dialog">✕ <span>Close</span></button>
+      </div>
+      <div class="share-scroll">
+        <h2 class="share-title" id="shareModalTitle">🔗 Share K-FreePass</h2>
+        <p class="share-lead">Send the link to a friend’s phone, or let them scan the code from your screen — the cards, airport help and emergency numbers all work offline once it opens.</p>
+
+        <div class="share-qr-card">
+          <div class="share-qr" id="shareQr" role="img" aria-label="QR code that opens K-FreePass"></div>
+          <p class="share-qr-cap"><span aria-hidden="true">📷</span> <span>Point a phone camera at the code — it opens K-FreePass straight away.</span></p>
+        </div>
+
+        <p class="share-url"><a id="shareUrlLink" href="https://elfer771121-afk.github.io/kpass-korea/" target="_blank" rel="noopener noreferrer"><span id="shareUrlText">https://elfer771121-afk.github.io/kpass-korea/</span></a></p>
+
+        <div class="share-actions">
+          <button class="btn btn-primary" id="shareNative" type="button"><span aria-hidden="true">📱</span> Share…</button>
+          <button class="btn btn-secondary" id="shareCopyLink" type="button"><span aria-hidden="true">📋</span> Copy link</button>
+        </div>
+        <p class="share-note">Free · no account · no app store — it works offline after the first open.</p>
       </div>
     </div>
   </div>

@@ -4898,7 +4898,223 @@
   }
 
   /* ========================================================================
-   * 21. Online / offline status + PWA install + service worker
+   * 21. Share K-FreePass — native share, copy link, offline QR
+   *     The QR is a pre-built v4-Q matrix (tools/make-share-qr.py) painted as
+   *     inline SVG: no QR API, no network, crisp at any size and on print.
+   * ====================================================================== */
+  var share = { lastTrigger: null };
+
+  /* SHARE_URL + SHARE_QR_MATRIX are written by tools/make-share-qr.py between the
+     markers below — keep the URL in sync with index.html / manifest.json. */
+  /* SHARE_QR_MATRIX_START — do not edit by hand: python3 tools/make-share-qr.py */
+  /* ---- Share QR (v4-Q, 33 modules) ---- */
+  var SHARE_URL = 'https://elfer771121-afk.github.io/kpass-korea/';
+  var SHARE_QR_MATRIX = [
+    '111111100100000011100100101111111',
+    '100000101111110000110000101000001',
+    '101110100100001010010101101011101',
+    '101110101111001101101100101011101',
+    '101110101111001001110110001011101',
+    '100000100011011110001101101000001',
+    '111111101010101010101010101111111',
+    '000000001000111010110010100000000',
+    '010111101011100001010010011011010',
+    '000100001111010001110001000011100',
+    '110001100011100010000001010011111',
+    '011011001101110101001001001100111',
+    '011010100100100111101001001100001',
+    '101001011101100100100011010000000',
+    '101010100101101111010000001101100',
+    '000100001110001001111001110011101',
+    '101001100010101111101000111110000',
+    '011011000110111011110000001010101',
+    '111100100011011101010011110101101',
+    '110110010111001000111011001011110',
+    '000010110101011010111010100101001',
+    '100100001111000101110011000111100',
+    '101100111100111111100101011001111',
+    '101010001111001111011000010110101',
+    '111100110001001001000010111111000',
+    '000000001101111100001110100010110',
+    '111111100001100000110101101010110',
+    '100000101110010101111001100011110',
+    '101110101101110011001011111110000',
+    '101110101010101110011011110101001',
+    '101110100010001000110110010111111',
+    '100000101110010100101010000111111',
+    '111111100001111001001010101111000'
+  ];
+/* SHARE_QR_MATRIX_END */
+
+  /* Paint the matrix as one <path> of 1-module-high runs: tiny DOM, crisp edges. */
+  function buildShareQrSvg() {
+    var rows = SHARE_QR_MATRIX || [];
+    var n = rows.length;
+    if (!n) return '';
+    var pad = 4;                       /* quiet zone — required by scanners */
+    var size = n + pad * 2;
+    var runs = [];
+    for (var y = 0; y < n; y++) {
+      var row = rows[y];
+      var x = 0;
+      while (x < n) {
+        if (row.charAt(x) === '1') {
+          var start = x;
+          while (x < n && row.charAt(x) === '1') x++;
+          runs.push('M' + (start + pad) + ' ' + (y + pad) + 'h' + (x - start) + 'v1h-' + (x - start) + 'z');
+        } else {
+          x++;
+        }
+      }
+    }
+    return '<svg class="share-qr-svg" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 ' + size + ' ' + size + '"' +
+      ' shape-rendering="crispEdges" focusable="false" aria-hidden="true">' +
+      '<rect width="' + size + '" height="' + size + '" fill="#ffffff"/>' +
+      '<path d="' + runs.join('') + '" fill="#141821"/>' +
+      '</svg>';
+  }
+
+  function renderShareQr() {
+    var host = $('#shareQr');
+    if (!host || host.getAttribute('data-ready') === '1') return;
+    var svg = buildShareQrSvg();
+    if (!svg) return;
+    host.innerHTML = svg;
+    host.setAttribute('data-ready', '1');
+  }
+
+  function openShare(trigger) {
+    var modal = $('#shareModal');
+    if (!modal) return;
+    share.lastTrigger = trigger || document.activeElement;
+    renderShareQr();
+    modal.hidden = false;
+    window.requestAnimationFrame(function () { modal.classList.add('is-open'); });
+    document.body.classList.add('no-scroll');
+    var dialog = $('#shareDialog');
+    if (dialog) window.setTimeout(function () { dialog.focus(); }, 60);
+  }
+
+  function closeShare() {
+    var modal = $('#shareModal');
+    if (!modal || modal.hidden) return;
+    modal.classList.remove('is-open');
+    modal.hidden = true;
+    document.body.classList.remove('no-scroll');
+    var back = share.lastTrigger;
+    share.lastTrigger = null;
+    if (back && typeof back.focus === 'function' && document.contains(back)) {
+      try { back.focus(); } catch (e) { /* ignore */ }
+    }
+  }
+
+  /* UI language for text the user will paste or send (falls back to English). */
+  function shareT(key, fallback) {
+    if (window.KPassI18n && typeof window.KPassI18n.t === 'function') return window.KPassI18n.t(key, fallback);
+    return fallback;
+  }
+
+  function onShareNative() {
+    var title = shareT('K-FreePass — Korea Travel Companion', 'K-FreePass — Korea Travel Companion');
+    var text = shareT(
+      'Free offline Korean phrase cards, airport help and emergency numbers for Korea. No account needed.',
+      'Free offline Korean phrase cards, airport help and emergency numbers for Korea. No account needed.');
+    if (navigator.share) {
+      var payload = { title: title, text: text, url: SHARE_URL };
+      try {
+        var done = navigator.share(payload);
+        if (done && typeof done.then === 'function') {
+          done.catch(function (err) {
+            if (err && err.name === 'AbortError') return;   /* user closed the sheet */
+            copyText(SHARE_URL,
+              'Link copied — paste it into any chat or note.',
+              'Could not share or copy automatically. Long-press the link to copy it.');
+          });
+        }
+      } catch (e) {
+        copyText(SHARE_URL,
+          'Link copied — paste it into any chat or note.',
+          'Could not share or copy automatically. Long-press the link to copy it.');
+      }
+      return;
+    }
+    /* No Web Share API (older desktops / some in-app browsers): copy instead. */
+    copyText(SHARE_URL,
+      'Sharing isn’t available in this browser — the link is copied instead.',
+      'Could not copy automatically. Long-press the link to copy it.');
+  }
+
+  function onShareCopy() {
+    copyText(SHARE_URL,
+      'Link copied — paste it into any chat or note.',
+      'Could not copy automatically. Long-press the link to copy it.');
+  }
+
+  function trapShareFocus(ev) {
+    if (ev.key !== 'Tab') return;
+    var modal = $('#shareModal');
+    if (!modal || modal.hidden) return;
+    var dialog = $('#shareDialog');
+    if (!dialog) return;
+    var nodes = $$('button, [href], input, textarea, select, [tabindex]:not([tabindex="-1"])', dialog).filter(function (node) {
+      if (node.disabled || node.hidden) return false;
+      if (node.closest('[hidden]')) return false;
+      return node.offsetParent !== null || node === document.activeElement;
+    });
+    if (!nodes.length) return;
+    var first = nodes[0];
+    var last = nodes[nodes.length - 1];
+    if (ev.shiftKey && (document.activeElement === first || document.activeElement === dialog)) {
+      ev.preventDefault();
+      last.focus();
+    } else if (!ev.shiftKey && document.activeElement === last) {
+      ev.preventDefault();
+      first.focus();
+    }
+  }
+
+  function initShare() {
+    var modal = $('#shareModal');
+    if (!modal) return;
+    /* One delegated listener: the header pill, the hero pill, the Survival card
+       and the footer link all carry data-open-share. */
+    document.addEventListener('click', function (ev) {
+      var target = ev.target && ev.target.closest ? ev.target : null;
+      if (!target) return;
+      var opener = target.closest('[data-open-share]');
+      if (opener) {
+        ev.preventDefault();
+        openShare(opener);
+        return;
+      }
+      if (target.closest('[data-close-share]')) {
+        ev.preventDefault();
+        closeShare();
+      }
+    });
+    var closeBtn = $('#shareClose');
+    if (closeBtn) closeBtn.addEventListener('click', closeShare);
+    var nativeBtn = $('#shareNative');
+    if (nativeBtn) nativeBtn.addEventListener('click', onShareNative);
+    var copyBtn = $('#shareCopyLink');
+    if (copyBtn) copyBtn.addEventListener('click', onShareCopy);
+    var urlField = $('#shareUrlText');
+    if (urlField) urlField.textContent = SHARE_URL;
+    var absoluteUrl = $('#shareUrlLink');
+    if (absoluteUrl) absoluteUrl.setAttribute('href', SHARE_URL);
+    document.addEventListener('keydown', function (ev) {
+      if (modal.hidden) return;
+      if (ev.key === 'Escape') {
+        ev.preventDefault();
+        closeShare();
+      } else if (ev.key === 'Tab') {
+        trapShareFocus(ev);
+      }
+    });
+  }
+
+  /* ========================================================================
+   * 22. Online / offline status + PWA install + service worker
    * ====================================================================== */
   function initOnlineStatus() {
     var pill = $('#netStatus');
@@ -4980,7 +5196,7 @@
   }
 
   /* ========================================================================
-   * 22. Monetization hooks — OFF by default (see config.js + README)
+   * 23. Monetization hooks — OFF by default (see config.js + README)
    * ====================================================================== */
   function initMonetization() {
     var cfg = window.KPASS_CONFIG || {};
@@ -5037,7 +5253,7 @@
   }
 
   /* ========================================================================
-   * 23. Boot
+   * 24. Boot
    * ====================================================================== */
   function init() {
     initTheme();
@@ -5054,6 +5270,7 @@
     initMapLinks();
     initOnlineStatus();
     initFeedback();
+    initShare();
     initPwa();
     initSupportLink();
     initMonetization();
