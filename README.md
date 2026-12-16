@@ -56,7 +56,8 @@ eSIM with SMS · WOWPASS or Climate Card / T-money · NAVER Map in English · k.
 - **🧾 No tipping · “Tax Free” refund in 4 steps** — ₩15,000 minimum, instant-refund limits (under ₩1,000,000 per purchase / up to ₩5,000,000), airport desks & 24h kiosks.
 
 ### 5. Travel Snap — polaroid photo corner
-- **📷 Take / Add photo** opens the phone camera straight away (`<input type="file" accept="image/*" capture="environment">`) — iPhone and Android both hand over the shot; on a desktop it is the normal file picker. $0 and offline: no upload, no account, no storage service.
+- **📷 Take Photo** opens a **live camera viewfinder** in the page (`navigator.mediaDevices.getUserMedia({ video: { facingMode: { ideal: "environment" } }, audio: false })`): the rear camera fills a `<video>` and one **📸 Capture** tap grabs the frame, with **Cancel**, Escape or a tap on the dimmed background to stop — every track is stopped on capture, cancel and page-hide, so the camera light does not stay on. When the browser has no camera API, the permission is denied, or the page runs inside a WebView, it **falls back to the phone’s own camera app** through `<input type="file" accept="image/*" capture="environment">` and says so in a toast.
+- **🖼️ From Gallery** opens a normal photo picker (same input **without** `capture`) for a shot already in the gallery. $0 and offline: the camera feed, the photo and the polaroid all stay on the device — no upload, no account, no storage service.
 - **Canvas compression** — the photo is redrawn at **max 720 px** on the long side as a **JPEG (quality 0.78)** data URL, so a camera photo of several megabytes becomes ~50–120 KB and fits in `localStorage` (`kpass.photos.v1`, **up to 15 polaroids**).
 - **Polaroid cards** — white paper frame, slight paper tilt (straightens on hover), **date + time stamp** (`2026.12.16 14:07`), the **Koko badge**, a **one-line note** saved as you type, and **Save** (`<a download>`) + **Delete** buttons. The grid is responsive and prints cleanly.
 - **Graceful quota handling** — when `localStorage` is full (or blocked in private mode) the oldest polaroid is dropped to make room, and if even one photo cannot be stored you get an honest toast instead of a silent failure. If the browser refuses to decode the file (an odd HEIC, a PDF renamed to .jpg) the app says so and keeps what you had.
@@ -66,6 +67,7 @@ eSIM with SMS · WOWPASS or Climate Card / T-money · NAVER Map in English · k.
 - **🌐 UI language switcher** — `English · 한국어 · 日本語 · 中文` in the header. Switching translates the tabs, section titles, buttons, preset and modifier pills, suggestion chips, checklist labels, helper text, the card's explanation line and the whole feedback dialog, then saves the choice in `localStorage` (`kpass.lang.v1`). The big Korean sentence (and its romanization) never changes. English is the source of truth: `i18n.js` matches each rendered English string against the dictionaries in `lang/ko.js`, `lang/ja.js`, `lang/zh.js`, so anything without a translation simply stays English, and content rendered later by `app.js` is translated as it appears. No network calls, no machine translation, no cookie — the dictionaries ship with the app and are precached for offline use.
 - **💬 Feedback & Update Requests** — a modal opened from the Survival tab and the footer: category pills (`🐛 Bug / Broken Link`, `📱 App Status Changed`, `✨ Feature Request`), a “What K-Pass can & cannot do at $0” note, and a privacy-safe submission path via `config.js → feedbackUrl` (GitHub Issues prefill or any https form) with a copyable summary fallback. See [Feedback & update requests](#feedback--update-requests-privacy-safe-0).
 - **Koko** — a cute original tiger-cub travel buddy (inline SVG, tiny blue cap + passport badge) in the Action Cards hero and checklist completion message.
+- **☕ Support K-Pass ($1)** — an optional, low-pressure tip pill at the end of the footer (English · 한국어 · 日本語 · 中文), off unless `config.js → supportUrl` is set; it opens the Gumroad tip page in a new tab and touches no third-party service before that tap.
 - Light / dark theme (follows the system, toggle in the header, saved locally), responsive mobile-first + desktop layout, keyboard-accessible tabs, reduced-motion support, install prompt, offline-ready status pill.
 
 ---
@@ -77,7 +79,7 @@ projects/kpass-web/
 ├── index.html          # single page: header, 5 tab panels, fullscreen overlay, feedback modal, Koko SVG symbol
 ├── styles.css          # design system, light/dark themes, responsive layout
 ├── app.js              # dictionary (EN + JA + ZH keys), action-card engine, speech/copy/fullscreen, apps, checklist, airport, nearby, travel snap, feedback, monetization
-├── config.js           # runtime config — ads OFF, feedbackUrl (GitHub Issues) by default
+├── config.js           # runtime config — ads OFF, feedbackUrl (GitHub Issues) by default, optional supportUrl
 ├── i18n.js             # UI language runtime (switcher, persistence, re-translation of rendered content)
 ├── lang/
 │   ├── ko.js · ja.js · zh.js    # UI dictionaries, keyed by the exact English string
@@ -154,7 +156,7 @@ All asset paths are relative (`./styles.css`, `./icons/…`, `manifest start_url
 2. Root Directory: `projects/kpass-web` · Framework Preset: **Other** · Build Command: *(none)* · Output Directory: *(leave default / `.`)*.
 3. Deploy → `https://<project>.vercel.app`.
 
-**Updating a deployed app:** after editing any shell file, bump `VERSION` in `sw.js` (current: `v1.1.8`) and redeploy. The new service worker precaches the shell, removes old `kpass-*` caches and takes over immediately (`skipWaiting` + `clients.claim`); the next launch shows a “new version” toast.
+**Updating a deployed app:** after editing any shell file, bump `VERSION` in `sw.js` (current: `v1.1.10`) and redeploy. The new service worker precaches the shell, removes old `kpass-*` caches and takes over immediately (`skipWaiting` + `clients.claim`); the next launch shows a “new version” toast.
 
 ## Adding or changing a UI language
 
@@ -229,6 +231,20 @@ affiliate: [
 ]
 ```
 Rendered as a labelled card with `rel="sponsored noopener noreferrer"` and `target="_blank"`; no HTML injection (text + URL only).
+
+### ☕ Support link (optional, same file)
+
+A tip jar for the app itself, shown only when you set it:
+
+```js
+supportUrl: "https://elferspark.gumroad.com/coffee"   // empty = no support link
+```
+
+- Renders one quiet pill at the end of the footer, next to 💬 Feedback: **☕ Support K-Pass ($1)** (footer text reads `Support K-Pass ($1)`; translated in `lang/ko.js` · `lang/ja.js` · `lang/zh.js`).
+- Only a valid `https://` URL is accepted — anything else (or an empty string) keeps the link hidden, so a broken href is never shipped.
+- The link opens in a new tab with `rel="noopener noreferrer"`; nothing is loaded from the tip service until the visitor taps it, so the app keeps its “no third-party requests” promise.
+- Current tip page: `https://elferspark.gumroad.com/coffee` (Gumroad, “Buy Koko a $1 Coffee — Support K-Pass”, pay-what-you-want from $1, no file delivery).
+- Keep it low-pressure: it is a dashed, muted pill in the footer, never a popup, banner or interstitial, and it never appears inside the fullscreen “show this” mode.
 
 ---
 

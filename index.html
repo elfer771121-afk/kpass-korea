@@ -815,14 +815,33 @@
 
       <div class="snap-board">
         <div class="snap-tools">
-          <button class="btn btn-primary snap-add" type="button" id="snapAddBtn"><span aria-hidden="true">📷</span><span>Take / Add photo</span></button>
-          <input type="file" id="snapFile" accept="image/*" capture="environment" hidden>
+          <button class="btn btn-primary snap-add" type="button" id="snapCameraBtn"><span aria-hidden="true">📷</span><span>Take Photo</span></button>
+          <button class="btn snap-add snap-gallery-btn" type="button" id="snapGalleryBtn"><span aria-hidden="true">🖼️</span><span>From Gallery</span></button>
+          <!-- Camera path: live viewfinder via getUserMedia, with the phone's camera app as the fallback. -->
+          <input type="file" id="snapFileCamera" accept="image/*" capture="environment" hidden>
+          <!-- Gallery path: a normal photo picker, no capture attribute. -->
+          <input type="file" id="snapFile" accept="image/*" hidden>
           <span class="snap-count" id="snapCount" aria-live="polite"></span>
         </div>
-        <p class="snap-empty" id="snapEmpty">No polaroids yet — tap “Take / Add photo” to keep the first moment of your trip.</p>
+        <p class="snap-empty" id="snapEmpty">No polaroids yet — tap “Take Photo” to keep the first moment of your trip.</p>
         <div class="polaroid-grid" id="snapGrid"></div>
         <p class="field-hint snap-hint">Photos are shrunk to 720px and kept only in this browser. The full-size photo stays in your phone’s gallery — on iPhone, long-press a polaroid to save it to Photos.</p>
         <p class="micro-note">Clearing this browser’s data deletes these polaroids. They are never uploaded, so keep the ones you love in your gallery too.</p>
+      </div>
+
+      <!-- Live camera viewfinder — opened by “Take Photo”. Falls back to the phone's camera app
+           when getUserMedia is missing or denied (older iOS, in-app WebViews, no camera). -->
+      <div class="snap-cam" id="snapCam" role="dialog" aria-modal="true" aria-labelledby="snapCamTitle" hidden>
+        <div class="snap-cam-dialog">
+          <p class="snap-cam-title" id="snapCamTitle"><span aria-hidden="true">📷</span> <span>Camera</span></p>
+          <video class="snap-cam-video" id="snapCamVideo" playsinline autoplay muted></video>
+          <p class="snap-cam-status" id="snapCamStatus" role="status">Point at what you want to keep, then tap Capture.</p>
+          <div class="snap-cam-actions">
+            <button class="btn btn-primary" type="button" id="snapCamShoot"><span aria-hidden="true">📸</span> <span>Capture</span></button>
+            <button class="btn-text" type="button" id="snapCamCancel">Cancel</button>
+          </div>
+          <p class="micro-note">The camera feed stays on this device and is never recorded or uploaded.</p>
+        </div>
       </div>
     </section>
 

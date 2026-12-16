@@ -1506,6 +1506,8 @@
       var panel = document.getElementById('panel-' + tab);
       if (panel) panel.focus({ preventScroll: true });
     }
+    /* Switching away from Snap must not leave the camera running. */
+    if (tab !== 'snap') snapCamStop();
     if (opts.scroll) window.scrollTo({ top: 0, behavior: 'smooth' });
   }
   function initTabs() {
@@ -1963,15 +1965,19 @@
 
   /* ========================================================================
    * 16. Travel Snap — polaroid photo corner
-   * The camera opens through a plain file input (capture="environment"), the
-   * photo is redrawn on a canvas at 720px and kept as a JPEG data URL in
-   * localStorage. Nothing is uploaded and no photo leaves the device.
+   * “Take Photo” opens a live viewfinder through getUserMedia (rear camera when
+   * the device has one) and falls back to the phone's own camera app through a
+   * file input with capture="environment" when the browser has no camera API,
+   * the permission is denied, or the page runs inside a WebView. “From Gallery”
+   * is a plain photo picker. Either way the photo is redrawn on a canvas at
+   * 720px and kept as a JPEG data URL in localStorage — nothing is uploaded.
    * ====================================================================== */
   var SNAP_KEY = 'kpass.photos.v1';
   var SNAP_MAX = 15;
   var SNAP_SIDE = 720;
   var SNAP_QUALITY = 0.78;
   var snapPhotos = [];
+  var snapStream = null; /* MediaStream while the live viewfinder is open */
 
   function snapWrite(list) {
     try {
@@ -2160,15 +2166,13 @@
     snapPhotos = loadSnap();
     renderSnap();
 
-    var addBtn = $('#snapAddBtn');
-    var file = $('#snapFile');
-    if (!addBtn || !file) return;
-    addBtn.addEventListener('click', function () {
-      file.value = ''; /* so the same photo can be added twice */
-      file.click();
-    });
-    file.addEventListener('change', function () {
-      var picked = file.files && file.files[0];
+    var camBtn = $('#snapCameraBtn');
+    var galleryBtn = $('#snapGalleryBtn');
+    var fileGallery = $('#snapFile');
+    var fileCamera = $('#snapFileCamera');
+
+    function takeFile(input) {
+      var picked = input && input.files && input.files[0];
       if (!picked) return;
       if (picked.type && picked.type.indexOf('image/') !== 0) {
         toast('That file is not a photo.');
@@ -2181,7 +2185,147 @@
         }
         addSnap(dataUrl);
       });
+    }
+
+    if (camBtn) camBtn.addEventListener('click', snapCamOpen);
+    if (galleryBtn && fileGallery) {
+      galleryBtn.addEventListener('click', function () {
+        fileGallery.value = ''; /* so the same photo can be added twice */
+        fileGallery.click();
+      });
+    }
+    if (fileGallery) fileGallery.addEventListener('change', function () { takeFile(fileGallery); });
+    if (fileCamera) fileCamera.addEventListener('change', function () { takeFile(fileCamera); });
+
+    var parts = snapCamEls();
+    if (parts.shoot) parts.shoot.addEventListener('click', snapCamCapture);
+    if (parts.cancel) parts.cancel.addEventListener('click', snapCamStop);
+    if (parts.overlay) {
+      /* Tapping the dimmed background closes the viewfinder; the card itself does not. */
+      parts.overlay.addEventListener('click', function (event) {
+        if (event.target === parts.overlay) snapCamStop();
+      });
+    }
+    document.addEventListener('keydown', function (event) {
+      if (event.key === 'Escape' && snapStream) snapCamStop();
     });
+    /* Leaving the page must not leave the camera light on. */
+    window.addEventListener('pagehide', snapCamStop);
+  }
+
+  /* ---- Live camera viewfinder (optional — the file input is the fallback) ---- */
+
+  function snapCamEls() {
+    return {
+      overlay: $('#snapCam'),
+      video: $('#snapCamVideo'),
+      status: $('#snapCamStatus'),
+      shoot: $('#snapCamShoot'),
+      cancel: $('#snapCamCancel'),
+      file: $('#snapFileCamera')
+    };
+  }
+
+  function snapCamStop() {
+    var parts = snapCamEls();
+    if (snapStream) {
+      try {
+        snapStream.getTracks().forEach(function (track) {
+          try { track.stop(); } catch (e) { /* ignore */ }
+        });
+      } catch (e) { /* ignore */ }
+      snapStream = null;
+    }
+    if (parts.video) {
+      try { parts.video.pause(); } catch (e) { /* ignore */ }
+      try { parts.video.srcObject = null; } catch (e) { /* ignore */ }
+    }
+    if (parts.overlay) {
+      parts.overlay.classList.remove('is-open');
+      parts.overlay.hidden = true;
+    }
+    document.body.classList.remove('snap-cam-open');
+  }
+
+  /* No camera API, no permission or no device: hand over to the phone's camera app. */
+  function snapCamFallback() {
+    var parts = snapCamEls();
+    toast('Camera preview isn’t available here — opening your camera instead.');
+    if (parts.file) {
+      parts.file.value = '';
+      parts.file.click();
+    }
+  }
+
+  function snapCamOpen() {
+    var parts = snapCamEls();
+    var media = navigator.mediaDevices;
+    if (!parts.overlay || !parts.video || !media || typeof media.getUserMedia !== 'function') {
+      snapCamFallback();
+      return;
+    }
+    var constraints = {
+      video: { facingMode: { ideal: 'environment' }, width: { ideal: 1280 }, height: { ideal: 960 } },
+      audio: false
+    };
+    var request;
+    try { request = media.getUserMedia(constraints); } catch (e) { request = null; }
+    if (!request || typeof request.then !== 'function') {
+      snapCamFallback();
+      return;
+    }
+    request.then(function (stream) {
+      var overlay = parts.overlay;
+      var video = parts.video;
+      if (!overlay || !video) {
+        stream.getTracks().forEach(function (track) { track.stop(); });
+        return;
+      }
+      snapStream = stream;
+      try { video.srcObject = stream; } catch (e) { /* Safari uses srcObject too */ }
+      overlay.hidden = false;
+      overlay.classList.add('is-open');
+      document.body.classList.add('snap-cam-open');
+      if (parts.status) parts.status.textContent = 'Point at what you want to keep, then tap Capture.';
+      var playing = video.play();
+      if (playing && typeof playing.catch === 'function') playing.catch(function () { /* a tap on Capture retries */ });
+      if (parts.shoot) parts.shoot.focus();
+    }).catch(function () {
+      snapCamFallback();
+    });
+  }
+
+  function snapCamCapture() {
+    var parts = snapCamEls();
+    var video = parts.video;
+    if (!video) return;
+    var w = video.videoWidth || 0;
+    var h = video.videoHeight || 0;
+    if (!w || !h) {
+      if (parts.status) parts.status.textContent = 'The camera is still starting — try again in a second.';
+      return;
+    }
+    var scale = Math.min(1, SNAP_SIDE / Math.max(w, h));
+    var cw = Math.max(1, Math.round(w * scale));
+    var ch = Math.max(1, Math.round(h * scale));
+    var canvas = document.createElement('canvas');
+    canvas.width = cw;
+    canvas.height = ch;
+    var ctx = canvas.getContext ? canvas.getContext('2d') : null;
+    if (!ctx) {
+      snapCamStop();
+      toast('Could not read that photo. Try another one.');
+      return;
+    }
+    ctx.drawImage(video, 0, 0, cw, ch);
+    var data = null;
+    try { data = canvas.toDataURL('image/jpeg', SNAP_QUALITY); } catch (e) { data = null; }
+    snapCamStop();
+    if (!data || data.indexOf('data:image') !== 0) {
+      toast('Could not read that photo. Try another one.');
+      return;
+    }
+    addSnap(data);
   }
 
   /* ========================================================================
