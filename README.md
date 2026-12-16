@@ -1,6 +1,6 @@
 # K-Pass — Korea Travel Companion (zero-cost static PWA)
 
-A free, installable, **offline-first Progressive Web App** for foreigners visiting or living in Korea. It is built from the product plan in [`../korea-app-plan/기획서.md`](../korea-app-plan/기획서.md) and runs entirely as static files — **$0 hosting, no backend, no API keys, no accounts, no tracking**.
+A free, installable, **offline-first Progressive Web App** for foreigners visiting or living in Korea. It is built from the product plan in [`../korea-app-plan/기획서.md`](../korea-app-plan/기획서.md) and runs entirely as static files — **$0 hosting, no backend, no API keys, no accounts** — with only lightweight Google Analytics 4 visitor stats (page views and country & language aggregates; no ads, no profiles).
 
 **UI languages: English (default) · 한국어 · 日本語 · 中文** — the switcher sits in the header (globe icon), the choice is remembered on the device, and the Korean sentence shown to a driver or member of staff always stays Korean.
 
@@ -156,7 +156,7 @@ All asset paths are relative (`./styles.css`, `./icons/…`, `manifest start_url
 2. Root Directory: `projects/kpass-web` · Framework Preset: **Other** · Build Command: *(none)* · Output Directory: *(leave default / `.`)*.
 3. Deploy → `https://<project>.vercel.app`.
 
-**Updating a deployed app:** after editing any shell file, bump `VERSION` in `sw.js` (current: `v1.1.11`) and redeploy. The new service worker precaches the shell, removes old `kpass-*` caches and takes over immediately (`skipWaiting` + `clients.claim`); the next launch shows a “new version” toast.
+**Updating a deployed app:** after editing any shell file, bump `VERSION` in `sw.js` (current: `v1.1.12`) and redeploy. The new service worker precaches the shell, removes old `kpass-*` caches and takes over immediately (`skipWaiting` + `clients.claim`); the next launch shows a “new version” toast.
 
 ## Adding or changing a UI language
 
@@ -215,7 +215,7 @@ The user's plan is to monetize later with ads. The app already includes **clean,
 
 Notes:
 - Slots sit at the **bottom of the Apps and Survival tabs only** — never sticky, never interstitials, never inside the fullscreen “show to driver” mode. You can leave one slot ID empty to show an ad in only one tab.
-- AdSense requires a privacy policy / cookie-consent notice where applicable (e.g. EEA/UK). Before enabling ads, add a short privacy/section link in the footer and a consent banner if you serve those regions. The default build has **no tracking, no cookies and no external requests** — the footer text states this, so update it when you turn ads on.
+- AdSense requires a privacy policy / cookie-consent notice where applicable (e.g. EEA/UK). Before enabling ads, add a short privacy/section link in the footer and a consent banner if you serve those regions. The default build carries **no ads**, and its only automatic third-party request is the **GA4 page-view tag** (`G-HNLZF03KKH`, cookie `_ga`, country/language aggregates — see Privacy) — update the footer privacy note and, for EEA/UK visitors, the consent banner when you turn ads on.
 - AdSense also accepts a static verification snippet in `<head>` (`<script async …>` or `<meta name="google-adsense-account">`) if its site-check asks for one; the runtime loader above is sufficient for normal Auto ads/units.
 
 ### Travel affiliate / partner banners (optional, same file)
@@ -242,7 +242,7 @@ supportUrl: "https://elferspark.gumroad.com/coffee"   // empty = no support link
 
 - Renders one quiet pill at the end of the footer, next to 💬 Feedback: **☕ Support K-Pass ($1)** (footer text reads `Support K-Pass ($1)`; translated in `lang/ko.js` · `lang/ja.js` · `lang/zh.js`).
 - Only a valid `https://` URL is accepted — anything else (or an empty string) keeps the link hidden, so a broken href is never shipped.
-- The link opens in a new tab with `rel="noopener noreferrer"`; nothing is loaded from the tip service until the visitor taps it, so the app keeps its “no third-party requests” promise.
+- The link opens in a new tab with `rel="noopener noreferrer"`; nothing is loaded from the tip service until the visitor taps it, so the tip link adds no request until it is tapped (the only third-party request on load is the GA4 tag).
 - Current tip page: `https://elferspark.gumroad.com/coffee` (Gumroad, “Buy Koko a $1 Coffee — Support K-Pass”, pay-what-you-want from $1, no file delivery).
 - Keep it low-pressure: it is a dashed, muted pill in the footer, never a popup, banner or interstitial, and it never appears inside the fullscreen “show this” mode.
 
@@ -329,7 +329,8 @@ Example reply for a request that isn’t possible at $0:
 
 ## Privacy
 
-- No accounts, analytics, cookies or third-party requests by default (fonts, icons and scripts are all local).
+- No accounts, no ads and no profiling. The only analytics is a lightweight **Google Analytics 4** page-view tag (measurement ID `G-HNLZF03KKH`) that sets a cookie (`_ga`) and reports visitor counts plus country & language aggregates to the site owner; GA4 does not store IP addresses. Offline cards, dictionary, checklist and polaroids never leave the device.
+- Everything else — fonts, icons and scripts — is local; the only external requests are that GA4 tag and the links you tap yourself.
 - Your checklist, theme choice and last airport terminal are stored only in this browser (`localStorage` keys `kpass.checklist.v1`, `kpass.theme.v1`, `kpass.airport.v1`).
 - Travel Snap polaroids are kept only in this browser’s **IndexedDB** (`kpass-db` → object store `snaps`, up to 100 photos); when IndexedDB is unavailable the app falls back to `localStorage` (`kpass.photos.v1`). They are never uploaded.
 - **Location** is read only when you tap “Use my location”, used on the device to centre NAVER Map links / detect the airport, and never sent to the app or anyone else.
@@ -347,7 +348,7 @@ Verified in headless Chromium (Playwright) — **179 automated checks, 0 failure
 - app directory (8 apps, filters, details, link `rel`/`target`), checklist persistence across reloads + reset;
 - Airport Mode (T1/T2/GMP data — 42 spots, centred NAVER Map URLs, GPS auto-detection, saved terminal), Nearby Essentials (8 categories + restaurant banner, centred URLs), geolocation-denied fallback;
 - theme toggle + persistence, service-worker precache and **offline reload**, deep links (`?tab=apps`), hidden ad slots by default and the enabled AdSense/affiliate path (intercepted config);
-- zero console errors, zero page errors, zero third-party requests in the default build;
+- zero console errors, zero page errors, zero third-party requests in the default build (that run predates the GA4 tag added in v1.1.12);
 - Feedback & Update Requests dialog (104 checks, 2026-12-16): category pills + live summary, default copyable fallback, clipboard copy, GitHub Issues prefill (`title`, `body`, preserved `labels`/`template`), form open + copy, invalid-URL guard, Escape/backdrop/focus restore/focus trap, no `mailto:`/`tel:`/email in the UI, modal layout at 320–1440 px — 0 failures (`docs/verification-feedback-2026-12-16.txt`, previews in `docs/preview-feedback-*.png`);
 - **UI languages (144 checks, 2026-12-16)**: the four language options and their default, `<html lang>` and the document title, Korean tab labels/checklist count/placeholder, the Korean action card staying Korean, all 6 presets (kicker, every modifier pill, input label, hint, note, meaning line, chips), modifier sentences inside the translated meaning line, the pharmacy/emergency mode switch, Japanese and Chinese spot checks, byte-exact restoration when switching back to English, content translated after the switch (apps, checklist, survival, feedback modal), persistence across reload, offline reload in Korean, header fit and no horizontal overflow at 320–1440 px — 0 failures (`docs/verification-i18n-2026-12-16.txt`, previews in `docs/preview-lang-*.png`) plus a 31-check regression smoke test of the original features;
 - **Travel Snap IndexedDB upgrade (53 checks, 2026-12-16, v1.1.11)**: save → reload persistence from IndexedDB (`kpass-db` → object store `snaps`, keyPath `id`), 720 px canvas JPEG (q0.78) compression, one-line memo edit saved and restored, delete persistence across reload, automatic migration of `localStorage kpass.photos.v1` (memos kept, old key cleared once committed, no duplicates after reload), `localStorage` fallback when `indexedDB` is unavailable (save / memo / delete all persist), the 100-photo cap (adding #101 drops the oldest and says so in a toast), and localized count + capacity text (`1 / 100장` · `1 / 100枚` · `1 / 100张`, “Up to 100 photos” hint) — 0 failures, zero console errors (`docs/verification-snap-idb-2026-12-16.txt`);
