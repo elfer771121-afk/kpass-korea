@@ -1,0 +1,90 @@
+K-FreePass v1.1.13 — automated verification (2026-12-16, Playwright Chromium headless)
+Command: python3 tools/verify_v113.py (static server 127.0.0.1:8765)
+Coverage: brand rename in the rendered UI (EN/KO/JA/ZH), footer Privacy & disclaimer in 4 languages,
+          dictionary keys, manifest + sw.js v1.1.13 cache, layout 320-1440 px, dark theme, feedback modal.
+
+PASS [en] document title says K-FreePass
+PASS [en] header brand is K-FreePass
+PASS [en] footer brand starts with K-FreePass
+PASS [en] apple-mobile-web-app-title
+PASS [en] no old brand in rendered UI text (outside the legal notice)
+PASS [en] footer legal block visible
+PASS [en] footer legal has 3 points
+PASS [en] footer legal title translated/localized
+PASS [en] legal notice names the official K-Pass program
+PASS [en] point 1 says not affiliated with the official K-Pass program
+PASS [en] point 1 lists third-party apps
+PASS [en] point 2 says not medical or legal advice
+PASS [en] point 2 points to 119 for emergencies
+PASS [en] point 3 names GA4 and the _ga cookie
+PASS [en] point 3 says photos and cards stay on the device
+PASS [en] footer screenshot written
+PASS [en] zero console errors
+PASS [en] zero page errors
+PASS [ko] document title says K-FreePass
+PASS [ko] header brand is K-FreePass
+PASS [ko] footer brand starts with K-FreePass
+PASS [ko] apple-mobile-web-app-title
+PASS [ko] no old brand in rendered UI text (outside the legal notice)
+PASS [ko] footer legal block visible
+PASS [ko] footer legal has 3 points
+PASS [ko] footer legal title translated/localized
+PASS [ko] legal notice names the official K-Pass program
+PASS [ko] footer legal fully translated
+PASS [ko] footer screenshot written
+PASS [ko] zero console errors
+PASS [ko] zero page errors
+PASS [ja] document title says K-FreePass
+PASS [ja] header brand is K-FreePass
+PASS [ja] footer brand starts with K-FreePass
+PASS [ja] apple-mobile-web-app-title
+PASS [ja] no old brand in rendered UI text (outside the legal notice)
+PASS [ja] footer legal block visible
+PASS [ja] footer legal has 3 points
+PASS [ja] footer legal title translated/localized
+PASS [ja] legal notice names the official K-Pass program
+PASS [ja] footer legal fully translated
+PASS [ja] footer screenshot written
+PASS [ja] zero console errors
+PASS [ja] zero page errors
+PASS [zh] document title says K-FreePass
+PASS [zh] header brand is K-FreePass
+PASS [zh] footer brand starts with K-FreePass
+PASS [zh] apple-mobile-web-app-title
+PASS [zh] no old brand in rendered UI text (outside the legal notice)
+PASS [zh] footer legal block visible
+PASS [zh] footer legal has 3 points
+PASS [zh] footer legal title translated/localized
+PASS [zh] legal notice names the official K-Pass program
+PASS [zh] footer legal fully translated
+PASS [zh] footer screenshot written
+PASS [zh] zero console errors
+PASS [zh] zero page errors
+PASS [ko] dictionary has the footer keys
+PASS [ko] dictionary has the three long legal texts
+PASS [ja] dictionary has the footer keys
+PASS [ja] dictionary has the three long legal texts
+PASS [zh] dictionary has the footer keys
+PASS [zh] dictionary has the three long legal texts
+PASS sw.js VERSION is v1.1.13
+PASS manifest name is K-FreePass
+PASS manifest short_name is K-FreePass
+PASS service worker registered
+PASS cache name carries v1.1.13
+PASS [desk 1280] footer legal inside viewport width
+PASS [desk 1280] legal points stacked vertically
+PASS [desk 1280] legal text readable (>=11px)
+PASS [mob 390] footer legal inside viewport width
+PASS [mob 390] legal points stacked vertically
+PASS [mob 390] legal text readable (>=11px)
+PASS no horizontal overflow at 320px
+PASS no horizontal overflow at 360px
+PASS no horizontal overflow at 390px
+PASS no horizontal overflow at 768px
+PASS no horizontal overflow at 1024px
+PASS no horizontal overflow at 1440px
+PASS dark theme legal block has its own surface
+PASS feedback modal opens from footer
+PASS feedback modal mentions K-FreePass only
+
+83 checks, 0 failures

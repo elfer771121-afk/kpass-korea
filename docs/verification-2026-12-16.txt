@@ -1,0 +1,185 @@
+K-Pass — automated verification log (2026-12-16, Playwright Chromium headless)
+Command: python3 test_kpass.py (local static server on 127.0.0.1:8765)
+Coverage: mobile 390x844 + desktop 1280x900, service worker offline reload, geolocation grant/deny, AdSense/affiliate config path, overflow checks at 320-1440.
+
+PASS page title
+PASS H1 panel title visible
+PASS default taxi card Korean
+PASS default taxi romanization
+PASS default taxi English
+PASS default bilingual pair visible
+PASS 6 presets
+PASS foreign card modifier appended
+PASS modifier toggles off
+PASS custom station+exit
+PASS custom station exact
+PASS bilingual dict: Hongdae → 홍대입구
+PASS bilingual dict: Gangnam → 강남역
+PASS bilingual dict: Gyeongbokgung → 경복궁
+PASS bilingual dict: Seoul Station → 서울역
+PASS bilingual dict: Incheon Airport T1/T2 → 인천공항 1·2터미널
+PASS bilingual dict: Incheon Airport T1 → 인천공항 1터미널
+PASS bilingual dict: Lotte Hotel Seoul → 롯데호텔 서울
+PASS bilingual dict: Gyeongbokgung Station → 경복궁역
+PASS bilingual dict: Myeongdong Station Exit 6 → 명동역 6번 출구
+PASS unknown text flagged
+PASS unknown text hides bilingual pair
+PASS Koko mascot svg visible in hero
+PASS suggestion chip sets Korean place
+PASS input reflects suggestion
+PASS map lookup link
+PASS listen buttons labelled
+PASS Listen calls speechSynthesis ko-KR at 1.0x
+PASS Study slow calls speechSynthesis ko-KR at 0.7x
+PASS no-Korean-voice fallback notice
+PASS pronunciation hint visible
+PASS bilingual pair romanization shown
+PASS study tip mentions Study slow
+PASS typed Korean gets approximate romanization
+PASS typed Korean hides bilingual pair
+PASS copy Korean to clipboard
+PASS toast visible after copy
+PASS fullscreen overlay visible
+PASS fullscreen Korean text
+PASS fullscreen has english
+PASS fullscreen shows bilingual pair
+PASS fullscreen Study slow plays at 0.7x
+PASS fullscreen Listen plays at 1.0x
+PASS fullscreen closes
+PASS restaurant default
+PASS restaurant modifiers
+PASS dish translated
+PASS dish bilingual pair (alias input)
+PASS dish bilingual dict: Bulgogi → 불고기
+PASS dish bilingual dict: Kimchi Jjigae → 김치찌개
+PASS dish bilingual dict: Samgyeopsal → 삼겹살
+PASS dish bilingual dict: Bibimbap → 비빔밥
+PASS delivery default + lobby
+PASS delivery partial place translation
+PASS shop default + tax refund
+PASS shop foreign card question
+PASS shop item dict: Olive Young → 올리브영
+PASS pharmacy default
+PASS mode toggle visible
+PASS emergency bar hidden in pharmacy mode
+PASS emergency default
+PASS emergency bar visible
+PASS emergency tel 119 link
+PASS emergency modifier
+PASS hospital preset sentence
+PASS apps count 8
+PASS app present: NAVER Map
+PASS app present: k.ride
+PASS app present: Baemin
+PASS app present: CATCHTABLE: Book Restaurants
+PASS app present: WOWPASS
+PASS app present: Papago
+PASS app present: Korail+
+PASS app present: Coupang
+PASS app card has store/web links
+PASS filter Getting around → 3
+PASS app count text
+PASS filter All → 8
+PASS details expands
+PASS external links rel/target
+PASS ad slots hidden by default
+PASS checklist 6 items
+PASS progress starts 0
+PASS progress 2 of 6
+PASS progressbar aria
+PASS fill width 33%
+PASS URL keeps tab=checklist
+PASS checklist persisted after reload
+PASS guide link opens apps tab
+PASS guide link opens details
+PASS checklist reset
+PASS airport empty state before choice
+PASS T1 groups 4
+PASS T1 spots 15
+PASS airport map link centered
+PASS T1 WOWPASS item present
+PASS T1 tax refund item present
+PASS T2 spots 15
+PASS T2 map link centered
+PASS GMP items present
+PASS airport stored in localStorage
+PASS geolocation auto-detects T1
+PASS T1 auto-selected groups
+PASS nearby items 8
+PASS nearby has Public restrooms
+PASS nearby has Pharmacy
+PASS nearby has Hospital / ER
+PASS nearby has English-friendly clinic
+PASS nearby has 24h convenience store
+PASS nearby has Luggage locker
+PASS nearby has Global ATM / exchange
+PASS nearby has Cafe
+PASS nearby link centered at coords
+PASS restroom query encoded
+PASS ER query + centered
+PASS English clinic query
+PASS restaurant link 맛집 centered
+PASS nearby status centered
+PASS restroom card opens
+PASS restroom card romanization
+PASS hospital card opens exact sentence
+PASS hospital card english
+PASS survival shows: 112
+PASS survival shows: 119
+PASS survival shows: 1330
+PASS survival shows: 1339
+PASS survival shows: 1345
+PASS survival shows: Korea Medical Cost Guide
+PASS survival shows: ₩20,000–50,000
+PASS survival shows: ₩5,000–20,000
+PASS survival shows: ₩150,000–400,000+
+PASS survival shows: 진료비 영수증
+PASS survival shows: 진료비 세부내역서
+PASS survival shows: Korean Food Fair Price Guide
+PASS survival shows: ₩9,000–11,000
+PASS survival shows: ₩15,000–19,000
+PASS survival shows: ₩20,000–24,000
+PASS survival shows: ₩10,000–13,000
+PASS survival shows: ₩4,000–6,000
+PASS survival shows: ₩2,000–5,000
+PASS survival shows: Climate Card
+PASS survival shows: T-money
+PASS survival shows: Tax refund in 4 steps
+PASS survival shows: Tipping: not expected
+PASS tel links present
+PASS theme toggles
+PASS theme persists after reload
+PASS SW cache exists
+PASS precached /index.html
+PASS precached /styles.css
+PASS precached /app.js
+PASS precached /config.js
+PASS precached /manifest.json
+PASS precached /icons/icon-192.png
+PASS precached /icons/icon-512.png
+PASS offline reload renders (SW fallback)
+PASS offline app.js ran
+PASS offline CSS applied
+PASS offline net pill says offline
+PASS no console errors (main flow)
+PASS no page errors (main flow)
+PASS no external network requests made
+PASS desktop layout: cards two-column
+PASS desktop tabbar is static (not fixed)
+PASS desktop: no horizontal overflow
+PASS desktop apps grid 2 cols
+PASS desktop no console errors
+PASS deep link ?tab=apps opens Apps
+PASS denied geolocation fallback message
+PASS denied: nearby links still present (uncentered)
+PASS denied: locate button re-enabled
+PASS denied: no page errors
+PASS ads: apps slot visible when configured
+PASS ads: adsbygoogle ins injected
+PASS ads: ins has client & slot
+PASS ads: adsense script tag added
+PASS affiliate: banner rendered with rel=sponsored
+PASS ads: survival slot visible with its own slot id
+PASS ads: no page errors
+
+==== SUMMARY: 179 checks, 0 failed ====
