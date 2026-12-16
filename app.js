@@ -60,7 +60,8 @@
   var KEYS = {
     theme: 'kpass.theme.v1',
     checklist: 'kpass.checklist.v1',
-    airport: 'kpass.airport.v1'
+    airport: 'kpass.airport.v1',
+    country: 'kpass.country.v1'
   };
 
   /* Toast */
@@ -1430,6 +1431,7 @@
     appFilter: 'all',
     checks: {},
     airport: null,          /* selected/detected terminal id */
+    country: 'kr',          /* emergency directory country id */
     position: null,         /* { lat, lng, accuracy } */
     locating: false,
     overlay: null
@@ -3473,10 +3475,315 @@
   }
 
   /* ========================================================================
+   * 18b. Emergency numbers by country ($0, 100% offline)
+   * ------------------------------------------------------------------------
+   * The directory below lives inside app.js, so it is precached with the shell
+   * and works with no network and no external API. Country matching is a plain
+   * lat/lon bounding-box scan over GEO_BOXES — no geocoding service is called.
+   * South Korea keeps the hand-written cards in index.html (they carry the
+   * Korean hotlines and their translations); every other country is rendered
+   * from COUNTRIES. A wrong guess is never silent: the status line always says
+   * which country is showing, and the dropdown right beside 📍 overrides it.
+   * ====================================================================== */
+  var COUNTRIES = {
+    kr: { flag: '🇰🇷', name: 'South Korea', staticGrid: true, numbers: [] },
+    jp: {
+      flag: '🇯🇵', name: 'Japan',
+      numbers: [
+        {
+          icon: '🚓', dial: '110', title: 'Police',
+          desc: 'Crime, accidents or lost property. Say where you are and the nearest station name.',
+          meta: 'Free · 24/7'
+        },
+        {
+          icon: '🚑', dial: '119', title: 'Fire & Ambulance', hot: true,
+          desc: 'Fire, rescue or a medical emergency — one number for both. English is often available; stay on the line.',
+          meta: 'Free · 24/7'
+        },
+        {
+          icon: '☎️', dial: '050-3816-2787', tel: '+815038162787', title: 'JNTO Visitor Hotline',
+          desc: 'Japan’s tourist help line in English, Chinese and Korean: travel trouble, hospital referrals and disaster information.',
+          meta: '24/7 · free from Japan · from abroad +81-50-3816-2787'
+        }
+      ]
+    },
+    us: {
+      flag: '🇺🇸🇨🇦', name: 'USA & Canada',
+      numbers: [
+        {
+          icon: '🚨', dial: '911', title: 'Police, fire & ambulance', hot: true,
+          desc: 'One number for all three across the USA and Canada. Say where you are and which service you need.',
+          meta: 'Free · 24/7 · text to 911 only where the service exists'
+        }
+      ]
+    },
+    gb: {
+      flag: '🇬🇧', name: 'United Kingdom',
+      numbers: [
+        {
+          icon: '🚨', dial: '999', title: 'Emergency', hot: true,
+          desc: 'Police, fire or ambulance — one number for all three. 112 works exactly the same, including from a locked mobile.',
+          meta: 'Free · 24/7'
+        },
+        {
+          icon: '🩺', dial: '111', title: 'NHS 111 medical advice',
+          desc: 'Urgent medical help that is not a life-threatening emergency — 24/7, free, with a nurse or doctor calling you back.',
+          meta: 'Free · 24/7 · in a real emergency call 999'
+        }
+      ]
+    },
+    eu: {
+      flag: '🇪🇺', name: 'Europe (EU)',
+      numbers: [
+        {
+          icon: '🚨', dial: '112', title: 'Emergency in the EU', hot: true,
+          desc: 'Police, fire or ambulance anywhere in the European Union — one number, free, 24/7. English is usually spoken.',
+          meta: 'Free · 24/7 · works on any phone across the EU'
+        }
+      ]
+    },
+    cn: {
+      flag: '🇨🇳', name: 'China',
+      numbers: [
+        {
+          icon: '🚓', dial: '110', title: 'Police',
+          desc: 'Crime, theft or an accident. Say where you are and the nearest landmark.',
+          meta: 'Free · 24/7'
+        },
+        {
+          icon: '🚑', dial: '120', title: 'Ambulance', hot: true,
+          desc: 'Medical emergency. English is limited — have your hotel or a translation app ready.',
+          meta: 'Free · 24/7'
+        },
+        {
+          icon: '🚒', dial: '119', title: 'Fire',
+          desc: 'Fire and rescue. For a medical emergency the number is 120.',
+          meta: 'Free · 24/7'
+        }
+      ]
+    },
+    tw: {
+      flag: '🇹🇼', name: 'Taiwan',
+      numbers: [
+        {
+          icon: '🚓', dial: '110', title: 'Police',
+          desc: 'Crime, theft or lost property. Officers in the cities usually speak some English.',
+          meta: 'Free · 24/7'
+        },
+        {
+          icon: '🚑', dial: '119', title: 'Fire & Ambulance', hot: true,
+          desc: 'Fire, rescue or a medical emergency — one number for both.',
+          meta: 'Free · 24/7'
+        }
+      ]
+    },
+    th: {
+      flag: '🇹🇭', name: 'Thailand',
+      numbers: [
+        {
+          icon: '🚓', dial: '191', title: 'Police', hot: true,
+          desc: 'Crime, accidents and emergencies — the main police line.',
+          meta: 'Free · 24/7'
+        },
+        {
+          icon: '🚑', dial: '1669', title: 'Medical emergency',
+          desc: 'Ambulance and emergency medical help, with English-speaking staff.',
+          meta: 'Free · 24/7'
+        },
+        {
+          icon: '🛂', dial: '1155', title: 'Tourist Police',
+          desc: 'English-speaking tourist police for scams, theft and disputes — a good first call for visitors.',
+          meta: 'Free · 24/7'
+        }
+      ]
+    },
+    au: {
+      flag: '🇦🇺', name: 'Australia',
+      numbers: [
+        {
+          icon: '🚨', dial: '000', title: 'Emergency', hot: true,
+          desc: 'Police, fire or ambulance — one number for all three. Say which service you need.',
+          meta: 'Free · 24/7'
+        },
+        {
+          icon: '📱', dial: '112', title: 'Emergency from a mobile',
+          desc: 'Reaches the same operator from any mobile phone — useful when the keypad is locked.',
+          meta: 'Free · 24/7'
+        }
+      ]
+    }
+  };
+
+  var COUNTRY_ORDER = ['kr', 'jp', 'us', 'gb', 'eu', 'cn', 'tw', 'th', 'au'];
+
+  /* Rough lat/lon boxes, scanned top to bottom and first hit wins, so the
+     tighter boxes (Korea, Taiwan, Ireland) sit above the big regional ones.
+     A box is [country, latMin, latMax, lngMin, lngMax] and is only as precise
+     as it needs to be: the dropdown is one tap away and the status line always
+     names the country on screen. */
+  var GEO_BOXES = [
+    /* South Korea — mainland, Jeju, Ulleungdo/Dokdo */
+    ['kr', 34.2, 38.65, 124.3, 129.55],
+    ['kr', 33.0, 33.7, 126.0, 127.2],
+    ['kr', 37.0, 37.8, 130.6, 132.1],
+    /* Japan — Kyushu/Tsushima, Honshu/Shikoku, Hokkaido, Okinawa/Amami, Ogasawara */
+    ['jp', 30.9, 34.8, 128.9, 132.4],
+    ['jp', 32.5, 41.6, 130.8, 142.3],
+    ['jp', 41.2, 45.7, 139.2, 146.3],
+    ['jp', 23.5, 30.9, 122.5, 131.5],
+    ['jp', 26.0, 27.5, 141.5, 142.5],
+    /* Taiwan */
+    ['tw', 21.8, 25.4, 119.3, 122.1],
+    /* Ireland (EU) before the UK box */
+    ['eu', 51.3, 55.4, -10.8, -6.0],
+    /* United Kingdom */
+    ['gb', 49.8, 61.0, -8.4, 2.1],
+    /* Thailand */
+    ['th', 5.5, 20.6, 97.2, 105.7],
+    /* Australia (incl. Tasmania) */
+    ['au', -44.2, -10.5, 112.8, 153.8],
+    /* Europe (EU) — major destinations */
+    ['eu', 41.3, 51.2, -5.2, 9.6],      /* France */
+    ['eu', 35.8, 43.9, -9.5, 4.5],      /* Spain */
+    ['eu', 27.5, 29.6, -18.3, -13.3],   /* Canary Islands */
+    ['eu', 36.8, 42.2, -9.7, -6.1],     /* Portugal */
+    ['eu', 47.2, 55.1, 5.8, 15.2],      /* Germany */
+    ['eu', 36.5, 47.2, 6.5, 18.6],      /* Italy */
+    ['eu', 50.7, 53.7, 3.3, 7.3],       /* Netherlands */
+    ['eu', 49.4, 51.6, 2.5, 6.5],       /* Belgium */
+    ['eu', 49.4, 50.2, 5.7, 6.6],       /* Luxembourg */
+    ['eu', 46.3, 49.1, 9.5, 17.2],      /* Austria */
+    ['eu', 45.8, 47.9, 5.9, 10.6],      /* Switzerland (112) */
+    ['eu', 34.7, 41.8, 19.3, 29.8],     /* Greece */
+    ['eu', 48.9, 55.0, 14.1, 24.3],     /* Poland */
+    ['eu', 48.5, 51.1, 12.0, 18.9],     /* Czechia */
+    ['eu', 47.7, 49.6, 16.8, 22.6],     /* Slovakia */
+    ['eu', 45.7, 48.6, 16.1, 22.9],     /* Hungary */
+    ['eu', 45.4, 46.9, 13.3, 16.7],     /* Slovenia */
+    ['eu', 42.3, 46.6, 13.4, 19.5],     /* Croatia */
+    ['eu', 43.6, 48.3, 20.2, 29.7],     /* Romania */
+    ['eu', 41.2, 44.3, 22.3, 28.7],     /* Bulgaria */
+    ['eu', 55.3, 69.1, 10.9, 24.3],     /* Sweden */
+    ['eu', 57.9, 71.2, 4.4, 31.2],      /* Norway (112) */
+    ['eu', 54.5, 57.8, 7.9, 15.3],      /* Denmark */
+    ['eu', 59.7, 70.2, 19.4, 31.6],     /* Finland */
+    ['eu', 63.2, 66.6, -24.6, -13.4],   /* Iceland (112) */
+    ['eu', 57.5, 59.7, 21.7, 28.3],     /* Estonia */
+    ['eu', 55.6, 58.1, 20.9, 28.3],     /* Latvia */
+    ['eu', 53.8, 56.5, 20.9, 26.9],     /* Lithuania */
+    ['eu', 35.7, 36.1, 14.1, 14.6],     /* Malta */
+    ['eu', 34.5, 35.8, 32.2, 34.7],     /* Cyprus */
+    /* USA & Canada — one entry, one number */
+    ['us', 24.4, 49.0, -124.9, -95.2],  /* western USA */
+    ['us', 24.4, 47.5, -95.2, -66.9],   /* central & eastern USA */
+    ['us', 51.0, 71.6, -170.0, -129.0], /* Alaska */
+    ['us', 18.8, 22.4, -160.6, -154.4], /* Hawaii */
+    ['us', 17.8, 18.6, -67.4, -65.1],   /* Puerto Rico */
+    ['us', 41.6, 83.2, -141.2, -52.5],  /* Canada */
+    /* China — east/central, then Xinjiang (avoids catching India) */
+    ['cn', 18.0, 53.6, 97.5, 135.1],
+    ['cn', 39.0, 49.5, 73.4, 97.5]
+  ];
+
+  function countryLabel(id) {
+    var c = COUNTRIES[id] || COUNTRIES.kr;
+    return c.flag + ' ' + c.name;
+  }
+  function countryFromPosition(pos) {
+    if (!pos || typeof pos.lat !== 'number' || typeof pos.lng !== 'number') return null;
+    for (var i = 0; i < GEO_BOXES.length; i++) {
+      var b = GEO_BOXES[i];
+      if (pos.lat >= b[1] && pos.lat <= b[2] && pos.lng >= b[3] && pos.lng <= b[4]) return b[0];
+    }
+    return null;
+  }
+  function countryStatusText(kind) {
+    var label = countryLabel(state.country);
+    if (kind === 'auto') return 'Detected by GPS: ' + label + ' — tap to change if you’re near a border.';
+    if (kind === 'nomatch') return 'GPS didn’t match a country in our list — showing ' + label + '. Pick yours above.';
+    if (kind === 'denied') return 'Location is blocked or unavailable — pick your country above.';
+    if (kind === 'saved') return 'Showing ' + label + ' (saved choice) — tap 📍 to detect where you are.';
+    return 'Showing ' + label + ' — tap 📍 to detect where you are.';
+  }
+  function setCountryStatus(text, active) {
+    var s = $('#countryStatus');
+    if (!s) return;
+    s.textContent = text;
+    s.classList.toggle('is-active', !!active);
+  }
+  function renderCountrySelect() {
+    var select = $('#countrySelect');
+    if (!select) return;
+    clear(select);
+    COUNTRY_ORDER.forEach(function (id) {
+      if (!COUNTRIES[id]) return;
+      select.appendChild(el('option', { value: id, text: countryLabel(id) }));
+    });
+    select.value = state.country;
+  }
+  function renderEmergencyNumbers() {
+    var c = COUNTRIES[state.country] || COUNTRIES.kr;
+    var krGrid = $('#numberGridKr');
+    var grid = $('#numberGrid');
+    var isKr = state.country === 'kr' && c.staticGrid;
+    if (krGrid) krGrid.hidden = !isKr;
+    if (!grid) return;
+    grid.hidden = isKr;
+    clear(grid);
+    if (isKr) return;
+    c.numbers.forEach(function (n) {
+      var dial = String(n.dial);
+      grid.appendChild(el('article', { class: 'number-card' + (n.hot ? ' number-card-hot' : '') }, [
+        el('div', { class: 'number-top' }, [
+          el('span', { class: 'number-icon', 'aria-hidden': 'true', text: n.icon }),
+          el('a', {
+            class: 'number-dial' + (dial.length > 6 ? ' is-long' : ''),
+            href: 'tel:' + (n.tel || dial.replace(/[^\d+]/g, '')),
+            text: dial
+          })
+        ]),
+        el('h3', { text: n.title }),
+        el('p', { text: n.desc }),
+        n.meta ? el('p', { class: 'number-meta', text: n.meta }) : null
+      ]));
+    });
+  }
+  function setCountry(id, opts) {
+    opts = opts || {};
+    state.country = COUNTRIES[id] ? id : 'kr';
+    storage.set(KEYS.country, state.country);
+    var select = $('#countrySelect');
+    if (select && select.value !== state.country) select.value = state.country;
+    renderEmergencyNumbers();
+    setCountryStatus(countryStatusText(opts.status || 'default'), !!opts.active);
+  }
+  function applyEmergencyFromPosition(pos) {
+    var id = countryFromPosition(pos);
+    if (id) setCountry(id, { status: 'auto', active: true });
+    else setCountry(state.country, { status: 'nomatch', active: false });
+  }
+  function initEmergency() {
+    if (!$('#emergency-numbers')) return;
+    var saved = storage.get(KEYS.country, null);
+    state.country = (typeof saved === 'string' && COUNTRIES[saved]) ? saved : 'kr';
+    renderCountrySelect();
+    renderEmergencyNumbers();
+    setCountryStatus(countryStatusText(saved ? 'saved' : 'default'), false);
+    var select = $('#countrySelect');
+    if (select) {
+      select.addEventListener('change', function () {
+        setCountry(select.value, { status: 'default' });
+      });
+    }
+    var btn = $('#btnDetectCountry');
+    if (btn) btn.addEventListener('click', function () { requestLocation(); });
+  }
+
+  /* ========================================================================
    * 19. Shared geolocation (only on tap; nothing leaves the device)
    * ====================================================================== */
   function setLocateBusy(busy) {
-    $$('#btnLocate, #btnNearbyLocate').forEach(function (b) {
+    $$('#btnLocate, #btnNearbyLocate, #btnDetectCountry').forEach(function (b) {
       if (busy) {
         if (!b.dataset.label) b.dataset.label = b.textContent;
         b.textContent = '📍 Locating…';
@@ -3492,6 +3799,7 @@
   function locationFailed(reason) {
     setAirportStatus(reason + '. You can still pick your terminal above.', false);
     setNearbyStatus(reason + '. The buttons below still open NAVER Map — it will use your current map area.', false);
+    setCountryStatus(countryStatusText('denied'), false);
     toast(reason + '. Check your browser’s location permission and try again.');
   }
   function requestLocation() {
@@ -3511,6 +3819,7 @@
           state.position = { lat: geo.coords.latitude, lng: geo.coords.longitude, accuracy: geo.coords.accuracy };
           applyNearbyFromPosition(state.position);
           applyAirportFromPosition(state.position);
+          applyEmergencyFromPosition(state.position);
         },
         function (err) {
           state.locating = false;
@@ -3949,6 +4258,7 @@
     initAirport();
     initSnap();
     initNearby();
+    initEmergency();
     initOverlay();
     initMapLinks();
     initOnlineStatus();

@@ -588,9 +588,22 @@
       <!-- EMERGENCY & HELP NUMBERS -->
       <section class="feature" id="emergency-numbers" aria-labelledby="numbersTitle">
         <p class="section-tag"><span aria-hidden="true">🚨</span> Emergency &amp; help numbers</p>
-        <h2 class="section-title" id="numbersTitle">Save these before you need them.</h2>
-        <p class="section-lead">Tap a number to call. 112 and 119 are free and work from any phone; an interpreter can join the line.</p>
-        <div class="number-grid">
+        <h2 class="section-title" id="numbersTitle">The right emergency number, wherever you are.</h2>
+        <p class="section-lead">Tap a number to call — every number below is free and works from any phone. The country list is built into the app, so it switches with no internet and no API.</p>
+
+        <!-- v1.1.15 — country emergency directory: GPS auto-detect + manual selector, 100% offline -->
+        <div class="country-bar" id="countryBar">
+          <div class="country-controls">
+            <button class="btn btn-primary" id="btnDetectCountry" type="button"><span aria-hidden="true">📍</span> Auto-detect my country</button>
+            <div class="country-pick">
+              <label class="country-label" for="countrySelect">Country</label>
+              <select class="country-select" id="countrySelect"></select>
+            </div>
+          </div>
+          <p class="feature-status" id="countryStatus" role="status">Showing 🇰🇷 South Korea — tap 📍 to detect where you are.</p>
+        </div>
+
+        <div class="number-grid" id="numberGridKr">
           <article class="number-card">
             <div class="number-top"><span class="number-icon" aria-hidden="true">🚓</span><a class="number-dial" href="tel:112">112</a></div>
             <h3>Police</h3>
@@ -628,6 +641,8 @@
             <p class="number-meta">Within Seoul · local call rate</p>
           </article>
         </div>
+        <div class="number-grid" id="numberGrid" hidden></div>
+        <p class="micro-note">Country matching runs on your device from your GPS position — nothing is sent anywhere. Numbers were checked in December 2026; if a call does not connect, 112 works in most countries.</p>
       </section>
 
       <!-- MEDICAL HELP & COSTS -->
