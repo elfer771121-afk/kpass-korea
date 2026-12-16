@@ -230,6 +230,13 @@
       </svg>
       <span>Airport &amp; GPS</span>
     </button>
+    <button class="tab" role="tab" id="tab-snap" data-tab="snap" aria-controls="panel-snap" aria-selected="false" tabindex="-1">
+      <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+        <path d="M4 8.6h2.5l1.4-2.3h8.2l1.4 2.3H20a1.6 1.6 0 0 1 1.6 1.6v6.6A1.6 1.6 0 0 1 20 18.4H4a1.6 1.6 0 0 1-1.6-1.6v-6.6A1.6 1.6 0 0 1 4 8.6z"/>
+        <circle cx="12" cy="13.4" r="3.3"/>
+      </svg>
+      <span>Snap</span>
+    </button>
   </nav>
 
   <main id="main" class="wrap">
@@ -796,6 +803,27 @@
 
       <!-- AD SLOT: bottom of the Survival tab. Hidden until enabled in config.js (see README → Monetization hooks). -->
       <aside class="ad-slot" data-ad-slot="survival-bottom" aria-label="Sponsored" hidden></aside>
+    </section>
+
+    <!-- ================= TAB 5 · TRAVEL SNAP (POLAROID PHOTOS) ================= -->
+    <section class="panel" id="panel-snap" role="tabpanel" aria-labelledby="tab-snap" tabindex="-1" hidden>
+      <header class="panel-head snap-head">
+        <p class="eyebrow">Travel Snap</p>
+        <h1 class="panel-title">Snap it, keep it, show it.</h1>
+        <p class="lead">Take a photo with your phone camera, write one line on it and keep it as a polaroid — the dish you loved, the shop front you need to find again, the room number. Everything stays on this device: no account, no upload.</p>
+      </header>
+
+      <div class="snap-board">
+        <div class="snap-tools">
+          <button class="btn btn-primary snap-add" type="button" id="snapAddBtn"><span aria-hidden="true">📷</span><span>Take / Add photo</span></button>
+          <input type="file" id="snapFile" accept="image/*" capture="environment" hidden>
+          <span class="snap-count" id="snapCount" aria-live="polite"></span>
+        </div>
+        <p class="snap-empty" id="snapEmpty">No polaroids yet — tap “Take / Add photo” to keep the first moment of your trip.</p>
+        <div class="polaroid-grid" id="snapGrid"></div>
+        <p class="field-hint snap-hint">Photos are shrunk to 720px and kept only in this browser. The full-size photo stays in your phone’s gallery — on iPhone, long-press a polaroid to save it to Photos.</p>
+        <p class="micro-note">Clearing this browser’s data deletes these polaroids. They are never uploaded, so keep the ones you love in your gallery too.</p>
+      </div>
     </section>
 
   </main>

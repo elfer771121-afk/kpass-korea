@@ -20,10 +20,11 @@ A free, installable, **offline-first Progressive Web App** for foreigners visiti
 
 ### 1. Korean Action Cards
 - **8 presets** in two rows: Taxi (`기사님`), Restaurant (`식당`), Delivery (`배달`), Tax-Free & Shopping (`결제·면세`), Pharmacy & Emergency (`약국·비상` — with a Pharmacy / Emergency mode switch and a one-tap `tel:119` call button), Hospital & Clinic (`병원`), Restroom (`화장실`) and Walking (`걸어가기` — ask how far it is and get walking directions).
-- **🎤 Voice input** — the mic button beside the place field dictates in English with the browser's own speech recognition (`SpeechRecognition` / `webkitSpeechRecognition`) and fills the field, so you never have to type on a busy street. Nothing is recorded or uploaded; on a browser without it the button stays out of the way.
-- **English → Korean live lookup** using a built-in offline dictionary (no paid API): stations, areas, airports, landmarks, popular hotels, dishes/drinks, shopping items, symptoms and emergency phrases + quick-pick chips.
+- **🎤 Voice input** — the mic button beside the place field dictates in the header language (English · 한국어 · 日本語 · 中文) with the browser's own speech recognition (`SpeechRecognition` / `webkitSpeechRecognition`) and fills the field, so you never have to type on a busy street. Nothing is recorded or uploaded; on a browser without it the button stays out of the way.
+- **English · 日本語 · 中文 → Korean live lookup** using a built-in offline dictionary (no paid API): stations, areas, airports, landmarks, popular hotels, dishes/drinks, shopping items, symptoms and emergency phrases + quick-pick chips.
   - e.g. `Myeongdong Station Exit 6` → `명동역 6번 출구` · `Hongdae` → `홍대입구` · `Incheon Airport T1/T2` → `인천공항 1·2터미널` · `Gyeongbokgung` → `경복궁` · `Kimchi Jjigae` → `김치찌개` · `Olive Young` → `올리브영`
-- **Bilingual display** — the card shows the Korean sentence *and* an `English → Korean` pair such as **`명동역 6번 출구 (Myeongdong Station Exit 6)`** with a romanization hint.
+  - **Japanese and Simplified Chinese are typed as they are** (`v1.1.8`): `明洞駅6番出口` · `明洞站6号出口` → `명동역 6번 출구`, `首尔站` → `서울역`, `ソウル駅` → `서울역`, `弘大入口` → `홍대입구역`, `仁川机场T1` → `인천공항 1터미널`, `ビビンバ` / `石锅拌饭` → `비빔밥`, `熱と喉の痛み` / `发烧和喉咙痛` → `열이 나요 그리고 목이 아파요`. Every name, dish, shop and symptom in the dictionary carries `ja` + `zh` aliases, the `駅`/`站` + `番出口`/`号出口` patterns compose the Korean exit form, and the connector `と` / `和` becomes 그리고.
+- **Bilingual display** — the card shows the Korean sentence *and* an `English → Korean` pair (labelled `Japanese / Chinese → Korean` when you type in those scripts) such as **`명동역 6번 출구 (Myeongdong Station Exit 6)`** with a romanization hint.
 - **Quick modifier pills**: No pork, Not spicy, Foreign card, Leave at lobby, Tax refund, allergy notes, receipt, trunk, English-speaking doctor, and more.
 - **Learning controls** — **🔊 Listen · 1.0×** and **🐢 Study slow · 0.7×** via `window.speechSynthesis` (`ko-KR`, with a clean notice if the device has no Korean TTS voice) + a **Pronunciation hint** (romanization, including an approximate transliteration for Korean typed by hand).
 - **📋 Copy Korean**, **⛶ Show fullscreen** (keeps the screen awake, shows the giant Korean sentence to a driver or staff, with Listen / Study slow / Copy inside).
@@ -54,6 +55,13 @@ eSIM with SMS · WOWPASS or Climate Card / T-money · NAVER Map in English · k.
 - **🚇 Climate Card vs T-money** — 2026 prices, coverage and exclusions, where to buy/charge, break-even rule.
 - **🧾 No tipping · “Tax Free” refund in 4 steps** — ₩15,000 minimum, instant-refund limits (under ₩1,000,000 per purchase / up to ₩5,000,000), airport desks & 24h kiosks.
 
+### 5. Travel Snap — polaroid photo corner
+- **📷 Take / Add photo** opens the phone camera straight away (`<input type="file" accept="image/*" capture="environment">`) — iPhone and Android both hand over the shot; on a desktop it is the normal file picker. $0 and offline: no upload, no account, no storage service.
+- **Canvas compression** — the photo is redrawn at **max 720 px** on the long side as a **JPEG (quality 0.78)** data URL, so a camera photo of several megabytes becomes ~50–120 KB and fits in `localStorage` (`kpass.photos.v1`, **up to 15 polaroids**).
+- **Polaroid cards** — white paper frame, slight paper tilt (straightens on hover), **date + time stamp** (`2026.12.16 14:07`), the **Koko badge**, a **one-line note** saved as you type, and **Save** (`<a download>`) + **Delete** buttons. The grid is responsive and prints cleanly.
+- **Graceful quota handling** — when `localStorage` is full (or blocked in private mode) the oldest polaroid is dropped to make room, and if even one photo cannot be stored you get an honest toast instead of a silent failure. If the browser refuses to decode the file (an odd HEIC, a PDF renamed to .jpg) the app says so and keeps what you had.
+- The full-size original stays in the phone gallery; the panel says so, together with the reminder that clearing browser data removes the polaroids.
+
 ### Extras
 - **🌐 UI language switcher** — `English · 한국어 · 日本語 · 中文` in the header. Switching translates the tabs, section titles, buttons, preset and modifier pills, suggestion chips, checklist labels, helper text, the card's explanation line and the whole feedback dialog, then saves the choice in `localStorage` (`kpass.lang.v1`). The big Korean sentence (and its romanization) never changes. English is the source of truth: `i18n.js` matches each rendered English string against the dictionaries in `lang/ko.js`, `lang/ja.js`, `lang/zh.js`, so anything without a translation simply stays English, and content rendered later by `app.js` is translated as it appears. No network calls, no machine translation, no cookie — the dictionaries ship with the app and are precached for offline use.
 - **💬 Feedback & Update Requests** — a modal opened from the Survival tab and the footer: category pills (`🐛 Bug / Broken Link`, `📱 App Status Changed`, `✨ Feature Request`), a “What K-Pass can & cannot do at $0” note, and a privacy-safe submission path via `config.js → feedbackUrl` (GitHub Issues prefill or any https form) with a copyable summary fallback. See [Feedback & update requests](#feedback--update-requests-privacy-safe-0).
@@ -66,9 +74,9 @@ eSIM with SMS · WOWPASS or Climate Card / T-money · NAVER Map in English · k.
 
 ```
 projects/kpass-web/
-├── index.html          # single page: header, 4 tab panels, fullscreen overlay, feedback modal, Koko SVG symbol
+├── index.html          # single page: header, 5 tab panels, fullscreen overlay, feedback modal, Koko SVG symbol
 ├── styles.css          # design system, light/dark themes, responsive layout
-├── app.js              # dictionary, action-card engine, speech/copy/fullscreen, apps, checklist, airport, nearby, feedback, monetization
+├── app.js              # dictionary (EN + JA + ZH keys), action-card engine, speech/copy/fullscreen, apps, checklist, airport, nearby, travel snap, feedback, monetization
 ├── config.js           # runtime config — ads OFF, feedbackUrl (GitHub Issues) by default
 ├── i18n.js             # UI language runtime (switcher, persistence, re-translation of rendered content)
 ├── lang/
@@ -146,7 +154,7 @@ All asset paths are relative (`./styles.css`, `./icons/…`, `manifest start_url
 2. Root Directory: `projects/kpass-web` · Framework Preset: **Other** · Build Command: *(none)* · Output Directory: *(leave default / `.`)*.
 3. Deploy → `https://<project>.vercel.app`.
 
-**Updating a deployed app:** after editing any shell file, bump `VERSION` in `sw.js` (current: `v1.1.7`) and redeploy. The new service worker precaches the shell, removes old `kpass-*` caches and takes over immediately (`skipWaiting` + `clients.claim`); the next launch shows a “new version” toast.
+**Updating a deployed app:** after editing any shell file, bump `VERSION` in `sw.js` (current: `v1.1.8`) and redeploy. The new service worker precaches the shell, removes old `kpass-*` caches and takes over immediately (`skipWaiting` + `clients.claim`); the next launch shows a “new version” toast.
 
 ## Adding or changing a UI language
 

@@ -256,6 +256,164 @@
     { tag: 'emergency', en: 'Help me!', ko: '도와주세요!', ro: 'Dowaijuseyo!', aliases: ['Help'] }
   ];
 
+  /* ------------------------------------------------------------------------
+   * 3b. Japanese & Simplified Chinese input
+   * Japanese and Chinese visitors — and the voice button, which fills the box
+   * in the language picked in the header — type place, dish and symptom names
+   * in their own script. Every entry above answers to those spellings too: the
+   * Latin keys live in `aliases`, the Japanese (ja) and Simplified Chinese (zh)
+   * ones here, keyed by the entry's English name. Kanji are shared with
+   * traditional Chinese, so the same string often sits on both sides.
+   * ---------------------------------------------------------------------- */
+  var CJK_ALIASES = {
+    /* ---- Places ---- */
+    'Myeongdong': { ja: ['明洞', 'ミョンドン'], zh: ['明洞'] },
+    'Myeongdong Station': { ja: ['明洞駅', '明洞駅前'], zh: ['明洞站', '明洞地铁站'] },
+    'Myeongdong Cathedral': { ja: ['明洞聖堂', '明洞大聖堂'], zh: ['明洞圣堂', '明洞天主教堂'] },
+    'Seoul Station': { ja: ['ソウル駅', 'ソウル駅前'], zh: ['首尔站', '首尔火车站'] },
+    'Hongdae': { ja: ['弘大', 'ホンデ'], zh: ['弘大'] },
+    'Hongik Univ. Station': { ja: ['弘大入口駅', '弘大入口', 'ホンデイック駅'], zh: ['弘大入口站', '弘大入口'] },
+    'Gangnam Station': { ja: ['江南', '江南駅', 'カンナム駅'], zh: ['江南', '江南站', '江南地铁站'] },
+    'Sinsa Station': { ja: ['新沙', '新沙駅', 'シンサ駅'], zh: ['新沙', '新沙站'] },
+    'Garosu-gil': { ja: ['カロスキル', '街路樹通り'], zh: ['林荫道', '新沙洞林荫道'] },
+    'Apgujeong Station': { ja: ['狎鴎亭', '狎鴎亭駅', 'アックジョン駅'], zh: ['狎鸥亭', '狎鸥亭站'] },
+    'Seongsu Station': { ja: ['聖水', '聖水駅', 'ソンス駅'], zh: ['圣水', '圣水洞', '圣水站', '圣水洞站'] },
+    'Yeonnam-dong': { ja: ['延南洞', 'ヨンナム洞'], zh: ['延南洞'] },
+    'Itaewon Station': { ja: ['梨泰院', '梨泰院駅', 'イテウォン駅'], zh: ['梨泰院', '梨泰院站'] },
+    'Noksapyeong Station': { ja: ['緑莎坪駅', 'ノクサピョン駅'], zh: ['绿莎坪站'] },
+    'Hangangjin Station': { ja: ['ハンガンジン駅', '漢江鎮駅'], zh: ['汉江镇站'] },
+    'City Hall Station': { ja: ['市庁駅', 'シチョン駅'], zh: ['市厅站', '市政府站'] },
+    'Gwanghwamun Station': { ja: ['光化門駅', 'クァンファムン駅'], zh: ['光化门站'] },
+    'Gyeongbokgung Palace': { ja: ['景福宮', 'キョンボックン'], zh: ['景福宫'] },
+    'Gyeongbokgung Station': { ja: ['景福宮駅', 'キョンボックン駅'], zh: ['景福宫站'] },
+    'Anguk Station': { ja: ['安国駅', 'アングク駅'], zh: ['安国站'] },
+    'Insadong': { ja: ['仁寺洞', 'インサ洞'], zh: ['仁寺洞'] },
+    'Bukchon Hanok Village': { ja: ['北村', '北村韓屋村'], zh: ['北村', '北村韩屋村'] },
+    'Changdeokgung Palace': { ja: ['昌徳宮', 'チャンドク宮'], zh: ['昌德宫'] },
+    'Deoksugung Palace': { ja: ['徳寿宮', 'トクス宮'], zh: ['德寿宫'] },
+    'Dongdaemun Design Plaza (DDP)': { ja: ['東大門デザインプラザ', 'トンデムンデザインプラザ', 'DDP'], zh: ['东大门设计广场', 'DDP'] },
+    'Dongdaemun Station': { ja: ['東大門', '東大門駅', 'トンデムン駅'], zh: ['东大门', '东大门站'] },
+    'Gwangjang Market': { ja: ['広蔵市場', 'クァンジャン市場'], zh: ['广藏市场'] },
+    'Namdaemun Market': { ja: ['南大門市場', 'ナムデムン市場'], zh: ['南大门市场'] },
+    'N Seoul Tower': { ja: ['南山タワー', 'Nソウルタワー', '南山ソウルタワー', 'ソウルタワー'], zh: ['南山塔', 'N首尔塔', '首尔塔'] },
+    'Jamsil Station': { ja: ['蚕室', '蚕室駅', 'チャムシル駅'], zh: ['蚕室', '蚕室站'] },
+    'Lotte World': { ja: ['ロッテワールド'], zh: ['乐天世界'] },
+    'Lotte World Tower': { ja: ['ロッテワールドタワー'], zh: ['乐天世界塔'] },
+    'COEX': { ja: ['コエックス', '三成', '三成駅', 'サムソン駅'], zh: ['三成', '三成站'] },
+    'Starfield Library': { ja: ['ピョルマダン図書館', '別マダン図書館'], zh: ['星空图书馆', '别马当图书馆'] },
+    'Banpo Hangang Park': { ja: ['盤浦漢江公園', '盤浦'], zh: ['盘浦汉江公园', '盘浦'] },
+    'Yeouido Hangang Park': { ja: ['汝矣島漢江公園', '汝矣島'], zh: ['汝矣岛汉江公园', '汝矣岛'] },
+    'Yeouido Station': { ja: ['汝矣島駅'], zh: ['汝矣岛站'] },
+    'Sinchon Station': { ja: ['新村駅', 'シンチョン駅'], zh: ['新村站'] },
+    'Ewha Womans Univ. Station': { ja: ['梨花女子大駅', '梨大駅', 'イデ駅'], zh: ['梨花女子大学站', '梨大站'] },
+    'Hyehwa Station': { ja: ['恵化駅', 'ヘファ駅'], zh: ['惠化站'] },
+    'Chungmuro Station': { ja: ['忠武路駅'], zh: ['忠武路站'] },
+    'Jongno 3-ga Station': { ja: ['鐘路3街駅', '鍾路3街駅', 'チョンノ3街駅'], zh: ['钟路3街站', '钟路三街站'] },
+    'Yongsan Station': { ja: ['龍山駅', 'ヨンサン駅'], zh: ['龙山站'] },
+    'Suseo Station': { ja: ['水西駅', 'スソ駅'], zh: ['水西站'] },
+    'Express Bus Terminal': { ja: ['高速ターミナル駅', '高速バスターミナル'], zh: ['高速客运站', '高速巴士客运站'] },
+    'Konkuk Univ. Station': { ja: ['建国大駅', 'コンドク駅'], zh: ['建国大学站', '建大站'] },
+    'Incheon Airport': { ja: ['仁川空港', '仁川国際空港'], zh: ['仁川机场', '仁川国际机场'] },
+    'Incheon Airport T1/T2': { ja: ['仁川空港第1第2ターミナル', '仁川空港T1T2'], zh: ['仁川机场T1T2', '仁川机场1号和2号航站楼'] },
+    'Incheon Airport T1': { ja: ['仁川空港第1ターミナル', '仁川空港1ターミナル', '仁川空港T1'], zh: ['仁川机场1号航站楼', '仁川机场T1', '仁川机场1号'] },
+    'Incheon Airport T2': { ja: ['仁川空港第2ターミナル', '仁川空港2ターミナル', '仁川空港T2'], zh: ['仁川机场2号航站楼', '仁川机场T2', '仁川机场2号'] },
+    'Gimpo Airport': { ja: ['金浦空港', '金浦国際空港'], zh: ['金浦机场', '金浦国际机场'] },
+    'Gimpo Airport Station': { ja: ['金浦空港駅'], zh: ['金浦机场站'] },
+    'Busan Station': { ja: ['釜山', '釜山駅', 'プサン駅'], zh: ['釜山', '釜山站'] },
+    'Haeundae Beach': { ja: ['海雲台', '海雲台ビーチ'], zh: ['海云台', '海云台海水浴场'] },
+    'Gwangalli Beach': { ja: ['広安里', '広安里ビーチ'], zh: ['广安里', '广安里海水浴场'] },
+    'Gamcheon Culture Village': { ja: ['甘川文化村', 'カムチョン文化村'], zh: ['甘川文化村'] },
+    'Jeju Airport': { ja: ['済州空港', '済州国際空港'], zh: ['济州机场', '济州国际机场'] },
+    'Everland': { ja: ['エバーランド'], zh: ['爱宝乐园'] },
+    'L7 Myeongdong': { ja: ['L7明洞', 'L7ホテル明洞'], zh: ['L7明洞酒店', 'L7明洞'] },
+    'Nine Tree Hotel Myeongdong': { ja: ['ナインツリーホテル明洞'], zh: ['九树酒店明洞', '明洞九树酒店'] },
+    'Hotel Skypark Myeongdong': { ja: ['スカイパークホテル明洞'], zh: ['天空花园酒店明洞', '明洞天空花园酒店'] },
+    'Ibis Ambassador Seoul Myeongdong': { ja: ['イビスアンバサダーソウル明洞', 'イビス明洞'], zh: ['宜必思大使首尔明洞', '宜必思明洞'] },
+    'Lotte Hotel Seoul': { ja: ['ロッテホテルソウル', 'ロッテホテル'], zh: ['乐天酒店首尔', '乐天酒店'] },
+    'The Shilla Seoul': { ja: ['ホテル新羅', '新羅ホテル'], zh: ['新罗酒店'] },
+    'Josun Palace Seoul Gangnam': { ja: ['朝鮮パレスソウル江南', 'ジョソンパレス'], zh: ['朝鲜皇宫酒店首尔江南', '首尔江南朝鲜皇宫'] },
+    'Signiel Seoul': { ja: ['シグニエルソウル'], zh: ['西格尼尔首尔'] },
+    'Park Hyatt Seoul': { ja: ['パークハイアットソウル'], zh: ['首尔柏悦酒店'] },
+    'Four Seasons Hotel Seoul': { ja: ['フォーシーズンズホテルソウル'], zh: ['首尔四季酒店'] },
+    'Fairmont Ambassador Seoul': { ja: ['フェアモントアンバサダーソウル'], zh: ['费尔蒙大使首尔'] },
+    'The Plaza Hotel Seoul': { ja: ['ザプラザホテルソウル', 'プラザホテル'], zh: ['广场酒店首尔'] },
+    'Restroom': { ja: ['トイレ', 'お手洗い', '化粧室'], zh: ['洗手间', '厕所', '卫生间'] },
+    'Convenience store': { ja: ['コンビニ', 'コンビニエンスストア'], zh: ['便利店'] },
+    'Pharmacy': { ja: ['薬局', 'ドラッグストア', '薬屋'], zh: ['药店', '药房', '药局'] },
+    'Subway station': { ja: ['地下鉄駅', '地下鉄'], zh: ['地铁站', '地铁'] },
+    'Taxi stand': { ja: ['タクシー乗り場', 'タクシー'], zh: ['出租车站', '出租车', '的士站'] },
+    'Bus stop': { ja: ['バス停'], zh: ['公交车站', '巴士站', '公交站'] },
+    'ATM': { ja: ['ATM', '現金自動預払機'], zh: ['自动取款机', '取款机', 'ATM机'] },
+    'Luggage locker': { ja: ['ロッカー', 'コインロッカー', '荷物預かり'], zh: ['储物柜', '行李寄存柜', '行李寄存'] },
+
+    /* ---- Food ---- */
+    'Bibimbap': { ja: ['ビビンバ'], zh: ['石锅拌饭', '拌饭'] },
+    'Kimchi Jjigae': { ja: ['キムチチゲ', 'キムチ鍋'], zh: ['泡菜汤', '泡菜锅'] },
+    'Bulgogi': { ja: ['プルコギ'], zh: ['烤牛肉', '韩式烤牛肉'] },
+    'Samgyeopsal': { ja: ['サムギョプサル'], zh: ['烤五花肉', '五花肉'] },
+    'Korean Fried Chicken': { ja: ['チキン', 'フライドチキン', '韓国チキン'], zh: ['炸鸡', '韩式炸鸡'] },
+    'Tteokbokki': { ja: ['トッポッキ'], zh: ['炒年糕'] },
+    'Japchae': { ja: ['チャプチェ'], zh: ['杂菜', '韩式粉丝'] },
+    'Naengmyeon (cold noodles)': { ja: ['冷麺', '冷めん'], zh: ['冷面', '朝鲜冷面'] },
+    'Galbi (beef ribs)': { ja: ['カルビ'], zh: ['排骨', '烤排骨'] },
+    'Doenjang Jjigae': { ja: ['テンジャンチゲ', '味噌チゲ'], zh: ['大酱汤'] },
+    'Sundubu Jjigae': { ja: ['スンドゥブチゲ', '純豆腐チゲ', 'スンドゥブ'], zh: ['嫩豆腐汤', '豆腐汤'] },
+    'Budae Jjigae': { ja: ['プデチゲ', '部隊チゲ'], zh: ['部队汤', '部队锅'] },
+    'Samgyetang': { ja: ['サムゲタン', '参鶏湯'], zh: ['参鸡汤', '人参鸡汤'] },
+    'Kimbap': { ja: ['キンパ', '海苔巻き'], zh: ['紫菜包饭', '海苔卷'] },
+    'Mandu': { ja: ['マンドゥ', '餃子'], zh: ['饺子', '韩式饺子'] },
+    'Pajeon': { ja: ['チヂミ', '海鮮チヂミ', 'ネギチヂミ'], zh: ['煎饼', '海鲜煎饼', '葱饼'] },
+    'Bossam': { ja: ['ポッサム'], zh: ['菜包肉'] },
+    'Jokbal': { ja: ['チョッパル'], zh: ['猪蹄'] },
+    'Ramyeon (instant noodles)': { ja: ['ラーメン', 'ラミョン', 'インスタントラーメン'], zh: ['拉面', '方便面', '泡面'] },
+    'Bingsu': { ja: ['ピンス', 'かき氷'], zh: ['刨冰', '冰沙'] },
+    'Hotteok': { ja: ['ホットク'], zh: ['糖饼', '甜饼'] },
+    'Kimchi': { ja: ['キムチ'], zh: ['泡菜'] },
+    'Soju': { ja: ['焼酎', 'ソジュ'], zh: ['烧酒'] },
+    'Makgeolli': { ja: ['マッコリ'], zh: ['米酒', '马格利酒', '马格利'] },
+    'Americano': { ja: ['アメリカーノ', 'アメリカンコーヒー'], zh: ['美式咖啡', '美式'] },
+    'Iced Americano': { ja: ['アイスアメリカーノ', 'アイスコーヒー'], zh: ['冰美式', '冰美式咖啡'] },
+    'Banana milk': { ja: ['バナナ牛乳', 'バナナミルク'], zh: ['香蕉牛奶'] },
+
+    /* ---- Shopping ---- */
+    'Cosmetics': { ja: ['化粧品', 'コスメ'], zh: ['化妆品'] },
+    'Skincare': { ja: ['スキンケア', '基礎化粧品'], zh: ['护肤品', '护肤'] },
+    'Olive Young': { ja: ['オリーブヤング'], zh: ['欧利芙洋', '奥利芙洋'] },
+    'Daiso': { ja: ['ダイソー'], zh: ['大创', '大创百货'] },
+    'Clothes': { ja: ['服', '衣類', '洋服'], zh: ['衣服', '服装'] },
+    'Shoes': { ja: ['靴', 'シューズ'], zh: ['鞋', '鞋子'] },
+    'K-beauty': { ja: ['Kビューティー', '韓国コスメ'], zh: ['韩妆', '韩国化妆品'] },
+    'Ginseng': { ja: ['高麗人参', '紅参', '人参'], zh: ['红参', '人参', '高丽参'] },
+    'K-pop merch': { ja: ['K-POPグッズ', '韓流グッズ', 'アイドルグッズ'], zh: ['K-pop周边', '韩流周边', '应援棒'] },
+    'Perfume': { ja: ['香水'], zh: ['香水'] },
+    'Souvenirs': { ja: ['お土産', '土産'], zh: ['纪念品', '伴手礼'] },
+    'Snacks': { ja: ['お菓子', 'スナック'], zh: ['零食', '小吃'] },
+
+    /* ---- Symptoms ---- */
+    'Fever': { ja: ['熱', '発熱', '熱がある', '高熱'], zh: ['发烧', '发热', '高烧'] },
+    'Sore throat': { ja: ['喉の痛み', 'のどの痛み', '喉が痛い'], zh: ['喉咙痛', '嗓子疼', '咽痛'] },
+    'Cough': { ja: ['咳', 'せき'], zh: ['咳嗽', '咳'] },
+    'Headache': { ja: ['頭痛', '頭が痛い'], zh: ['头痛', '头疼'] },
+    'Stomach ache': { ja: ['腹痛', 'お腹が痛い', 'おなかが痛い'], zh: ['肚子痛', '腹痛', '胃痛'] },
+    'Diarrhea': { ja: ['下痢'], zh: ['腹泻', '拉肚子'] },
+    'Runny nose': { ja: ['鼻水', '鼻水が出る'], zh: ['流鼻涕'] },
+    'Allergy': { ja: ['アレルギー'], zh: ['过敏'] },
+    'Toothache': { ja: ['歯痛', '歯が痛い'], zh: ['牙痛'] },
+    'Hangover': { ja: ['二日酔い'], zh: ['宿醉'] },
+    'Dizziness': { ja: ['めまい', 'ふらふらする'], zh: ['头晕', '眩晕'] },
+    'Nausea': { ja: ['吐き気', '気持ち悪い', 'むかつき'], zh: ['恶心', '想吐'] },
+
+    /* ---- Emergency ---- */
+    'Call an ambulance': { ja: ['救急車', '救急車を呼んでください'], zh: ['救护车', '叫救护车'] },
+    'Call the police': { ja: ['警察', '警察を呼んでください'], zh: ['警察', '报警'] },
+    'Where is the nearest hospital?': { ja: ['病院', '一番近い病院', '近くの病院'], zh: ['医院', '最近的医院'] },
+    "I'm lost": { ja: ['道に迷いました', '迷子'], zh: ['迷路了', '我迷路了'] },
+    'Do you speak English?': { ja: ['英語を話せますか'], zh: ['你会说英语吗'] },
+    "I'm sick / injured": { ja: ['体調不良', 'けが', '病気'], zh: ['生病', '受伤'] },
+    'Where is a pharmacy?': { ja: ['薬局はどこ', '薬局を探しています'], zh: ['药店在哪里', '药房在哪里'] },
+    'Help me!': { ja: ['助けて'], zh: ['救命', '帮帮我'] }
+  };
+
   function normKey(s) {
     return String(s || '').toLowerCase().replace(/[’']/g, '').replace(/[^0-9a-z\uAC00-\uD7A3]+/g, ' ').trim();
   }
@@ -282,6 +440,147 @@
     });
     PARTIAL_KEYS.sort(function (a, b) { return b.key.length - a.key.length; });
   })();
+
+  /* Japanese / Chinese key: full-width forms folded to half-width (６ → 6), then
+     everything but letters, digits, kana and Han characters dropped, so
+     “明洞駅 6番出口” and “明洞駅6番出口” are the same key. */
+  function normCjk(s) {
+    var t = String(s || '');
+    if (t.normalize) {
+      try { t = t.normalize('NFKC'); } catch (e) { /* older engines keep the text as typed */ }
+    }
+    return t.toLowerCase().replace(/[^0-9a-z\u3040-\u30ff\u3400-\u4dbf\u4e00-\u9fff\uf900-\ufaff]/g, '');
+  }
+  /* Leftover kana of a word we do not know (明洞のホテル → 明洞). */
+  function dropKana(s) {
+    return String(s).replace(/[\u3040-\u30ff\u30fc]+/g, ' ').replace(/\s+/g, ' ').trim();
+  }
+
+  /* One index serves both scripts: a Japanese word and a Chinese word almost
+     never collide, and Han characters are shared anyway. */
+  var CJK_INDEX = new Map();
+  var CJK_PARTIAL = [];
+  (function buildCjkIndex() {
+    var byEn = {};
+    LEXICON.forEach(function (entry) { if (!byEn[entry.en]) byEn[entry.en] = entry; });
+    var seen = new Set();
+    Object.keys(CJK_ALIASES).forEach(function (en) {
+      var entry = byEn[en];
+      if (!entry) return; /* a table line with no matching entry never breaks a lookup */
+      var spec = CJK_ALIASES[en];
+      (spec.ja || []).concat(spec.zh || []).forEach(function (alias) {
+        var nk = normCjk(alias);
+        if (!nk) return;
+        if (!CJK_INDEX.has(nk)) CJK_INDEX.set(nk, entry);
+        var sig = nk + '|' + entry.ko;
+        /* A single character only counts as a whole word: 熱はい as in 熱い is not a symptom. */
+        if (nk.length >= 2 && !seen.has(sig)) {
+          seen.add(sig);
+          CJK_PARTIAL.push({ key: nk, entry: entry });
+        }
+      });
+    });
+    CJK_PARTIAL.sort(function (a, b) { return b.key.length - a.key.length; });
+  })();
+
+  /* 明洞駅6番出口 / 明洞站6号出口, also written with the number in front. */
+  var CJK_EXIT_NO = /^(.+?)(\d{1,2})(?:番出口|番の出口|番口|号出口|号口|号出入口|號出口|號口|出口)$/;
+  var CJK_EXIT_HEAD = /^(\d{1,2})(?:番出口|番の出口|番口|号出口|号口|号出入口|號出口|號口)(.+)$/;
+  var CJK_EXIT_PLAIN = /^(.+?)(?:出口|口)$/;
+  /* 熱と喉の痛み · 明洞、弘大 · 明洞 弘大 */
+  var CJK_SEPARATORS = /[と、和及，,\/・\s]+/;
+
+  function cjkEntryFor(text) {
+    var nk = normCjk(text);
+    if (!nk) return null;
+    var hit = CJK_INDEX.get(nk);
+    if (hit) return hit;
+    /* 弘大駅 / 弘大站 → 홍대입구역, even when only the bare name is in the list */
+    var station = /(駅|站)$/.exec(nk);
+    if (station) {
+      hit = CJK_INDEX.get(nk.slice(0, -station[1].length));
+      if (hit) {
+        if (/역$/.test(hit.ko)) return hit;
+        return { ko: hit.ko + '역', ro: hit.ro + '-yeok', en: hit.en };
+      }
+    }
+    return null;
+  }
+
+  function cjkLocalize(raw) {
+    var text = String(raw || '');
+    if (!/[\u3040-\u30ff\u3400-\u4dbf\u4e00-\u9fff]/.test(text)) return null;
+    var n = normCjk(text);
+    if (!n) return null;
+
+    var m = CJK_EXIT_NO.exec(n) || CJK_EXIT_HEAD.exec(n);
+    if (m) {
+      var num = /^\d+$/.test(m[1]) ? m[1] : m[2];
+      var placeText = /^\d+$/.test(m[1]) ? m[2] : m[1];
+      var place = cjkEntryFor(placeText);
+      if (place) {
+        return {
+          ko: place.ko + ' ' + num + '번 출구',
+          ro: place.ro + ' ' + num + '-beon chulgu',
+          en: text, kind: 'composed', matched: true, src: 'cjk'
+        };
+      }
+    }
+
+    var exact = cjkEntryFor(n);
+    if (exact) return { ko: exact.ko, ro: exact.ro, en: text, kind: 'exact', matched: true, src: 'cjk' };
+
+    /* 明洞駅出口 — an exit without a number */
+    m = CJK_EXIT_PLAIN.exec(n);
+    if (m) {
+      var exitPlace = cjkEntryFor(m[1]);
+      if (exitPlace) {
+        return {
+          ko: exitPlace.ko + ' 출구',
+          ro: exitPlace.ro + ' chulgu',
+          en: text, kind: 'composed', matched: true, src: 'cjk'
+        };
+      }
+    }
+
+    /* Several names in one line: 熱と喉の痛み, 明洞、弘大 */
+    var pieces = [];
+    var everyExact = true;
+    text.split(CJK_SEPARATORS).forEach(function (seg) {
+      var piece = cjkEntryFor(seg);
+      if (piece) {
+        pieces.push({ ko: piece.ko, ro: piece.ro });
+        return;
+      }
+      var nk = normCjk(seg);
+      if (!nk) return;
+      var ko = nk, ro = nk, hit = false;
+      for (var i = 0; i < CJK_PARTIAL.length; i++) {
+        var item = CJK_PARTIAL[i];
+        if (ko.indexOf(item.key) === -1) continue;
+        ko = ko.split(item.key).join(item.entry.ko);
+        ro = ro.split(item.key).join(item.entry.ro);
+        hit = true;
+      }
+      if (hit) {
+        pieces.push({ ko: dropKana(ko), ro: dropKana(ro) });
+        everyExact = false;
+      }
+      /* a word we do not know is left out; the bilingual line still shows what was typed */
+    });
+    if (!pieces.length) return null;
+
+    var koText = pieces.map(function (p) { return p.ko; }).join(' 그리고 ');
+    var roText = pieces.map(function (p) { return p.ro; }).join(' geurigo ');
+    return {
+      ko: cleanKo(koText),
+      ro: cleanRo(roText),
+      en: text,
+      kind: everyExact && pieces.length > 1 ? 'composed' : 'mixed',
+      matched: true,
+      src: 'cjk'
+    };
+  }
 
   function keyRegex(key) {
     var body = key.split(' ').map(escapeRegExp).join('[\\s\\-\\/&]+');
@@ -327,6 +626,10 @@
     if (/[\uAC00-\uD7A3]/.test(raw)) {
       return { ko: raw, ro: romanizeHangul(raw), en: '', kind: 'korean', matched: true };
     }
+
+    /* Japanese / Simplified Chinese: 明洞駅6番出口, 首尔站, 熱と喉の痛み */
+    var cjk = cjkLocalize(raw);
+    if (cjk) return cjk;
 
     /* "Myeongdong Station Exit 6" / "Exit 6, Myeongdong Station" */
     var m = EXIT_TAIL.exec(raw) || EXIT_HEAD.exec(raw);
@@ -1176,7 +1479,7 @@
   /* ========================================================================
    * 12. Main tabs
    * ====================================================================== */
-  var TABS = ['cards', 'apps', 'checklist', 'survival'];
+  var TABS = ['cards', 'apps', 'checklist', 'survival', 'snap'];
   function activateTab(tab, opts) {
     opts = opts || {};
     if (TABS.indexOf(tab) === -1) tab = 'cards';
@@ -1568,7 +1871,7 @@
     var value = localize(raw);
     var mods = (config.mods || []).filter(function (m) { return state.mods.has(m.id); });
     var built = config.build(value, mods);
-    if (value.kind === 'korean') built.en = '';
+    if (value.kind === 'korean' || value.src === 'cjk') built.en = '';
     if (value.kind === 'empty') { built.ko = ''; built.ro = ''; built.en = ''; }
 
     var koEl = $('#cardKo');
@@ -1589,6 +1892,8 @@
     if (bi) {
       bi.hidden = !showPair;
       if (showPair) {
+        var biLabel = $('.bilingual-label', bi);
+        if (biLabel) biLabel.textContent = value.src === 'cjk' ? 'Japanese / Chinese → Korean' : 'English → Korean';
         $('#biKo').textContent = value.ko;
         $('#biEn').textContent = '(' + raw + ')';
         var biRo = $('#biRo');
@@ -1601,9 +1906,11 @@
     var pair = showPair ? { ko: value.ko, en: raw } : null;
 
     var hint = '';
-    if (value.kind === 'raw') hint = 'No Korean name found for that text, so it stays in English. Try a suggestion, or search it on NAVER Map and paste the Korean name.';
+    if (value.kind === 'raw') hint = 'No Korean name found for that text, so it stays as you typed it. Try a suggestion, or search it on NAVER Map and paste the Korean name.';
     else if (value.kind === 'korean') hint = 'You typed Korean — using your text as typed. The pronunciation hint is approximate.';
-    else if (value.kind === 'mixed') hint = 'Some words were translated from your English. Check the Korean name before showing it.';
+    else if (value.kind === 'mixed') hint = value.src === 'cjk'
+      ? 'Translated the Japanese or Chinese words it knows — check the Korean before showing it.'
+      : 'Some words were translated from your English. Check the Korean name before showing it.';
     if (hintEl) { hintEl.textContent = hint; hintEl.hidden = !hint; }
 
     state.current = { ko: built.ko, ro: built.ro, en: built.en, kicker: config.kicker, emergency: !!config.emergency, raw: raw, pair: pair };
@@ -1652,6 +1959,229 @@
         window.speechSynthesis.onvoiceschanged = refreshVoices;
       }
     }
+  }
+
+  /* ========================================================================
+   * 16. Travel Snap — polaroid photo corner
+   * The camera opens through a plain file input (capture="environment"), the
+   * photo is redrawn on a canvas at 720px and kept as a JPEG data URL in
+   * localStorage. Nothing is uploaded and no photo leaves the device.
+   * ====================================================================== */
+  var SNAP_KEY = 'kpass.photos.v1';
+  var SNAP_MAX = 15;
+  var SNAP_SIDE = 720;
+  var SNAP_QUALITY = 0.78;
+  var snapPhotos = [];
+
+  function snapWrite(list) {
+    try {
+      window.localStorage.setItem(SNAP_KEY, JSON.stringify(list));
+      return true;
+    } catch (e) {
+      return false; /* private mode or the quota is full */
+    }
+  }
+
+  /* Save the list, dropping the oldest polaroids until it fits. */
+  function snapStore(candidate) {
+    var list = candidate.slice();
+    while (list.length) {
+      if (snapWrite(list)) return list;
+      if (list.length === 1) return null;
+      list.pop();
+    }
+    return null;
+  }
+
+  function loadSnap() {
+    var raw = storage.get(SNAP_KEY, []);
+    if (!Array.isArray(raw)) return [];
+    return raw
+      .filter(function (p) { return p && typeof p.data === 'string' && /^data:image\//.test(p.data); })
+      .map(function (p) {
+        return {
+          id: String(p.id || 'p' + p.ts),
+          ts: Number(p.ts) || Date.now(),
+          data: p.data,
+          note: typeof p.note === 'string' ? p.note : ''
+        };
+      })
+      .slice(0, SNAP_MAX);
+  }
+
+  function snapPad(n) { return (n < 10 ? '0' : '') + n; }
+
+  /* 2026.12.16 14:07 — the same in every UI language. */
+  function snapStamp(ts) {
+    var d = new Date(ts);
+    return d.getFullYear() + '.' + snapPad(d.getMonth() + 1) + '.' + snapPad(d.getDate()) +
+      ' ' + snapPad(d.getHours()) + ':' + snapPad(d.getMinutes());
+  }
+
+  function snapFileStamp(ts) {
+    var d = new Date(ts);
+    return d.getFullYear() + snapPad(d.getMonth() + 1) + snapPad(d.getDate()) + '-' + snapPad(d.getHours()) + snapPad(d.getMinutes());
+  }
+
+  /* Square-cornered Koko badge, the same tiger as the hero. */
+  function snapKokoBadge() {
+    var svg = document.createElementNS('http://www.w3.org/2000/svg', 'svg');
+    svg.setAttribute('viewBox', '0 0 220 220');
+    svg.setAttribute('aria-hidden', 'true');
+    var use = document.createElementNS('http://www.w3.org/2000/svg', 'use');
+    use.setAttribute('href', '#koko');
+    svg.appendChild(use);
+    return el('span', { class: 'polaroid-koko' }, [svg]);
+  }
+
+  /* Phone photo → canvas at max 720px on the long side → JPEG data URL. */
+  function snapCompress(file, done) {
+    if (!window.FileReader || !window.Image) { done(null); return; }
+    var reader = new FileReader();
+    reader.onload = function () {
+      var img = new window.Image();
+      img.onload = function () {
+        var w = img.naturalWidth || img.width;
+        var h = img.naturalHeight || img.height;
+        if (!w || !h) { done(null); return; }
+        var scale = Math.min(1, SNAP_SIDE / Math.max(w, h));
+        var cw = Math.max(1, Math.round(w * scale));
+        var ch = Math.max(1, Math.round(h * scale));
+        var canvas = document.createElement('canvas');
+        canvas.width = cw;
+        canvas.height = ch;
+        var ctx = canvas.getContext ? canvas.getContext('2d') : null;
+        if (!ctx) { done(null); return; }
+        ctx.fillStyle = '#ffffff';
+        ctx.fillRect(0, 0, cw, ch);
+        ctx.drawImage(img, 0, 0, cw, ch);
+        var data = null;
+        try { data = canvas.toDataURL('image/jpeg', SNAP_QUALITY); } catch (e) { data = null; }
+        done(data && data.indexOf('data:image') === 0 ? data : null);
+      };
+      img.onerror = function () { done(null); };
+      img.src = reader.result;
+    };
+    reader.onerror = function () { done(null); };
+    reader.readAsDataURL(file);
+  }
+
+  function renderSnap() {
+    var grid = $('#snapGrid');
+    if (!grid) return;
+    var count = $('#snapCount');
+    var empty = $('#snapEmpty');
+    clear(grid);
+    if (count) count.textContent = snapPhotos.length ? snapPhotos.length + ' of ' + SNAP_MAX + ' photos' : '';
+    if (empty) empty.hidden = snapPhotos.length > 0;
+
+    snapPhotos.forEach(function (photo) {
+      var fig = el('figure', { class: 'polaroid' });
+      var frame = el('div', { class: 'polaroid-photo' });
+      frame.appendChild(el('img', {
+        src: photo.data,
+        alt: 'Travel snap from ' + snapStamp(photo.ts),
+        decoding: 'async'
+      }));
+      fig.appendChild(frame);
+
+      var cap = el('figcaption', { class: 'polaroid-cap' });
+      var meta = el('div', { class: 'polaroid-meta' });
+      meta.appendChild(el('span', { class: 'polaroid-date', text: snapStamp(photo.ts) }));
+      meta.appendChild(snapKokoBadge());
+      cap.appendChild(meta);
+
+      var note = el('input', {
+        class: 'polaroid-note',
+        type: 'text',
+        maxlength: '60',
+        placeholder: 'One-line note',
+        'aria-label': 'Note for this polaroid'
+      });
+      note.value = photo.note || '';
+      var noteTimer = null;
+      note.addEventListener('input', function () {
+        photo.note = note.value;
+        window.clearTimeout(noteTimer);
+        noteTimer = window.setTimeout(function () { snapWrite(snapPhotos); }, 500);
+      });
+      cap.appendChild(note);
+
+      var actions = el('div', { class: 'polaroid-actions' });
+      actions.appendChild(el('a', {
+        class: 'snap-btn',
+        href: photo.data,
+        download: 'k-pass-snap-' + snapFileStamp(photo.ts) + '.jpg',
+        text: 'Save'
+      }));
+      actions.appendChild(el('button', {
+        class: 'snap-btn snap-btn-danger',
+        type: 'button',
+        text: 'Delete',
+        onclick: function () { deleteSnap(photo.id); }
+      }));
+      cap.appendChild(actions);
+      fig.appendChild(cap);
+      grid.appendChild(fig);
+    });
+  }
+
+  function addSnap(dataUrl) {
+    var item = {
+      id: 'p' + Date.now() + '-' + Math.floor(Math.random() * 1000),
+      ts: Date.now(),
+      data: dataUrl,
+      note: ''
+    };
+    var candidate = [item].concat(snapPhotos);
+    if (candidate.length > SNAP_MAX) candidate = candidate.slice(0, SNAP_MAX);
+    var stored = snapStore(candidate);
+    if (!stored) {
+      toast('Storage is full — delete a polaroid and try again.');
+      return;
+    }
+    var dropped = stored.length < candidate.length;
+    snapPhotos = stored;
+    renderSnap();
+    toast(dropped ? 'Saved — the oldest polaroid was removed to make room.' : 'Polaroid saved');
+  }
+
+  function deleteSnap(id) {
+    var next = snapPhotos.filter(function (p) { return p.id !== id; });
+    snapPhotos = next;
+    snapWrite(next);
+    renderSnap();
+    toast('Polaroid deleted');
+  }
+
+  function initSnap() {
+    var grid = $('#snapGrid');
+    if (!grid) return;
+    snapPhotos = loadSnap();
+    renderSnap();
+
+    var addBtn = $('#snapAddBtn');
+    var file = $('#snapFile');
+    if (!addBtn || !file) return;
+    addBtn.addEventListener('click', function () {
+      file.value = ''; /* so the same photo can be added twice */
+      file.click();
+    });
+    file.addEventListener('change', function () {
+      var picked = file.files && file.files[0];
+      if (!picked) return;
+      if (picked.type && picked.type.indexOf('image/') !== 0) {
+        toast('That file is not a photo.');
+        return;
+      }
+      snapCompress(picked, function (dataUrl) {
+        if (!dataUrl) {
+          toast('Could not read that photo. Try another one.');
+          return;
+        }
+        addSnap(dataUrl);
+      });
+    });
   }
 
   /* ========================================================================
@@ -2539,6 +3069,7 @@
     initApps();
     initChecklist();
     initAirport();
+    initSnap();
     initNearby();
     initOverlay();
     initMapLinks();
