@@ -2178,6 +2178,524 @@
     return el('span', { class: 'polaroid-koko' }, [svg]);
   }
 
+  /* ---- v1.1.14 — “📤 Share” Polaroid quiz card (📍 Where / ❓ What) ----
+   * A 1080×1320 white polaroid is drawn on a canvas (photo, big localized
+   * headline, date stamp, memo or comment prompt, Koko badge + footer), turned
+   * into k-freepass-guess-where.jpg and handed to the native share sheet with
+   * the quiz caption. A tiny 2-pill toggle picks the question: 「📍 Where?」
+   * (default) or 「❓ What?」. Where file sharing is unavailable (desktop /
+   * WebView) the image is downloaded and the caption copied instead.
+   * Nothing is uploaded: the share sheet and clipboard are the only exits. */
+  var SNAP_SHARE_URL = 'https://elfer771121-afk.github.io/kpass-korea/';
+  var SNAP_SHARE_BRAND = 'K-FreePass · elfer771121-afk.github.io/kpass-korea';
+  var SNAP_SHARE_FILE = 'k-freepass-guess-where.jpg';
+  var SNAP_SHARE_FONT = '-apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", "Apple SD Gothic Neo", "Noto Sans KR", "Noto Sans CJK KR", "Hiragino Sans", "PingFang SC", "Microsoft YaHei", Arial, "Liberation Sans", sans-serif';
+  var SNAP_SHARE_TEXT = {
+    en: {
+      where: {
+        headline: '📍 Guess where in Korea?!',
+        prompt: 'Drop your guess in the comments! 👇',
+        title: 'Guess where in Korea?!',
+        caption: '📍 Guess where in Korea?! Drop your answer below 👇 #KoreaTravel #KFreePass ' + SNAP_SHARE_URL
+      },
+      what: {
+        headline: '❓ Guess what this is in Korea?!',
+        prompt: 'Drop your guess in the comments! 👇',
+        title: 'Guess what this is in Korea?!',
+        caption: '❓ Guess what this is in Korea?! Drop your answer below 👇 #KoreaTravel #KFreePass ' + SNAP_SHARE_URL
+      },
+      downloaded: 'Polaroid image downloaded — caption copied. Post it and see who can guess! 📤',
+      downloadedNoCopy: 'Polaroid image downloaded as k-freepass-guess-where.jpg — attach it to your post!',
+      failed: 'Could not create the share image. Try again in a moment.'
+    },
+    ko: {
+      where: {
+        headline: '📍 여기 한국의 어디일까요?',
+        prompt: '이게 어디일지 댓글로 맞혀보세요! 👇',
+        title: '여기 한국의 어디일까요?',
+        caption: '📍 여기 한국의 어디일까요? 댓글로 정답을 남겨주세요 👇 #한국여행 #KFreePass ' + SNAP_SHARE_URL
+      },
+      what: {
+        headline: '❓ 한국의 이게 무엇일까요?',
+        prompt: '이게 무엇일지 댓글로 맞혀보세요! 👇',
+        title: '한국의 이게 무엇일까요?',
+        caption: '❓ 한국의 이게 무엇일까요? 댓글로 정답을 남겨주세요 👇 #한국여행 #KFreePass ' + SNAP_SHARE_URL
+      },
+      downloaded: '폴라로이드 이미지를 내려받았어요 — 캡션도 복사했어요. 올려서 친구들에게 퀴즈를 내보세요! 📤',
+      downloadedNoCopy: '폴라로이드 이미지를 내려받았어요(k-freepass-guess-where.jpg) — 게시물에 첨부해 보세요!',
+      failed: '공유 이미지를 만들지 못했어요. 잠시 후 다시 시도해 주세요.'
+    },
+    ja: {
+      where: {
+        headline: '📍 ここ韓国のどこでしょう？',
+        prompt: 'コメントで場所を当ててみてね！ 👇',
+        title: 'ここ韓国のどこでしょう？',
+        caption: '📍 ここ韓国のどこでしょう？ コメントで予想を書いてね 👇 #韓国旅行 #KFreePass ' + SNAP_SHARE_URL
+      },
+      what: {
+        headline: '❓ これ韓国の何でしょう？',
+        prompt: 'コメントで正体を当ててみてね！ 👇',
+        title: 'これ韓国の何でしょう？',
+        caption: '❓ これ韓国の何でしょう？ コメントで予想を書いてね 👇 #韓国旅行 #KFreePass ' + SNAP_SHARE_URL
+      },
+      downloaded: 'ポラロイド画像を保存しました — キャプションもコピーしました。投稿して友だちに出題しよう！ 📤',
+      downloadedNoCopy: 'ポラロイド画像を保存しました（k-freepass-guess-where.jpg）— 投稿に添付してね！',
+      failed: '共有画像を作れませんでした。少し時間をおいてもう一度お試しください。'
+    },
+    zh: {
+      where: {
+        headline: '📍 猜猜这是韩国哪里？',
+        prompt: '在评论区写下你猜的地方吧！ 👇',
+        title: '猜猜这是韩国哪里？',
+        caption: '📍 猜猜这是韩国哪里？ 在评论区留下你的答案吧 👇 #韩国旅行 #KFreePass ' + SNAP_SHARE_URL
+      },
+      what: {
+        headline: '❓ 猜猜这是韩国什么？',
+        prompt: '在评论区写下你猜的东西吧！ 👇',
+        title: '猜猜这是韩国什么？',
+        caption: '❓ 猜猜这是韩国什么？ 在评论区留下你的答案吧 👇 #韩国旅行 #KFreePass ' + SNAP_SHARE_URL
+      },
+      downloaded: '拍立得图片已下载 — 文案也已复制。发出去让大家猜猜看吧！ 📤',
+      downloadedNoCopy: '拍立得图片已下载（k-freepass-guess-where.jpg）— 把它附在你的帖子里吧！',
+      failed: '无法生成分享图片，请稍后再试。'
+    }
+  };
+
+  /* mode: 'where' (default) or 'what'; returns the headline/prompt/title/caption + toasts. */
+  function snapShareStrings(mode) {
+    var lang = (window.KPassI18n && window.KPassI18n.lang) || 'en';
+    var pack = SNAP_SHARE_TEXT[lang] || SNAP_SHARE_TEXT.en;
+    var m = (mode === 'what' ? pack.what : pack.where) || pack.where;
+    return {
+      headline: m.headline,
+      prompt: m.prompt,
+      title: m.title,
+      caption: m.caption,
+      downloaded: pack.downloaded,
+      downloadedNoCopy: pack.downloadedNoCopy,
+      failed: pack.failed
+    };
+  }
+
+  /* 2026.12.16 — YYYY.MM.DD for the shared polaroid's date stamp. */
+  function snapDateStamp(ts) {
+    var d = new Date(ts);
+    return d.getFullYear() + '.' + snapPad(d.getMonth() + 1) + '.' + snapPad(d.getDate());
+  }
+
+  function snapRoundRect(ctx, x, y, w, h, r) {
+    r = Math.min(r, w / 2, h / 2);
+    ctx.beginPath();
+    ctx.moveTo(x + r, y);
+    ctx.arcTo(x + w, y, x + w, y + h, r);
+    ctx.arcTo(x + w, y + h, x, y + h, r);
+    ctx.arcTo(x, y + h, x, y, r);
+    ctx.arcTo(x, y, x + w, y, r);
+    ctx.closePath();
+  }
+
+  /* Word-wrap a line into at most maxLines lines, breaking very long tokens by character. */
+  function snapWrapLines(ctx, text, maxWidth, maxLines) {
+    var raw = String(text || '').replace(/\s+/g, ' ').trim();
+    if (!raw) return [];
+    var lines = [];
+    var cur = '';
+    var pushWord = function (word) {
+      if (cur && ctx.measureText(cur + ' ' + word).width > maxWidth) { lines.push(cur); cur = word; }
+      else cur = cur ? cur + ' ' + word : word;
+    };
+    raw.split(' ').forEach(function (word) {
+      if (ctx.measureText(word).width <= maxWidth) { pushWord(word); return; }
+      var part = '';
+      for (var i = 0; i < word.length; i++) {
+        var ch = word.charAt(i);
+        if (part && ctx.measureText(part + ch).width > maxWidth) {
+          if (cur) { lines.push(cur); cur = ''; }
+          lines.push(part);
+          part = ch;
+        } else {
+          part += ch;
+        }
+      }
+      if (part) pushWord(part);
+    });
+    if (cur) lines.push(cur);
+    if (lines.length > maxLines) {
+      lines = lines.slice(0, maxLines);
+      var last = lines[maxLines - 1];
+      while (last.length > 1 && ctx.measureText(last + '…').width > maxWidth) last = last.slice(0, -1);
+      lines[maxLines - 1] = last + '…';
+    }
+    return lines;
+  }
+
+  /* The Koko mascot sprite as a standalone SVG image (gradients kept, CSS animation dropped). */
+  function snapKokoShareImage(done) {
+    try {
+      var sym = document.getElementById('koko');
+      if (!sym || !window.Image) { done(null); return; }
+      var defs = '';
+      ['kokoFur', 'kokoCap'].forEach(function (id) {
+        var g = document.getElementById(id);
+        if (g && g.outerHTML) defs += g.outerHTML;
+      });
+      var body = sym.innerHTML.replace(/<style[\s\S]*?<\/style>/g, '');
+      var svg = '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 220 220"><defs>' + defs + '</defs>' + body + '</svg>';
+      var img = new window.Image();
+      img.onload = function () { done(img); };
+      img.onerror = function () { done(null); };
+      img.src = 'data:image/svg+xml;charset=utf-8,' + encodeURIComponent(svg);
+    } catch (e) { done(null); }
+  }
+
+  /* Draw the 1080×1320 quiz polaroid for one saved photo. mode: 'where' | 'what'. */
+  function snapBuildShareCanvas(photo, mode, done) {
+    var T = snapShareStrings(mode);
+    snapKokoShareImage(function (koko) {
+      var img = new window.Image();
+      img.onerror = function () { done(null); };
+      img.onload = function () {
+        try {
+          var W = 1080, H = 1320;
+          var canvas = document.createElement('canvas');
+          canvas.width = W;
+          canvas.height = H;
+          var ctx = canvas.getContext ? canvas.getContext('2d') : null;
+          if (!ctx) { done(null); return; }
+          var FONT = SNAP_SHARE_FONT;
+          var maxW = W - 112;
+
+          /* white polaroid paper */
+          ctx.fillStyle = '#FFFFFF';
+          ctx.fillRect(0, 0, W, H);
+
+          /* photo frame: 968×700 with soft rounded corners and a gentle shadow */
+          var PX = 56, PY = 56, PW = 968, PH = 700, PR = 26;
+          ctx.save();
+          ctx.shadowColor = 'rgba(20, 24, 33, 0.16)';
+          ctx.shadowBlur = 26;
+          ctx.shadowOffsetY = 10;
+          ctx.fillStyle = '#FFFFFF';
+          snapRoundRect(ctx, PX, PY, PW, PH, PR);
+          ctx.fill();
+          ctx.restore();
+
+          var iw = img.naturalWidth || img.width;
+          var ih = img.naturalHeight || img.height;
+          if (iw && ih) {
+            var frameRatio = PW / PH;
+            var srcRatio = iw / ih;
+            var sw, sh, sx, sy;
+            if (srcRatio > frameRatio) { sh = ih; sw = ih * frameRatio; sx = (iw - sw) / 2; sy = 0; }
+            else { sw = iw; sh = iw / frameRatio; sx = 0; sy = (ih - sh) / 2; }
+            ctx.save();
+            snapRoundRect(ctx, PX, PY, PW, PH, PR);
+            ctx.clip();
+            ctx.fillStyle = '#F2F0EA';
+            ctx.fillRect(PX, PY, PW, PH);
+            ctx.drawImage(img, sx, sy, sw, sh, PX, PY, PW, PH);
+            ctx.restore();
+          }
+          ctx.save();
+          snapRoundRect(ctx, PX, PY, PW, PH, PR);
+          ctx.strokeStyle = 'rgba(20, 24, 33, 0.08)';
+          ctx.lineWidth = 2;
+          ctx.stroke();
+          ctx.restore();
+
+          ctx.textAlign = 'center';
+          ctx.textBaseline = 'alphabetic';
+
+          /* big bold headline in the active UI language (shrunk to fit one line).
+             ❓ gets VS16 so canvas picks the colour emoji font, like 📍 does. */
+          var headText = String(T.headline).replace(/\u2753(?!\uFE0F)/g, '\u2753\uFE0F');
+          var hSize = 76;
+          do {
+            ctx.font = '800 ' + hSize + 'px ' + FONT;
+            if (ctx.measureText(headText).width <= maxW) break;
+            hSize -= 2;
+          } while (hSize > 40);
+          ctx.fillStyle = '#141821';
+          ctx.fillText(headText, W / 2, 862);
+
+          /* date stamp YYYY.MM.DD */
+          ctx.font = '700 30px ' + FONT;
+          ctx.fillStyle = '#7C8494';
+          try { ctx.letterSpacing = '3px'; } catch (e) { /* older browsers */ }
+          ctx.fillText(snapDateStamp(photo.ts), W / 2, 926);
+          try { ctx.letterSpacing = '0px'; } catch (e) { /* ignore */ }
+
+          /* memo, or the comment-game prompt when the note is empty */
+          var note = String(photo.note || '').replace(/\s+/g, ' ').trim();
+          if (note) {
+            ctx.font = '700 42px ' + FONT;
+            ctx.fillStyle = '#1E2534';
+            var lines = snapWrapLines(ctx, note, maxW, 2);
+            for (var li = 0; li < lines.length; li++) {
+              ctx.fillText(lines[li], W / 2, 1004 + li * 56);
+            }
+          } else {
+            ctx.font = '800 40px ' + FONT;
+            var pw = Math.min(maxW - 48, ctx.measureText(T.prompt).width);
+            var pillW = pw + 64;
+            var pillX = (W - pillW) / 2;
+            var pillY = 966;
+            ctx.fillStyle = '#EEF2FF';
+            snapRoundRect(ctx, pillX, pillY, pillW, 76, 38);
+            ctx.fill();
+            ctx.save();
+            ctx.strokeStyle = 'rgba(31, 69, 214, 0.22)';
+            ctx.lineWidth = 2;
+            snapRoundRect(ctx, pillX, pillY, pillW, 76, 38);
+            ctx.stroke();
+            ctx.restore();
+            ctx.fillStyle = '#1F45D6';
+            ctx.fillText(T.prompt, W / 2, pillY + 51, pw);
+          }
+
+          /* subtle divider + Koko badge and footer */
+          ctx.strokeStyle = '#ECE8DC';
+          ctx.lineWidth = 2;
+          ctx.beginPath();
+          ctx.moveTo(56, 1168);
+          ctx.lineTo(W - 56, 1168);
+          ctx.stroke();
+
+          var fSize = 25;
+          ctx.font = '600 ' + fSize + 'px ' + FONT;
+          var tw = ctx.measureText(SNAP_SHARE_BRAND).width;
+          var badge = 52;
+          var gap = 14;
+          if (tw + badge + gap > maxW) {
+            fSize = 21;
+            ctx.font = '600 ' + fSize + 'px ' + FONT;
+            tw = ctx.measureText(SNAP_SHARE_BRAND).width;
+          }
+          var total = badge + gap + tw;
+          var startX = (W - total) / 2;
+          var cy = 1246;
+          var cx = startX + badge / 2;
+          ctx.fillStyle = '#F4EFE3';
+          ctx.beginPath();
+          ctx.arc(cx, cy, badge / 2, 0, Math.PI * 2);
+          ctx.fill();
+          if (koko) {
+            ctx.save();
+            ctx.beginPath();
+            ctx.arc(cx, cy, badge / 2, 0, Math.PI * 2);
+            ctx.clip();
+            ctx.drawImage(koko, cx - 24, cy - 24, 48, 48);
+            ctx.restore();
+          } else {
+            ctx.font = '26px ' + FONT;
+            ctx.textAlign = 'center';
+            ctx.fillStyle = '#1F45D6';
+            ctx.fillText('K', cx, cy + 9);
+          }
+          ctx.textAlign = 'left';
+          ctx.textBaseline = 'middle';
+          ctx.font = '600 ' + fSize + 'px ' + FONT;
+          ctx.fillStyle = '#7A8190';
+          ctx.fillText(SNAP_SHARE_BRAND, startX + badge + gap, cy + 1);
+          ctx.textAlign = 'center';
+          ctx.textBaseline = 'alphabetic';
+
+          done(canvas);
+        } catch (e) { done(null); }
+      };
+      img.src = photo.data;
+    });
+  }
+
+  function snapDataUrlToBlob(dataUrl) {
+    try {
+      var parts = String(dataUrl).split(',');
+      var bin = window.atob(parts[1] || '');
+      var bytes = new Uint8Array(bin.length);
+      for (var i = 0; i < bin.length; i++) bytes[i] = bin.charCodeAt(i);
+      return new Blob([bytes], { type: 'image/jpeg' });
+    } catch (e) { return null; }
+  }
+
+  function snapCopyCaption(text, done) {
+    if (navigator.clipboard && navigator.clipboard.writeText) {
+      navigator.clipboard.writeText(text).then(function () { done(true); }, function () {
+        done(legacyCopy(text));
+      });
+    } else {
+      done(legacyCopy(text));
+    }
+  }
+
+  /* Desktop / WebView fallback: download the JPEG and copy the caption. */
+  function snapShareDownload(blob, T) {
+    var url = null;
+    try {
+      url = URL.createObjectURL(blob);
+      var a = el('a', { href: url, download: SNAP_SHARE_FILE });
+      a.style.display = 'none';
+      document.body.appendChild(a);
+      a.click();
+      document.body.removeChild(a);
+    } catch (e) { /* ignore — the toast below still tells the visitor */ }
+    window.setTimeout(function () {
+      if (url) { try { URL.revokeObjectURL(url); } catch (e) { /* ignore */ } }
+    }, 5000);
+    snapCopyCaption(T.caption, function (copied) {
+      toast(copied ? T.downloaded : T.downloadedNoCopy);
+    });
+  }
+
+  /* ---- Share dialog: 📍 Where / ❓ What toggle + live preview ---- */
+  var snapShareBusy = false;
+  var snapSharePhoto = null;
+  var snapShareMode = 'where';
+  var snapShareCanvas = null;
+  var snapShareCanvasMode = '';
+  var snapShareSeq = 0;
+
+  function snapShareEls() {
+    return {
+      overlay: $('#snapShare'),
+      preview: $('#snapSharePreview'),
+      where: $('#snapModeWhere'),
+      what: $('#snapModeWhat'),
+      go: $('#snapShareGo'),
+      cancel: $('#snapShareCancel')
+    };
+  }
+
+  function snapRenderSharePreview() {
+    var parts = snapShareEls();
+    var photo = snapSharePhoto;
+    if (!photo || !parts.overlay || parts.overlay.hidden) return;
+    var mode = snapShareMode;
+    var seq = ++snapShareSeq;
+    snapShareCanvas = null;
+    snapShareCanvasMode = '';
+    if (parts.preview) {
+      parts.preview.dataset.mode = mode;
+      parts.preview.dataset.ready = '0';
+    }
+    snapBuildShareCanvas(photo, mode, function (canvas) {
+      if (seq !== snapShareSeq || !snapSharePhoto) return;
+      if (!canvas) {
+        toast(snapShareStrings(mode).failed);
+        return;
+      }
+      snapShareCanvas = canvas;
+      snapShareCanvasMode = mode;
+      var preview = snapShareEls().preview;
+      var pctx = preview && preview.getContext ? preview.getContext('2d') : null;
+      if (preview && pctx) {
+        preview.width = canvas.width;
+        preview.height = canvas.height;
+        pctx.drawImage(canvas, 0, 0);
+        preview.dataset.mode = mode;
+        preview.dataset.ready = '1';
+      }
+    });
+  }
+
+  function snapShareSetMode(mode) {
+    snapShareMode = mode === 'what' ? 'what' : 'where';
+    var parts = snapShareEls();
+    if (parts.where) {
+      parts.where.classList.toggle('is-active', snapShareMode === 'where');
+      parts.where.setAttribute('aria-pressed', snapShareMode === 'where' ? 'true' : 'false');
+    }
+    if (parts.what) {
+      parts.what.classList.toggle('is-active', snapShareMode === 'what');
+      parts.what.setAttribute('aria-pressed', snapShareMode === 'what' ? 'true' : 'false');
+    }
+    snapRenderSharePreview();
+  }
+
+  function snapShareOpen(photo) {
+    var parts = snapShareEls();
+    if (!parts.overlay) return;
+    snapSharePhoto = photo;
+    snapShareCanvas = null;
+    snapShareCanvasMode = '';
+    snapShareMode = 'where';
+    parts.overlay.hidden = false;
+    parts.overlay.classList.add('is-open');
+    document.body.classList.add('snap-share-open');
+    snapShareSetMode('where');
+    if (parts.go) {
+      try { parts.go.focus(); } catch (e) { /* ignore */ }
+    }
+  }
+
+  function snapShareClose() {
+    var parts = snapShareEls();
+    snapShareSeq++;
+    snapSharePhoto = null;
+    snapShareCanvas = null;
+    snapShareCanvasMode = '';
+    if (parts.overlay) {
+      parts.overlay.classList.remove('is-open');
+      parts.overlay.hidden = true;
+    }
+    document.body.classList.remove('snap-share-open');
+  }
+
+  function snapShareGo() {
+    var photo = snapSharePhoto;
+    if (!photo || snapShareBusy) return;
+    var mode = snapShareMode;
+    var T = snapShareStrings(mode);
+    snapShareBusy = true;
+    var proceed = function (canvas) {
+      if (!canvas) {
+        snapShareBusy = false;
+        toast(T.failed);
+        return;
+      }
+      var finish = function (blob) {
+        snapShareBusy = false;
+        if (!blob) { toast(T.failed); return; }
+        var file = null;
+        try {
+          if (typeof window.File === 'function') {
+            file = new window.File([blob], SNAP_SHARE_FILE, { type: 'image/jpeg' });
+          }
+        } catch (e) { file = null; }
+        var canShare = false;
+        if (file && navigator.share && navigator.canShare) {
+          try { canShare = navigator.canShare({ files: [file] }); } catch (e) { canShare = false; }
+        }
+        if (canShare) {
+          navigator.share({ files: [file], title: T.title, text: T.caption }).then(function () {
+            snapShareClose();
+          }).catch(function (err) {
+            if (err && err.name === 'AbortError') return; /* the visitor closed the share sheet */
+            snapShareClose();
+            snapShareDownload(blob, T);
+          });
+        } else {
+          snapShareClose();
+          snapShareDownload(blob, T);
+        }
+      };
+      try {
+        if (canvas.toBlob) {
+          canvas.toBlob(function (blob) { finish(blob); }, 'image/jpeg', 0.92);
+        } else {
+          finish(snapDataUrlToBlob(canvas.toDataURL('image/jpeg', 0.92)));
+        }
+      } catch (e) { finish(null); }
+    };
+    if (snapShareCanvas && snapShareCanvasMode === mode) {
+      proceed(snapShareCanvas);
+    } else {
+      snapBuildShareCanvas(photo, mode, function (canvas) {
+        if (canvas) { snapShareCanvas = canvas; snapShareCanvasMode = mode; }
+        proceed(canvas);
+      });
+    }
+  }
+
   /* Phone photo → canvas at max 720px on the long side → JPEG data URL. */
   function snapCompress(file, done) {
     if (!window.FileReader || !window.Image) { done(null); return; }
@@ -2259,6 +2777,12 @@
       cap.appendChild(note);
 
       var actions = el('div', { class: 'polaroid-actions' });
+      actions.appendChild(el('button', {
+        class: 'snap-btn snap-btn-share',
+        type: 'button',
+        text: '📤 Share',
+        onclick: function () { snapShareOpen(photo); }
+      }));
       actions.appendChild(el('a', {
         class: 'snap-btn',
         href: photo.data,
@@ -2379,9 +2903,31 @@
     }
     document.addEventListener('keydown', function (event) {
       if (event.key === 'Escape' && snapStream) snapCamStop();
+      if (event.key === 'Escape' && snapSharePhoto) snapShareClose();
     });
     /* Leaving the page must not leave the camera light on. */
     window.addEventListener('pagehide', snapCamStop);
+    window.addEventListener('pagehide', snapShareClose);
+
+    /* v1.1.14 — share dialog: 📍 Where / ❓ What pills, preview and Share. */
+    var shareOverlay = $('#snapShare');
+    if (shareOverlay) {
+      shareOverlay.addEventListener('click', function (event) {
+        if (event.target === shareOverlay) snapShareClose();
+      });
+      var modeWhere = $('#snapModeWhere');
+      var modeWhat = $('#snapModeWhat');
+      var shareGo = $('#snapShareGo');
+      var shareCancel = $('#snapShareCancel');
+      if (modeWhere) modeWhere.addEventListener('click', function () { snapShareSetMode('where'); });
+      if (modeWhat) modeWhat.addEventListener('click', function () { snapShareSetMode('what'); });
+      if (shareGo) shareGo.addEventListener('click', snapShareGo);
+      if (shareCancel) shareCancel.addEventListener('click', snapShareClose);
+    }
+    /* Switching the UI language while the dialog is open redraws its preview. */
+    document.addEventListener('kpass:langchange', function () {
+      if (snapSharePhoto) snapRenderSharePreview();
+    });
   }
 
   /* ---- Live camera viewfinder (optional — the file input is the fallback) ---- */

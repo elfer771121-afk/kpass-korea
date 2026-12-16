@@ -851,6 +851,22 @@
           <p class="micro-note">The camera feed stays on this device and is never recorded or uploaded.</p>
         </div>
       </div>
+
+      <!-- v1.1.14 — Polaroid quiz share: pick 📍 Where or ❓ What, see the card, share. -->
+      <div class="snap-share" id="snapShare" role="dialog" aria-modal="true" aria-labelledby="snapShareTitle" hidden>
+        <div class="snap-share-dialog">
+          <p class="snap-share-title" id="snapShareTitle"><span aria-hidden="true">📤</span> <span>Share this polaroid</span></p>
+          <div class="snap-share-modes" role="group" aria-label="Quiz question">
+            <button class="snap-mode is-active" type="button" id="snapModeWhere" data-mode="where" aria-pressed="true">📍 Where</button>
+            <button class="snap-mode" type="button" id="snapModeWhat" data-mode="what" aria-pressed="false">❓ What</button>
+          </div>
+          <canvas class="snap-share-preview" id="snapSharePreview" width="1080" height="1320" aria-label="Polaroid preview"></canvas>
+          <div class="snap-share-actions">
+            <button class="btn-text" type="button" id="snapShareCancel">Cancel</button>
+            <button class="btn btn-primary" type="button" id="snapShareGo"><span aria-hidden="true">📤</span> <span>Share</span></button>
+          </div>
+        </div>
+      </div>
     </section>
 
   </main>
