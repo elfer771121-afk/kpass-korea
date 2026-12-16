@@ -4,6 +4,8 @@ A free, installable, **offline-first Progressive Web App** for foreigners visiti
 
 **UI languages: English (default) · 한국어 · 日本語 · 中文** — the switcher sits in the header (globe icon), the choice is remembered on the device, and the Korean sentence shown to a driver or member of staff always stays Korean.
 
+**Live site:** <https://elfer771121-afk.github.io/kpass-korea/> · **Repo:** <https://github.com/elfer771121-afk/kpass-korea> · **Feedback:** the 💬 button in the footer opens a prefilled GitHub issue (no account, no personal details).
+
 | Mobile — Action Cards | Mobile — Korean card | Mobile — Nearby Essentials (GPS) | Desktop |
 | --- | --- | --- | --- |
 | ![Mobile cards](docs/preview-mobile-cards.png) | ![Korean action card](docs/preview-mobile-card.png) | ![Nearby essentials](docs/preview-mobile-nearby.png) | ![Desktop](docs/preview-desktop-cards.png) |
@@ -17,13 +19,15 @@ A free, installable, **offline-first Progressive Web App** for foreigners visiti
 ## What's inside
 
 ### 1. Korean Action Cards
-- **6 presets**: Taxi (`기사님`), Restaurant (`식당`), Delivery (`배달`), Tax-Free & Shopping (`결제·면세`), Pharmacy & Emergency (`약국·비상` — with a Pharmacy / Emergency mode switch and a one-tap `tel:119` call button), and Hospital & Clinic (`병원`).
+- **8 presets** in two rows: Taxi (`기사님`), Restaurant (`식당`), Delivery (`배달`), Tax-Free & Shopping (`결제·면세`), Pharmacy & Emergency (`약국·비상` — with a Pharmacy / Emergency mode switch and a one-tap `tel:119` call button), Hospital & Clinic (`병원`), Restroom (`화장실`) and Walking (`걸어가기` — ask how far it is and get walking directions).
+- **🎤 Voice input** — the mic button beside the place field dictates in English with the browser's own speech recognition (`SpeechRecognition` / `webkitSpeechRecognition`) and fills the field, so you never have to type on a busy street. Nothing is recorded or uploaded; on a browser without it the button stays out of the way.
 - **English → Korean live lookup** using a built-in offline dictionary (no paid API): stations, areas, airports, landmarks, popular hotels, dishes/drinks, shopping items, symptoms and emergency phrases + quick-pick chips.
   - e.g. `Myeongdong Station Exit 6` → `명동역 6번 출구` · `Hongdae` → `홍대입구` · `Incheon Airport T1/T2` → `인천공항 1·2터미널` · `Gyeongbokgung` → `경복궁` · `Kimchi Jjigae` → `김치찌개` · `Olive Young` → `올리브영`
 - **Bilingual display** — the card shows the Korean sentence *and* an `English → Korean` pair such as **`명동역 6번 출구 (Myeongdong Station Exit 6)`** with a romanization hint.
 - **Quick modifier pills**: No pork, Not spicy, Foreign card, Leave at lobby, Tax refund, allergy notes, receipt, trunk, English-speaking doctor, and more.
 - **Learning controls** — **🔊 Listen · 1.0×** and **🐢 Study slow · 0.7×** via `window.speechSynthesis` (`ko-KR`, with a clean notice if the device has no Korean TTS voice) + a **Pronunciation hint** (romanization, including an approximate transliteration for Korean typed by hand).
 - **📋 Copy Korean**, **⛶ Show fullscreen** (keeps the screen awake, shows the giant Korean sentence to a driver or staff, with Listen / Study slow / Copy inside).
+- **Koko intro** — first visit opens with a 2.3-second Koko splash (tap anywhere to skip); the hero intro block can be collapsed with **▲ Hide intro** and the choice is remembered.
 - Everything works offline — no network call is made while you type.
 
 ### 2. Essential Korea Apps — Feasibility Badges (checked December 2026)
@@ -312,7 +316,7 @@ Example reply for a request that isn’t possible at $0:
 
 Verified in headless Chromium (Playwright) — **179 automated checks, 0 failures**, covering:
 
-- all 6 action-card presets, modifiers, suggestion chips, bilingual pairs and the expanded dictionary (stations, airports, hotels, dishes, items);
+- all action-card presets (6 at the time of that run; 8 now, Restroom & Walking added), modifiers, suggestion chips, bilingual pairs and the expanded dictionary (stations, airports, hotels, dishes, items);
 - Listen (1.0×) / Study slow (0.7×) speech calls, the no-Korean-voice notice, and the romanization fallback for typed Korean;
 - clipboard copy, fullscreen overlay (open / close / pair / speech);
 - app directory (8 apps, filters, details, link `rel`/`target`), checklist persistence across reloads + reset;
