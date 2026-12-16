@@ -194,6 +194,7 @@ window.KPASS_I18N_DICT.ko = {
   "Essentials": "필수",
   "Excuse me, where is the restroom?": "실례지만 화장실이 어디예요?",
   "Feedback & Update Requests": "피드백 & 업데이트 요청",
+  "Support K-Pass ($1)": "1달러로 K-Pass 후원하기",
   "FEEDBACK & UPDATE REQUESTS": "피드백 & 업데이트 요청",
   "Feedback category": "피드백 카테고리",
   "Fever": "열",

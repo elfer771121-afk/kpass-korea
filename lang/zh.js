@@ -194,6 +194,7 @@ window.KPASS_I18N_DICT.zh = {
   "Essentials": "必备",
   "Excuse me, where is the restroom?": "不好意思，洗手间在哪里？",
   "Feedback & Update Requests": "反馈 & 更新请求",
+  "Support K-Pass ($1)": "赞助 K-Pass（$1）",
   "FEEDBACK & UPDATE REQUESTS": "反馈 & 更新请求",
   "Feedback category": "反馈类别",
   "Fever": "发烧",

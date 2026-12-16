@@ -194,6 +194,7 @@ window.KPASS_I18N_DICT.ja = {
   "Essentials": "必須",
   "Excuse me, where is the restroom?": "すみません、トイレはどこですか？",
   "Feedback & Update Requests": "フィードバック & 更新リクエスト",
+  "Support K-Pass ($1)": "1ドルでK-Passを応援する",
   "FEEDBACK & UPDATE REQUESTS": "フィードバック & 更新リクエスト",
   "Feedback category": "フィードバックのカテゴリ",
   "Fever": "熱",
