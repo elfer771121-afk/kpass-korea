@@ -3,11 +3,11 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-  <title>K-Pass — Korea Travel Companion</title>
+  <title>K-FreePass — Korea Travel Companion</title>
   <meta name="description" content="A free offline companion for visitors to Korea: Korean action cards to show or play, essential Korea app guides, a 10-minute arrival checklist, airport mode, nearby essentials and a transit & tax-refund cheat sheet.">
   <meta name="theme-color" content="#1F45D6">
   <meta name="color-scheme" content="light dark">
-  <!-- Google Analytics 4 — K-Pass Web stream (GA4 property: K-Pass Korea) -->
+  <!-- Google Analytics 4 — K-FreePass Web stream (GA4 property: K-FreePass Korea) -->
   <script async src="https://www.googletagmanager.com/gtag/js?id=G-HNLZF03KKH"></script>
   <script>
     window.dataLayer = window.dataLayer || [];
@@ -18,7 +18,7 @@
   <meta name="mobile-web-app-capable" content="yes">
   <meta name="apple-mobile-web-app-capable" content="yes">
   <meta name="apple-mobile-web-app-status-bar-style" content="default">
-  <meta name="apple-mobile-web-app-title" content="K-Pass">
+  <meta name="apple-mobile-web-app-title" content="K-FreePass">
   <link rel="manifest" href="./manifest.json">
   <link rel="icon" href="./icons/favicon.svg" type="image/svg+xml">
   <link rel="icon" href="./icons/favicon-64.png" sizes="64x64" type="image/png">
@@ -49,7 +49,7 @@
   <script src="./app.js" defer></script>
 </head>
 <body>
-  <!-- Koko — the K-Pass tiger-cub mascot (inline SVG symbol, reused with <use>) -->
+  <!-- Koko — the K-FreePass tiger-cub mascot (inline SVG symbol, reused with <use>) -->
   <svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false">
     <defs>
       <linearGradient id="kokoFur" x1="0" y1="0" x2="0" y2="1">
@@ -134,7 +134,7 @@
     <svg viewBox="0 0 220 220" width="112" height="112" style="filter:drop-shadow(0 14px 28px rgba(0,0,0,0.28));animation:kokoHop 0.9s ease-in-out infinite alternate;">
       <use href="#koko"/>
     </svg>
-    <div style="font-size:32px;font-weight:900;letter-spacing:-0.02em;line-height:1;">K-Pass</div>
+    <div style="font-size:32px;font-weight:900;letter-spacing:-0.02em;line-height:1;">K-FreePass</div>
     <div style="font-size:14px;opacity:0.9;font-weight:500;">Your Korea Action Companion · with Koko</div>
     <div style="width:150px;height:4px;border-radius:999px;background:rgba(255,255,255,0.24);overflow:hidden;margin-top:4px;">
       <div style="height:100%;width:0%;background:#FFB54D;border-radius:999px;animation:kpassLoad 2.1s cubic-bezier(.22,.61,.36,1) forwards;"></div>
@@ -164,7 +164,7 @@
 
   <header class="topbar">
     <div class="topbar-inner">
-      <a class="brand" href="./?tab=cards" aria-label="K-Pass home">
+      <a class="brand" href="./?tab=cards" aria-label="K-FreePass home">
         <span class="brand-mark" aria-hidden="true">
           <svg viewBox="0 0 512 512" width="38" height="38">
             <defs>
@@ -183,7 +183,7 @@
           </svg>
         </span>
         <span class="brand-text">
-          <span class="brand-name">K-Pass</span>
+          <span class="brand-name">K-FreePass</span>
           <span class="brand-tag">Korea Travel Companion</span>
         </span>
       </a>
@@ -783,9 +783,9 @@
         <h2 class="section-title" id="feedbackTitle">Something broken, out of date, or missing?</h2>
         <p class="section-lead">Report a bug or broken link, tell us an app status changed, or request a feature. No account is needed and no personal details are asked for — submissions go through a privacy-safe link or a copyable summary.</p>
 
-        <div class="feedback-do-dont" aria-label="What K-Pass can and cannot do at $0">
+        <div class="feedback-do-dont" aria-label="What K-FreePass can and cannot do at $0">
           <div class="feedback-dd feedback-dd-can">
-            <h3><span aria-hidden="true">✅</span> What K-Pass can do at $0</h3>
+            <h3><span aria-hidden="true">✅</span> What K-FreePass can do at $0</h3>
             <ul>
               <li>Offline Korean action cards, dictionary, romanization and device Korean voice</li>
               <li>Curated app guides, checklists, NAVER Map links, fares &amp; tax-refund notes</li>
@@ -793,7 +793,7 @@
             </ul>
           </div>
           <div class="feedback-dd feedback-dd-cant">
-            <h3><span aria-hidden="true">🚫</span> What K-Pass cannot do at $0</h3>
+            <h3><span aria-hidden="true">🚫</span> What K-FreePass cannot do at $0</h3>
             <ul>
               <li><strong>Live cross-app screen overlay on iOS</strong> — iPhone does not let websites or other apps draw over other apps</li>
               <li><strong>Scraped live restaurant prices &amp; menus</strong> — no free official API, and map/delivery apps block scraping</li>
@@ -856,10 +856,28 @@
   </main>
 
   <footer class="site-footer">
-    <p class="footer-brand">K-Pass — Korea Travel Companion <span>· free · offline-ready · no account</span></p>
-    <p>Not affiliated with NAVER, Kakao Mobility, Woowa Brothers, WAD, Orange Square, KORAIL or Coupang. App status, fares, tax rules and medical cost ranges were checked in December 2026 and can change — confirm with the official source before you rely on them.</p>
-    <p>Your checklist, theme choice and last terminal choice are stored only in this browser. Location is used only when you tap “Use my location” and never leaves your device.</p>
-    <p class="footer-actions"><button class="footer-link" type="button" data-open-feedback><span aria-hidden="true">💬</span> Feedback &amp; Update Requests</button><a class="footer-link footer-support" id="supportLink" href="#" target="_blank" rel="noopener noreferrer" hidden><span aria-hidden="true">☕</span> <span>Support K-Pass ($1)</span></a></p>
+    <p class="footer-brand">K-FreePass — Korea Travel Companion <span>· free · offline-ready · no account</span></p>
+
+    <!-- Legal / privacy / disclaimer — three plain-language points, translated like the rest of the UI. -->
+    <section class="footer-legal" aria-labelledby="footerLegalTitle">
+      <h2 class="footer-legal-title" id="footerLegalTitle"><span aria-hidden="true">🛡️</span> Privacy &amp; disclaimer</h2>
+      <ul class="footer-legal-list">
+        <li>
+          <strong>Unofficial, independent guide.</strong>
+          <span>K-FreePass is a personal travel helper, not an official service. It is not affiliated with, endorsed by or operated by South Korea’s official K-Pass transit refund program, or by NAVER, Kakao Mobility, Woowa Brothers, WAD, Orange Square, KORAIL or Coupang — those app names and trademarks belong to their owners.</span>
+        </li>
+        <li>
+          <strong>Reference only — not medical or legal advice.</strong>
+          <span>Restaurant prices, medical cost ranges, pharmacy and hospital cards, fares and app statuses are estimates checked in December 2026 and can change. Ask the official source before you rely on them; in an emergency, call 119.</span>
+        </li>
+        <li>
+          <strong>Privacy &amp; cookies.</strong>
+          <span>K-FreePass uses Google Analytics 4, which sets the _ga cookie, to count visits and countries in aggregate only — no ads, no profiles. Your Snap photos, checklist, cards, theme, language and last terminal choice stay in this browser on your device and are never uploaded, and location is used only when you tap “Use my location”.</span>
+        </li>
+      </ul>
+    </section>
+
+    <p class="footer-actions"><button class="footer-link" type="button" data-open-feedback><span aria-hidden="true">💬</span> Feedback &amp; Update Requests</button><a class="footer-link footer-support" id="supportLink" href="#" target="_blank" rel="noopener noreferrer" hidden><span aria-hidden="true">☕</span> <span>Support K-FreePass ($1)</span></a></p>
   </footer>
 
   <!-- Feedback & Update Requests modal (opened from the footer or Survival tab) -->
@@ -894,7 +912,7 @@
         </div>
 
         <div class="fb-limits" aria-labelledby="fbLimitsTitle">
-          <h3 id="fbLimitsTitle">🧭 What K-Pass can &amp; cannot do at $0</h3>
+          <h3 id="fbLimitsTitle">🧭 What K-FreePass can &amp; cannot do at $0</h3>
           <p class="fb-limits-sub">Please read this first — it saves duplicate requests.</p>
           <div class="fb-limits-cols">
             <div class="fb-limit fb-limit-can">
@@ -910,7 +928,7 @@
               <ul>
                 <li><strong>Live cross-app screen overlay on iOS</strong> — iPhones do not let a website or another app draw over other apps.</li>
                 <li><strong>Live or scraped restaurant prices, menus and reviews</strong> — no free official API, and map/delivery sites block scraping.</li>
-                <li><strong>In-app booking, payment or third-party logins</strong> — K-Pass has no backend, no accounts and no budget; we link to the official app instead.</li>
+                <li><strong>In-app booking, payment or third-party logins</strong> — K-FreePass has no backend, no accounts and no budget; we link to the official app instead.</li>
               </ul>
             </div>
           </div>
@@ -923,7 +941,7 @@
         <p class="fb-send-note" id="feedbackSendNote" role="status"></p>
 
         <div class="fb-fallback" id="feedbackFallback" hidden>
-          <p class="fb-fallback-note" id="feedbackFallbackNote">Online sending isn’t set up yet (config.js → feedbackUrl). Copy your summary below and share it with us in the chat where you received K-Pass.</p>
+          <p class="fb-fallback-note" id="feedbackFallbackNote">Online sending isn’t set up yet (config.js → feedbackUrl). Copy your summary below and share it with us in the chat where you received K-FreePass.</p>
           <label class="fb-label" for="feedbackSummary">Copyable feedback summary</label>
           <textarea class="text-input fb-textarea fb-summary" id="feedbackSummary" rows="6" readonly></textarea>
         </div>

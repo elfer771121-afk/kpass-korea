@@ -1,4 +1,4 @@
-/* K-Pass runtime config — optional, zero-cost hooks.
+/* K-FreePass runtime config — optional, zero-cost hooks.
  *
  * Everything below is OFF by default: no ads, no affiliate banners, and no
  * feedback submission until you fill in a URL. Edit this file, save, and
@@ -7,10 +7,10 @@
  * "Feedback & update requests".
  */
 window.KPASS_CONFIG = {
-  /* Optional “Support K-Pass ($1)” link — OFF by default.
+  /* Optional “Support K-FreePass ($1)” link — OFF by default.
    *
    * Paste a support/tip page URL (Gumroad, Ko-fi, Buy Me a Coffee …) and a small,
-   * low-pressure “☕ Support K-Pass ($1)” pill appears at the end of the footer
+   * low-pressure “☕ Support K-FreePass ($1)” pill appears at the end of the footer
    * (translated in 한국어 · 日本語 · 中文 like the rest of the UI).
    *   supportUrl: "https://elferspark.gumroad.com/coffee"
    * Leave it empty ("") and the footer shows no support link at all — the app

@@ -1,5 +1,5 @@
 /* ==========================================================================
- * K-Pass — Korea Travel Companion · styles
+ * K-FreePass — Korea Travel Companion · styles
  * Mobile-first, light + dark themes, no external fonts or assets.
  * ========================================================================== */
 
@@ -1404,6 +1404,43 @@ a.footer-link { text-decoration: none; }
 .site-footer p:last-child { margin-bottom: 0; }
 .footer-brand { color: var(--ink); font-weight: 800; font-size: 12.5px; }
 .footer-brand span { color: var(--muted); font-weight: 600; }
+
+/* Legal / privacy / disclaimer callout: three short points, readable at phone size. */
+.footer-legal {
+  margin: 10px 0 4px;
+  padding: 11px 13px 12px;
+  border: 1px solid var(--line);
+  border-radius: 14px;
+  background: var(--surface-3);
+}
+.footer-legal-title {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  margin: 0 0 7px;
+  font-size: 12px;
+  font-weight: 800;
+  letter-spacing: -0.005em;
+  color: var(--ink);
+}
+.footer-legal-list { margin: 0; padding: 0; list-style: none; }
+.footer-legal-list li { position: relative; padding-left: 12px; margin: 0; }
+.footer-legal-list li + li { margin-top: 8px; }
+.footer-legal-list li::before {
+  content: "";
+  position: absolute;
+  left: 1px;
+  top: 0.62em;
+  width: 5px;
+  height: 5px;
+  border-radius: 50%;
+  background: var(--brand);
+  opacity: 0.55;
+}
+.footer-legal-list strong { display: block; color: var(--ink-soft); font-weight: 800; }
+.footer-legal-list span { display: block; }
+/* Korean line-breaking: keep words together, like the rest of the app's Korean text. */
+html[lang="ko"] .footer-legal-list li { word-break: keep-all; overflow-wrap: anywhere; }
 
 /* ==========================================================================
  * Live camera viewfinder (Travel Snap → Take Photo)

@@ -1,4 +1,4 @@
-/* K-Pass — UI language runtime (zero-cost, no build step)
+/* K-FreePass — UI language runtime (zero-cost, no build step)
  *
  * English is the source of truth and lives in index.html / app.js.
  * The dictionaries in lang/*.js are matched against the *exact* English

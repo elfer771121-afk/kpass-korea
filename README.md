@@ -1,10 +1,12 @@
-# K-Pass — Korea Travel Companion (zero-cost static PWA)
+# K-FreePass — Korea Travel Companion (zero-cost static PWA)
 
 A free, installable, **offline-first Progressive Web App** for foreigners visiting or living in Korea. It is built from the product plan in [`../korea-app-plan/기획서.md`](../korea-app-plan/기획서.md) and runs entirely as static files — **$0 hosting, no backend, no API keys, no accounts** — with only lightweight Google Analytics 4 visitor stats (page views and country & language aggregates; no ads, no profiles).
 
 **UI languages: English (default) · 한국어 · 日本語 · 中文** — the switcher sits in the header (globe icon), the choice is remembered on the device, and the Korean sentence shown to a driver or member of staff always stays Korean.
 
 **Live site:** <https://elfer771121-afk.github.io/kpass-korea/> · **Repo:** <https://github.com/elfer771121-afk/kpass-korea> · **Feedback:** the 💬 button in the footer opens a prefilled GitHub issue (no account, no personal details).
+
+> **Name:** the app is called **K-FreePass** since `v1.1.13` (it was “K-Pass” up to `v1.1.12`, and the name read like Korea’s official K-Pass transit refund program). Only the visible name changed: the Pages URL, the repository and `config.js → feedbackUrl` are untouched, so existing links, QR codes and shares keep working.
 
 | Mobile — Action Cards | Mobile — Korean card | Mobile — Nearby Essentials (GPS) | Desktop |
 | --- | --- | --- | --- |
@@ -65,9 +67,10 @@ eSIM with SMS · WOWPASS or Climate Card / T-money · NAVER Map in English · k.
 
 ### Extras
 - **🌐 UI language switcher** — `English · 한국어 · 日本語 · 中文` in the header. Switching translates the tabs, section titles, buttons, preset and modifier pills, suggestion chips, checklist labels, helper text, the card's explanation line and the whole feedback dialog, then saves the choice in `localStorage` (`kpass.lang.v1`). The big Korean sentence (and its romanization) never changes. English is the source of truth: `i18n.js` matches each rendered English string against the dictionaries in `lang/ko.js`, `lang/ja.js`, `lang/zh.js`, so anything without a translation simply stays English, and content rendered later by `app.js` is translated as it appears. No network calls, no machine translation, no cookie — the dictionaries ship with the app and are precached for offline use.
-- **💬 Feedback & Update Requests** — a modal opened from the Survival tab and the footer: category pills (`🐛 Bug / Broken Link`, `📱 App Status Changed`, `✨ Feature Request`), a “What K-Pass can & cannot do at $0” note, and a privacy-safe submission path via `config.js → feedbackUrl` (GitHub Issues prefill or any https form) with a copyable summary fallback. See [Feedback & update requests](#feedback--update-requests-privacy-safe-0).
+- **💬 Feedback & Update Requests** — a modal opened from the Survival tab and the footer: category pills (`🐛 Bug / Broken Link`, `📱 App Status Changed`, `✨ Feature Request`), a “What K-FreePass can & cannot do at $0” note, and a privacy-safe submission path via `config.js → feedbackUrl` (GitHub Issues prefill or any https form) with a copyable summary fallback. See [Feedback & update requests](#feedback--update-requests-privacy-safe-0).
 - **Koko** — a cute original tiger-cub travel buddy (inline SVG, tiny blue cap + passport badge) in the Action Cards hero and checklist completion message.
-- **☕ Support K-Pass ($1)** — an optional, low-pressure tip pill at the end of the footer (English · 한국어 · 日本語 · 中文), off unless `config.js → supportUrl` is set; it opens the Gumroad tip page in a new tab and touches no third-party service before that tap.
+- **🛡️ Footer Privacy & disclaimer (v1.1.13, English · 한국어 · 日本語 · 中文)** — one clean callout under the brand line with three plain-language points: (1) **unofficial, independent guide** — not affiliated with, endorsed by or operated by South Korea’s official K-Pass transit refund program, or by NAVER, Kakao Mobility, Woowa Brothers, WAD, Orange Square, KORAIL or Coupang; (2) **reference only** — restaurant prices, medical cost ranges, pharmacy/hospital cards, fares and app statuses are estimates checked in December 2026, not medical or legal advice, and an emergency means calling 119; (3) **privacy & cookies** — GA4 sets the `_ga` cookie for aggregate visit/country counts only (no ads, no profiles), and Snap photos, checklist, cards, theme, language and terminal choice stay in the device’s browser. The strings live in the dictionaries keyed by their exact English text, so the block translates like the rest of the UI.
+- **☕ Support K-FreePass ($1)** — an optional, low-pressure tip pill at the end of the footer (English · 한국어 · 日本語 · 中文), off unless `config.js → supportUrl` is set; it opens the Gumroad tip page in a new tab and touches no third-party service before that tap.
 - Light / dark theme (follows the system, toggle in the header, saved locally), responsive mobile-first + desktop layout, keyboard-accessible tabs, reduced-motion support, install prompt, offline-ready status pill.
 
 ---
@@ -122,7 +125,7 @@ All asset paths are relative (`./styles.css`, `./icons/…`, `manifest start_url
    - Keeping the monorepo layout? Add a workflow (`.github/workflows/pages.yml`):
 
      ```yaml
-     name: Deploy K-Pass to Pages
+     name: Deploy K-FreePass to Pages
      on:
        push:
          branches: [main]
@@ -156,7 +159,7 @@ All asset paths are relative (`./styles.css`, `./icons/…`, `manifest start_url
 2. Root Directory: `projects/kpass-web` · Framework Preset: **Other** · Build Command: *(none)* · Output Directory: *(leave default / `.`)*.
 3. Deploy → `https://<project>.vercel.app`.
 
-**Updating a deployed app:** after editing any shell file, bump `VERSION` in `sw.js` (current: `v1.1.12`) and redeploy. The new service worker precaches the shell, removes old `kpass-*` caches and takes over immediately (`skipWaiting` + `clients.claim`); the next launch shows a “new version” toast.
+**Updating a deployed app:** after editing any shell file, bump `VERSION` in `sw.js` (current: `v1.1.13`) and redeploy. The new service worker precaches the shell, removes old `kpass-*` caches and takes over immediately (`skipWaiting` + `clients.claim`); the next launch shows a “new version” toast.
 
 ## Adding or changing a UI language
 
@@ -240,17 +243,17 @@ A tip jar for the app itself, shown only when you set it:
 supportUrl: "https://elferspark.gumroad.com/coffee"   // empty = no support link
 ```
 
-- Renders one quiet pill at the end of the footer, next to 💬 Feedback: **☕ Support K-Pass ($1)** (footer text reads `Support K-Pass ($1)`; translated in `lang/ko.js` · `lang/ja.js` · `lang/zh.js`).
+- Renders one quiet pill at the end of the footer, next to 💬 Feedback: **☕ Support K-FreePass ($1)** (footer text reads `Support K-FreePass ($1)`; translated in `lang/ko.js` · `lang/ja.js` · `lang/zh.js`).
 - Only a valid `https://` URL is accepted — anything else (or an empty string) keeps the link hidden, so a broken href is never shipped.
 - The link opens in a new tab with `rel="noopener noreferrer"`; nothing is loaded from the tip service until the visitor taps it, so the tip link adds no request until it is tapped (the only third-party request on load is the GA4 tag).
-- Current tip page: `https://elferspark.gumroad.com/coffee` (Gumroad, “Buy Koko a $1 Coffee — Support K-Pass”, pay-what-you-want from $1, no file delivery).
+- Current tip page: `https://elferspark.gumroad.com/coffee` (Gumroad, “Buy Koko a $1 Coffee — Support K-FreePass”, pay-what-you-want from $1, no file delivery).
 - Keep it low-pressure: it is a dashed, muted pill in the footer, never a popup, banner or interstitial, and it never appears inside the fullscreen “show this” mode.
 
 ---
 
 ## Feedback & update requests (privacy-safe, $0)
 
-The Survival tab and the footer both open the **💬 Feedback & Update Requests** dialog. It has three category pills — `🐛 Bug / Broken Link`, `📱 App Status Changed`, `✨ Feature Request` — an optional “app or section” field, a message box, and a short **“What K-Pass can & cannot do at $0”** note (offline cards, guides and updates are supported; a live cross-app overlay on iOS, scraped live restaurant prices/menus and in-app booking/payment/logins are not). The note is shown so those already-known infeasible ideas don’t turn into duplicate requests.
+The Survival tab and the footer both open the **💬 Feedback & Update Requests** dialog. It has three category pills — `🐛 Bug / Broken Link`, `📱 App Status Changed`, `✨ Feature Request` — an optional “app or section” field, a message box, and a short **“What K-FreePass can & cannot do at $0”** note (offline cards, guides and updates are supported; a live cross-app overlay on iOS, scraped live restaurant prices/menus and in-app booking/payment/logins are not). The note is shown so those already-known infeasible ideas don’t turn into duplicate requests.
 
 Nothing is submitted automatically and no personal email or phone is exposed anywhere in the page. `config.js` has one setting:
 
@@ -260,20 +263,20 @@ feedbackUrl: "",   // empty = copyable summary only
 
 ### Option A — GitHub Issues (recommended: lets Pickle triage, update and reply)
 
-1. Create a **public** GitHub repo for K-Pass (the same repo can host GitHub Pages — see above) and turn on **Settings → Features → Issues**.
+1. Create a **public** GitHub repo for K-FreePass (the same repo can host GitHub Pages — see above) and turn on **Settings → Features → Issues**.
 2. Optional: create a label named `feedback` (Issues → Labels → New label) so reports are easy to find.
 3. Set it in `config.js`:
    ```js
    feedbackUrl: "https://github.com/<owner>/<repo>/issues/new?labels=feedback"
    ```
-   Use an Issues “new” URL (`…/issues/new`). The app keeps any query parameters you add and prefills `title` (e.g. `[K-Pass] 🐛 Bug / Broken Link — Airport Mode`) and `body` (the full feedback summary). **The app never posts anything** — the visitor reviews the prefilled form in the new tab and presses GitHub’s own **Submit new issue** button.
+   Use an Issues “new” URL (`…/issues/new`). The app keeps any query parameters you add and prefills `title` (e.g. `[K-FreePass] 🐛 Bug / Broken Link — Airport Mode`) and `body` (the full feedback summary). **The app never posts anything** — the visitor reviews the prefilled form in the new tab and presses GitHub’s own **Submit new issue** button.
 4. Bump `VERSION` in `sw.js` and redeploy.
 
 > GitHub Issues are **public**. The dialog warns visitors not to include names, emails, phone numbers, passports or booking details; edit/redact an issue if someone does.
 
 ### Option B — anonymous Google Form (or any https form)
 
-1. Create a Google Form with one long-answer question (e.g. “Your K-Pass feedback”), set **Settings → Responses → Collect email addresses: OFF** and **Limit to 1 response: OFF** (otherwise Google may prompt respondents to sign in), and share it as “Anyone with the link”.
+1. Create a Google Form with one long-answer question (e.g. “Your K-FreePass feedback”), set **Settings → Responses → Collect email addresses: OFF** and **Limit to 1 response: OFF** (otherwise Google may prompt respondents to sign in), and share it as “Anyone with the link”.
 2. Set it in `config.js`:
    ```js
    feedbackUrl: "https://docs.google.com/forms/d/e/<form-id>/viewform"
@@ -285,16 +288,16 @@ feedbackUrl: "",   // empty = copyable summary only
 The submit button is hidden. The dialog and the `📋 Copy feedback summary` button still produce a plain-text summary in a read-only box:
 
 ```text
-[K-Pass feedback] 🐛 Bug / Broken Link — Airport Mode
+[K-FreePass feedback] 🐛 Bug / Broken Link — Airport Mode
 
 App / section: Airport Mode
 Message:
 …
 
-— Sent from K-Pass (no account, no personal details included).
+— Sent from K-FreePass (no account, no personal details included).
 ```
 
-Visitors can paste it into whichever chat or channel gave them K-Pass. No request leaves the browser.
+Visitors can paste it into whichever chat or channel gave them K-FreePass. No request leaves the browser.
 
 ### Letting Pickle check issues, ship updates and reply
 
@@ -315,7 +318,7 @@ Then triage each new issue:
 
 Example reply for a request that isn’t possible at $0:
 
-> Thanks for the idea! A live overlay over other apps isn’t possible for K-Pass at $0: iOS doesn’t let a web app or another app draw over other apps. K-Pass stays free and offline, so it links to the official app instead — see the Apps tab for the free workaround.
+> Thanks for the idea! A live overlay over other apps isn’t possible for K-FreePass at $0: iOS doesn’t let a web app or another app draw over other apps. K-FreePass stays free and offline, so it links to the official app instead — see the Apps tab for the free workaround.
 
 ---
 
@@ -325,11 +328,13 @@ Example reply for a request that isn’t possible at $0:
 - Rules change often — every app card and footer says “Checked December 2026; confirm before you rely on it.”
 - The **medical cost ranges are typical ballpark figures** for visitors without NHIS, not a quote, and nothing in the app is medical advice. For emergencies, call 119.
 - The **offline dictionary is intentionally finite**. Unknown English is shown in quotes with a hint to paste the Korean name from NAVER Map — the app never pretends to translate arbitrary text.
-- K-Pass is not affiliated with NAVER, Kakao Mobility, Woowa Brothers, WAD, Orange Square, KORAIL or Coupang.
+- K-FreePass is not affiliated with NAVER, Kakao Mobility, Woowa Brothers, WAD, Orange Square, KORAIL or Coupang, and is **not** the official K-Pass transit refund program or any part of the Korean government’s service — the name and the footer notice say so explicitly (`v1.1.13`).
+- App names and trademarks mentioned in the app belong to their owners; the footer notice repeats that.
 
 ## Privacy
 
 - No accounts, no ads and no profiling. The only analytics is a lightweight **Google Analytics 4** page-view tag (measurement ID `G-HNLZF03KKH`) that sets a cookie (`_ga`) and reports visitor counts plus country & language aggregates to the site owner; GA4 does not store IP addresses. Offline cards, dictionary, checklist and polaroids never leave the device.
+- **Footer Privacy & disclaimer (v1.1.13)** is the visitor-facing summary of the points above and is translated into all four languages; keep it in step with the README’s Privacy section when the analytics or storage behaviour changes.
 - Everything else — fonts, icons and scripts — is local; the only external requests are that GA4 tag and the links you tap yourself.
 - Your checklist, theme choice and last airport terminal are stored only in this browser (`localStorage` keys `kpass.checklist.v1`, `kpass.theme.v1`, `kpass.airport.v1`).
 - Travel Snap polaroids are kept only in this browser’s **IndexedDB** (`kpass-db` → object store `snaps`, up to 100 photos); when IndexedDB is unavailable the app falls back to `localStorage` (`kpass.photos.v1`). They are never uploaded.
@@ -352,6 +357,7 @@ Verified in headless Chromium (Playwright) — **179 automated checks, 0 failure
 - Feedback & Update Requests dialog (104 checks, 2026-12-16): category pills + live summary, default copyable fallback, clipboard copy, GitHub Issues prefill (`title`, `body`, preserved `labels`/`template`), form open + copy, invalid-URL guard, Escape/backdrop/focus restore/focus trap, no `mailto:`/`tel:`/email in the UI, modal layout at 320–1440 px — 0 failures (`docs/verification-feedback-2026-12-16.txt`, previews in `docs/preview-feedback-*.png`);
 - **UI languages (144 checks, 2026-12-16)**: the four language options and their default, `<html lang>` and the document title, Korean tab labels/checklist count/placeholder, the Korean action card staying Korean, all 6 presets (kicker, every modifier pill, input label, hint, note, meaning line, chips), modifier sentences inside the translated meaning line, the pharmacy/emergency mode switch, Japanese and Chinese spot checks, byte-exact restoration when switching back to English, content translated after the switch (apps, checklist, survival, feedback modal), persistence across reload, offline reload in Korean, header fit and no horizontal overflow at 320–1440 px — 0 failures (`docs/verification-i18n-2026-12-16.txt`, previews in `docs/preview-lang-*.png`) plus a 31-check regression smoke test of the original features;
 - **Travel Snap IndexedDB upgrade (53 checks, 2026-12-16, v1.1.11)**: save → reload persistence from IndexedDB (`kpass-db` → object store `snaps`, keyPath `id`), 720 px canvas JPEG (q0.78) compression, one-line memo edit saved and restored, delete persistence across reload, automatic migration of `localStorage kpass.photos.v1` (memos kept, old key cleared once committed, no duplicates after reload), `localStorage` fallback when `indexedDB` is unavailable (save / memo / delete all persist), the 100-photo cap (adding #101 drops the oldest and says so in a toast), and localized count + capacity text (`1 / 100장` · `1 / 100枚` · `1 / 100张`, “Up to 100 photos” hint) — 0 failures, zero console errors (`docs/verification-snap-idb-2026-12-16.txt`);
+- **Brand rename + footer Privacy & disclaimer (83 checks, 2026-12-16, v1.1.13)**: `K-FreePass` in the document title, header brand, footer brand and `apple-mobile-web-app-title` with no stray old brand left anywhere in the rendered UI (EN/KO/JA/ZH), the three-point footer notice visible and translated in all four languages (dictionary keys verified, no English leaking into a translated notice, the official-program reference kept as the proper name), `manifest.json` `name`/`short_name`, `sw.js` `VERSION v1.1.13` and its cache name, layout at 320–1440 px (points stacked, ≥11 px text, no horizontal overflow), the dark-theme surface, and the feedback modal still branded K-FreePass — 0 failures (`docs/verification-v113-2026-12-16.txt`, screenshots in `docs/v113/`);
 - no horizontal overflow at 320 / 360 / 390 / 768 / 1024 / 1440 px.
 
 Manual check tip: install on a phone, turn on airplane mode, then open a card — preset data, dictionary, checklist and all static content still work.

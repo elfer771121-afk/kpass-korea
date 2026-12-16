@@ -1,5 +1,5 @@
 /* ==========================================================================
- * K-Pass — Korea Travel Companion
+ * K-FreePass — Korea Travel Companion
  * Vanilla JS. No dependencies, no backend, no tracking. Works offline.
  * ========================================================================== */
 (function () {
@@ -3056,19 +3056,19 @@
     };
   }
   function feedbackTitle(cat, section) {
-    return '[K-Pass] ' + cat.label + (section ? ' — ' + section : '');
+    return '[K-FreePass] ' + cat.label + (section ? ' — ' + section : '');
   }
   function buildFeedbackSummary() {
     var cat = feedbackCategory(feedback.category);
     var input = feedbackInputs();
     var lines = [];
-    lines.push('[K-Pass feedback] ' + cat.label + (input.section ? ' — ' + input.section : ''));
+    lines.push('[K-FreePass feedback] ' + cat.label + (input.section ? ' — ' + input.section : ''));
     lines.push('');
     if (input.section) lines.push('App / section: ' + input.section);
     lines.push('Message:');
     lines.push(input.message || '(Describe the bug, status change or feature request here.)');
     lines.push('');
-    lines.push('— Sent from K-Pass (no account, no personal details included).');
+    lines.push('— Sent from K-FreePass (no account, no personal details included).');
     return lines.join('\n');
   }
   /* GitHub Issues URLs get title + body prefilled. A form URL is opened as-is
@@ -3141,7 +3141,7 @@
       if (sendNote) sendNote.textContent = '';
       if (fallback) fallback.hidden = false;
       if (fallbackNote) {
-        fallbackNote.textContent = 'Online sending isn’t set up yet (config.js → feedbackUrl). Copy your summary below and share it with us in the chat where you received K-Pass.';
+        fallbackNote.textContent = 'Online sending isn’t set up yet (config.js → feedbackUrl). Copy your summary below and share it with us in the chat where you received K-FreePass.';
       }
     }
     refreshFeedbackSummary();
@@ -3281,7 +3281,7 @@
         if (!deferredPrompt) return;
         deferredPrompt.prompt();
         deferredPrompt.userChoice.then(function (choice) {
-          if (choice && choice.outcome === 'accepted') toast('K-Pass installed — open it from your home screen.');
+          if (choice && choice.outcome === 'accepted') toast('K-FreePass installed — open it from your home screen.');
           deferredPrompt = null;
           installBtn.hidden = true;
         }).catch(function () {
@@ -3292,7 +3292,7 @@
     }
     window.addEventListener('appinstalled', function () {
       if (installBtn) installBtn.hidden = true;
-      toast('K-Pass installed — open it from your home screen.');
+      toast('K-FreePass installed — open it from your home screen.');
     });
 
     if ('serviceWorker' in navigator && /^https?:$/.test(window.location.protocol)) {
@@ -3308,7 +3308,7 @@
             if (!worker) return;
             worker.addEventListener('statechange', function () {
               if (worker.state === 'installed' && navigator.serviceWorker.controller) {
-                toast('A new version of K-Pass is ready — reopen the app to load it.');
+                toast('A new version of K-FreePass is ready — reopen the app to load it.');
               }
             });
           });
