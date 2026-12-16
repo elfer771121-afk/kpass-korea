@@ -295,12 +295,32 @@
     return fallback != null ? fallback : key;
   }
 
+  /* v1.1.19 — ?lang=en|ko|ja|zh in the URL wins over the saved choice, so a
+     shared link such as /?lang=ja opens in Japanese on the very first load.
+     Returns null when the parameter is absent or not one of our languages. */
+  function urlLang() {
+    var query = window.location.search || '';
+    var m = /[?&]lang=([^&#]*)/.exec(query);
+    if (!m) return null;
+    var value = m[1];
+    try {
+      value = decodeURIComponent(value);
+    } catch (e) {}
+    value = String(value).toLowerCase().replace(/[_-].*$/, '');
+    return LANGS.indexOf(value) >= 0 ? value : null;
+  }
+
   function init() {
     var saved = null;
     try {
       saved = window.localStorage.getItem(STORE_KEY);
     } catch (e) {}
     if (LANGS.indexOf(saved) < 0) saved = 'en';
+
+    /* A language in the URL (from a shared Japanese/Korean/Chinese link) is
+       used now and becomes the saved choice; without it the saved choice wins. */
+    var fromUrl = urlLang();
+    if (fromUrl) saved = fromUrl;
 
     var select = document.getElementById('langSwitch');
     if (select) {
@@ -319,7 +339,8 @@
       observer.observe(document.body, { childList: true, subtree: true, characterData: true });
     }
 
-    if (saved !== 'en') setLang(saved, { announce: false });
+    if (fromUrl) setLang(fromUrl, { announce: false });
+    else if (saved !== 'en') setLang(saved, { announce: false });
     else syncChrome();
   }
 

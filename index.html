@@ -37,7 +37,16 @@
       if (m) m.setAttribute('content', t === 'dark' ? '#0B0F17' : '#1F45D6');
       try {
         var l = localStorage.getItem('kpass.lang.v1');
-        if (l === 'ko' || l === 'ja' || l === 'zh') document.documentElement.setAttribute('lang', l === 'zh' ? 'zh-Hans' : l);
+        /* v1.1.19 — ?lang=en|ko|ja|zh in the URL wins over the saved choice,
+           so a shared link like /?lang=ja paints in Japanese on the first load. */
+        var langQ = /[?&]lang=([^&#]*)/.exec(window.location.search || '');
+        if (langQ) {
+          var langUrl = langQ[1];
+          try { langUrl = decodeURIComponent(langUrl); } catch (e2) {}
+          langUrl = String(langUrl).toLowerCase().replace(/[_-].*$/, '');
+          if (langUrl === 'en' || langUrl === 'ko' || langUrl === 'ja' || langUrl === 'zh') l = langUrl;
+        }
+        document.documentElement.setAttribute('lang', l === 'zh' ? 'zh-Hans' : (l === 'ko' || l === 'ja' ? l : 'en'));
       } catch (e) {}
     })();
   </script>
