@@ -254,7 +254,17 @@
     { tag: 'emergency', en: 'Do you speak English?', ko: '영어 할 수 있는 분 계세요?', ro: 'Yeongeo hal su inneun bun gyeseyo?', aliases: ['English speaker'] },
     { tag: 'emergency', en: "I'm sick / injured", ko: '아파요. 도와주세요.', ro: 'Apayo. Dowaijuseyo.', aliases: ["I'm sick", "I'm injured", 'Injured', 'Sick'] },
     { tag: 'emergency', en: 'Where is a pharmacy?', ko: '약국이 어디예요?', ro: 'Yakgugi eodiyeyo?', aliases: ['Where is a pharmacy'] },
-    { tag: 'emergency', en: 'Help me!', ko: '도와주세요!', ro: 'Dowaijuseyo!', aliases: ['Help'] }
+    { tag: 'emergency', en: 'Help me!', ko: '도와주세요!', ro: 'Dowaijuseyo!', aliases: ['Help'] },
+
+    /* ---- Police & lost items (v1.1.16) ---- */
+    { tag: 'emergency', en: 'Take me to the nearest police station', short: 'Police station', ko: '가장 가까운 경찰서로 가 주세요.', ro: 'Gajang gakkaun gyeongchalseoro ga juseyo.', aliases: ['Nearest police station', 'Police station'] },
+    { tag: 'emergency', en: 'I lost my passport', short: 'Lost passport', ko: '여권을 잃어버렸어요. 도와주세요.', ro: 'Yeogwoneul ireobeoryeosseoyo. Dowaijuseyo.', aliases: ['Lost passport', 'Passport lost'] },
+    { tag: 'emergency', en: 'I lost my wallet', short: 'Lost wallet', ko: '지갑을 잃어버렸어요. 도와주세요.', ro: 'Jigabeul ireobeoryeosseoyo. Dowaijuseyo.', aliases: ['Lost wallet', 'Wallet lost'] },
+    { tag: 'emergency', en: 'I lost my phone', short: 'Lost phone', ko: '휴대폰을 잃어버렸어요. 도와주세요.', ro: 'Hyudaeponeul ireobeoryeosseoyo. Dowaijuseyo.', aliases: ['Lost phone', 'Phone lost'] },
+    { tag: 'emergency', en: 'I was robbed', short: 'Robbed', ko: '강도를 당했어요. 도와주세요.', ro: 'Gangdoreul danghaesseoyo. Dowaijuseyo.', aliases: ['Robbed', 'Theft', 'Stolen'] },
+    { tag: 'emergency', en: 'Where is the nearest police station?', short: 'Nearest police station', ko: '가장 가까운 경찰서가 어디예요?', ro: 'Gajang gakkaun gyeongchalseoga eodiyeyo?', aliases: ['Nearest police station'] },
+    { tag: 'emergency', en: 'I need a police report', ko: '경찰 신고서가 필요해요.', ro: 'Gyeongchal singoseoga piryohaeyo.', aliases: ['Police report'] },
+    { tag: 'emergency', en: 'I need help from my embassy', ko: '대사관의 도움이 필요해요.', ro: 'Daesagwan-ui doumi piryohaeyo.', aliases: ['Embassy'] }
   ];
 
   /* ------------------------------------------------------------------------
@@ -412,7 +422,15 @@
     'Do you speak English?': { ja: ['英語を話せますか'], zh: ['你会说英语吗'] },
     "I'm sick / injured": { ja: ['体調不良', 'けが', '病気'], zh: ['生病', '受伤'] },
     'Where is a pharmacy?': { ja: ['薬局はどこ', '薬局を探しています'], zh: ['药店在哪里', '药房在哪里'] },
-    'Help me!': { ja: ['助けて'], zh: ['救命', '帮帮我'] }
+    'Help me!': { ja: ['助けて'], zh: ['救命', '帮帮我'] },
+    'Take me to the nearest police station': { ja: ['一番近い警察署', '近くの警察署', '警察署まで'], zh: ['去最近的警察局', '最近的警察局'] },
+    'I lost my passport': { ja: ['パスポートをなくしました', 'パスポート紛失'], zh: ['护照丢了', '我丢了护照', '护照遗失'] },
+    'I lost my wallet': { ja: ['財布をなくしました', '財布紛失'], zh: ['钱包丢了', '我丢了钱包', '钱包遗失'] },
+    'I lost my phone': { ja: ['携帯をなくしました', 'スマホをなくしました', '携帯紛失'], zh: ['手机丢了', '我丢了手机', '手机遗失'] },
+    'I was robbed': { ja: ['盗まれました', '強盗', '泥棒'], zh: ['我被偷了', '遭抢劫', '被抢了'] },
+    'Where is the nearest police station?': { ja: ['警察署はどこ', '交番はどこ', '近くの警察署'], zh: ['警察局在哪里', '最近的警察局在哪里'] },
+    'I need a police report': { ja: ['警察の証明書', '被害届'], zh: ['报警回执', '报案证明'] },
+    'I need help from my embassy': { ja: ['大使館', '大使館の助け'], zh: ['大使馆', '大使馆的帮助'] }
   };
 
   function normKey(s) {
@@ -829,6 +847,7 @@
           id: 'pharmacy',
           label: '💊 At the pharmacy',
           kicker: 'PHARMACY · SHOW THIS TO THE PHARMACIST',
+          medical: true,
           inputLabel: 'Symptom or request',
           defaultValue: 'Fever and sore throat',
           placeholder: 'e.g. Fever and sore throat',
@@ -861,13 +880,14 @@
           suggestionTag: 'emergency',
           suggestions: ['Call an ambulance', 'Call the police', 'Where is the nearest hospital?', "I'm lost", 'Do you speak English?', "I'm sick / injured", 'Where is a pharmacy?'],
           mods: [
-            { id: 'police', label: '🚓 Call the police (112)', ko: '경찰을 불러주세요!', ro: 'Gyeongchareul bulleo juseyo!', en: 'Please call the police!' },
+            { id: 'police', label: '🚓 Call the police', ko: '경찰을 불러주세요!', ro: 'Gyeongchareul bulleo juseyo!', en: 'Please call the police!' },
             { id: 'hospital', label: '🏥 Nearest hospital', ko: '가장 가까운 병원이 어디예요?', ro: 'Gajang gakkaun byeongwoni eodiyeyo?', en: 'Where is the nearest hospital?' },
             { id: 'injury', label: '🩹 I am injured', ko: '다쳤어요. 도와주세요.', ro: 'Dacheosseoyo. Dowaijuseyo.', en: "I'm injured — please help." },
             { id: 'lost', label: '🧭 I am lost', ko: '길을 잃었어요. 도와주세요.', ro: 'Gireul ireosseoyo. Dowaijuseyo.', en: "I'm lost — please help." }
           ],
           defaultMods: [],
           emergency: true,
+          medical: true,
           note: 'Call 119 for an ambulance or fire, 112 for police. 1330 is the 24/7 travel hotline with free English interpretation.',
           build: function (v, mods) {
             return joinSentence({
@@ -885,6 +905,7 @@
       name: 'Hospital & Clinic',
       koLabel: '병원',
       kicker: 'CLINIC · SHOW THIS AT THE RECEPTION DESK',
+      medical: true,
       inputLabel: 'Main symptom (optional)',
       defaultValue: 'Fever and sore throat',
       placeholder: 'e.g. Fever and sore throat',
@@ -905,6 +926,37 @@
         var roBase = v.matched ? 'Annyeonghaseyo, ' + v.ro + '. Jinryo badeureo wasseumnida.' : 'Annyeonghaseyo, momi apaseo jinryo badeureo wasseumnida.';
         var enBase = v.en ? 'Hello, ' + v.en + '. I’m here to see a doctor.' : 'Hello, I’m sick and need to see a doctor.';
         return joinSentence({ ko: koBase, ro: roBase, en: enBase }, mods);
+      }
+    },
+    {
+      id: 'police',
+      icon: '🚓',
+      name: 'Police & Lost',
+      koLabel: '경찰·분실',
+      kicker: 'POLICE · SHOW THIS TO ANYONE NEARBY',
+      inputLabel: 'What happened?',
+      defaultValue: 'Call the police',
+      placeholder: 'e.g. I lost my passport',
+      inputHint: 'Choose a phrase below, or type a short request. Police calls are free.',
+      suggestionTag: 'emergency',
+      suggestions: ['Call the police', 'Take me to the nearest police station', 'I lost my passport', 'I lost my wallet', 'I lost my phone', 'I was robbed', 'Where is the nearest police station?', "I'm lost"],
+      mapLookup: false,
+      mods: [
+        { id: 'report', label: '📄 Police report', ko: '경찰 신고서가 필요해요.', ro: 'Gyeongchal singoseoga piryohaeyo.', en: 'I need a police report.' },
+        { id: 'embassy', label: '🛂 My embassy', ko: '대사관의 도움이 필요해요.', ro: 'Daesagwan-ui doumi piryohaeyo.', en: 'I need help from my embassy.' },
+        { id: 'english', label: '🗣️ English, please', ko: '영어 할 수 있으세요?', ro: 'Yeongeo hal su isseuseyo?', en: 'Do you speak English?' }
+      ],
+      defaultMods: [],
+      emergency: true,
+      callKind: 'police',
+      medical: true,
+      note: 'Police number: 112. For an ambulance or fire, call 119. 1330 is the 24/7 travel hotline with free English interpretation.',
+      build: function (v, mods) {
+        return joinSentence({
+          ko: v.ko,
+          ro: v.ro,
+          en: v.en ? v.en : ''
+        }, mods);
       }
     },
     {
@@ -1540,15 +1592,35 @@
   /* ========================================================================
    * 13. Speech, copy, fullscreen overlay
    * ====================================================================== */
-  var koVoice = null;
+  var voiceCache = [];
   var speakingTimer = null;
   var speakingBtn = null;
   function refreshVoices() {
     if (!('speechSynthesis' in window)) return;
-    try {
-      var voices = window.speechSynthesis.getVoices() || [];
-      koVoice = voices.find(function (v) { return (v.lang || '').toLowerCase().indexOf('ko') === 0; }) || null;
-    } catch (e) { koVoice = null; }
+    try { voiceCache = window.speechSynthesis.getVoices() || []; } catch (e) { voiceCache = []; }
+  }
+  function normLang(tag) {
+    return String(tag || '').toLowerCase().replace(/_/g, '-');
+  }
+  function findVoiceFor(tags) {
+    if (!tags || !tags.length) return null;
+    if (!voiceCache.length) refreshVoices();
+    var voices = voiceCache;
+    if (!voices.length) return null;
+    var i, j;
+    for (i = 0; i < tags.length; i++) {
+      var want = normLang(tags[i]);
+      for (j = 0; j < voices.length; j++) {
+        if (normLang(voices[j].lang) === want) return voices[j];
+      }
+    }
+    for (i = 0; i < tags.length; i++) {
+      var base = normLang(tags[i]).split('-')[0];
+      for (j = 0; j < voices.length; j++) {
+        if (normLang(voices[j].lang).split('-')[0] === base) return voices[j];
+      }
+    }
+    return null;
   }
   function setSpeaking(btn, on) {
     if (!btn) return;
@@ -1561,47 +1633,89 @@
       btn.classList.remove('is-speaking');
     }
   }
-  function speakKorean(text, btn, rate) {
+  /* Country-aware speech (v1.1.16): Korean inside Korea, the local language
+     outside it. opts = { speech: ['ja-JP'], fallbackText, fallbackSpeech, korean }. */
+  function speakText(text, btn, rate, opts) {
     if (!text) return;
+    opts = opts || {};
     var speed = (typeof rate === 'number' && rate > 0) ? rate : 1;
     if (!('speechSynthesis' in window) || typeof window.SpeechSynthesisUtterance !== 'function') {
       toast('Speech is not supported on this browser. Copy or show the card, or use the pronunciation hint to practice.');
       return;
     }
+    var tags = (opts.speech && opts.speech.length) ? opts.speech.slice() : ['ko-KR'];
+    var korean = opts.korean === true;
     try {
       window.speechSynthesis.cancel();
       if (speakingBtn && speakingBtn !== btn) setSpeaking(speakingBtn, false);
-      if (!koVoice) refreshVoices();
-      var voices = [];
-      try { voices = window.speechSynthesis.getVoices() || []; } catch (e0) { voices = []; }
-      if (voices.length && !koVoice) {
-        if (speakingBtn) { setSpeaking(speakingBtn, false); speakingBtn = null; }
-        toast('No Korean voice is installed on this device. Add Korean text-to-speech in your phone settings — for now, use the pronunciation hint to practice.');
-        return;
+      refreshVoices();
+      var voices = voiceCache;
+      var voice = findVoiceFor(tags);
+      var speakValue = text;
+      var speakTag = tags[0];
+      var fallbackUsed = false;
+      if (voices.length && !voice) {
+        if (opts.fallbackText && opts.fallbackSpeech && opts.fallbackSpeech.length) {
+          var fbVoice = findVoiceFor(opts.fallbackSpeech);
+          if (fbVoice) {
+            voice = fbVoice;
+            speakValue = opts.fallbackText;
+            speakTag = fbVoice.lang || opts.fallbackSpeech[0];
+            fallbackUsed = true;
+          }
+        }
+        if (!voice) {
+          if (speakingBtn) { setSpeaking(speakingBtn, false); speakingBtn = null; }
+          toast(korean
+            ? 'No Korean voice is installed on this device. Add Korean text-to-speech in your phone settings — for now, use the pronunciation hint to practice.'
+            : 'No voice is installed for this language on this device. Copy or show the card, or add a text-to-speech voice in your phone settings.');
+          return;
+        }
       }
-      var utter = new window.SpeechSynthesisUtterance(text);
-      utter.lang = 'ko-KR';
+      var utter = new window.SpeechSynthesisUtterance(speakValue);
+      utter.lang = speakTag;
       utter.rate = speed;
       utter.pitch = 1;
-      if (koVoice) utter.voice = koVoice;
+      if (voice) utter.voice = voice;
       speakingBtn = btn || null;
       setSpeaking(btn, true);
       window.clearTimeout(speakingTimer);
       var reset = function () { setSpeaking(btn, false); if (speakingBtn === btn) speakingBtn = null; };
       utter.onend = reset;
       utter.onerror = function (ev) {
+        if (!fallbackUsed && opts.fallbackText && opts.fallbackSpeech && ev && (ev.error === 'language-unavailable' || ev.error === 'voice-unavailable')) {
+          reset();
+          speakText(opts.fallbackText, btn, rate, { speech: opts.fallbackSpeech, korean: false });
+          return;
+        }
         reset();
         if (ev && (ev.error === 'language-unavailable' || ev.error === 'voice-unavailable' || ev.error === 'synthesis-unavailable' || ev.error === 'not-allowed')) {
-          toast('No Korean voice is available on this device. Copy or show the card, or use the pronunciation hint to practice.');
+          toast(korean
+            ? 'No Korean voice is available on this device. Copy or show the card, or use the pronunciation hint to practice.'
+            : 'No voice is available for this language on this device. Copy or show the card.');
+          return;
         }
       };
-      speakingTimer = window.setTimeout(reset, Math.max(14000, text.length * 450));
+      if (fallbackUsed) toast('No voice is installed for this language — playing the English text instead.');
+      speakingTimer = window.setTimeout(reset, Math.max(14000, speakValue.length * 450));
       window.speechSynthesis.speak(utter);
     } catch (e) {
       setSpeaking(btn, false);
       if (speakingBtn === btn) speakingBtn = null;
       toast('Could not play speech. Copy or show the card, or use the pronunciation hint to practice.');
     }
+  }
+  function speakCurrent(payload, btn, rate) {
+    if (!payload) return;
+    speakText(payload.ko, btn, rate, {
+      speech: payload.speech || ['ko-KR'],
+      fallbackText: payload.fallbackText || '',
+      fallbackSpeech: payload.fallbackSpeech || null,
+      korean: !payload.localized
+    });
+  }
+  function speakKorean(text, btn, rate) {
+    speakText(text, btn, rate, { speech: ['ko-KR'], korean: true });
   }
   function legacyCopy(text) {
     try {
@@ -1636,6 +1750,14 @@
       toast(fail);
     }
   }
+  function copyCurrent(payload) {
+    if (!payload) return;
+    if (payload.localized) copyrightLocalized(payload.ko);
+    else copyText(payload.ko);
+  }
+  function copyrightLocalized(text) {
+    copyText(text, 'Copied — paste it anywhere.', 'Could not copy automatically. Long-press the text to copy.');
+  }
 
   var wakeLock = null;
   function requestWakeLock() {
@@ -1654,7 +1776,37 @@
     if (!overlay) return;
     state.overlay = payload;
     $('#fsKicker').textContent = payload.kicker || 'SHOW THIS SCREEN';
-    $('#fsKo').textContent = payload.ko;
+    var fsKo = $('#fsKo');
+    var fsRo = $('#fsRo');
+    var fsEn = $('#fsEn');
+    var localized = !!payload.localized;
+    [fsKo, fsRo, fsEn].forEach(function (node) {
+      if (!node) return;
+      if (localized) node.setAttribute('translate', 'no');
+      else node.removeAttribute('translate');
+    });
+    if (fsKo) {
+      fsKo.textContent = payload.ko;
+      fsKo.setAttribute('lang', payload.lang || 'ko');
+    }
+    var fsLang = $('#fsLangChip');
+    if (fsLang) {
+      fsLang.textContent = payload.localized && payload.chip ? payload.chip : '';
+      fsLang.hidden = !(payload.localized && payload.chip);
+    }
+    var fsCall = $('#fsCall');
+    if (fsCall) {
+      if (payload.callNumber) {
+        fsCall.setAttribute('href', 'tel:' + payload.callNumber);
+        var fsCallLabel = $('#fsCallLabel');
+        if (fsCallLabel) fsCallLabel.textContent = payload.callLabel || ('Call ' + payload.callNumber + ' now');
+        fsCall.hidden = false;
+      } else {
+        fsCall.hidden = true;
+      }
+    }
+    var fsCopy = $('#fsCopy');
+    if (fsCopy) fsCopy.textContent = localized ? '📋 Copy card text' : '📋 Copy Korean';
     var pairEl = $('#fsPair');
     if (pairEl) {
       if (payload.pair && payload.pair.ko) {
@@ -1671,6 +1823,7 @@
     var enEl = $('#fsEn');
     enEl.textContent = payload.en || '';
     enEl.hidden = !payload.en;
+    enEl.setAttribute('lang', 'en');
     overlay.hidden = false;
     window.requestAnimationFrame(function () { overlay.classList.add('is-open'); });
     document.body.classList.add('no-scroll');
@@ -1693,16 +1846,16 @@
     if (!overlay) return;
     $('#fsClose').addEventListener('click', closeFullscreen);
     $('#fsSpeak').addEventListener('click', function () {
-      if (state.overlay) speakKorean(state.overlay.ko, this, 1.0);
+      if (state.overlay) speakCurrent(state.overlay, this, 1.0);
     });
     var fsSlow = $('#fsSlow');
     if (fsSlow) {
       fsSlow.addEventListener('click', function () {
-        if (state.overlay) speakKorean(state.overlay.ko, this, 0.7);
+        if (state.overlay) speakCurrent(state.overlay, this, 0.7);
       });
     }
     $('#fsCopy').addEventListener('click', function () {
-      if (state.overlay) copyText(state.overlay.ko);
+      if (state.overlay) copyCurrent(state.overlay);
     });
     document.addEventListener('keydown', function (ev) {
       if (ev.key === 'Escape' && !overlay.hidden) closeFullscreen();
@@ -1712,6 +1865,574 @@
         /* user left fullscreen via Esc — keep the overlay usable; Esc handler closes it */
       }
     });
+  }
+
+  /* ========================================================================
+   * 13b. Country-aware Emergency / Medical / Police cards (v1.1.16)
+   * ------------------------------------------------------------------------
+   * Inside South Korea every card stays Korean exactly as before. Outside Korea
+   * the Emergency, Police, Hospital and Pharmacy cards switch to the local
+   * language and voice (speechSynthesis lang) of the active country, and the
+   * call buttons use that country's ambulance / police number.
+   * ====================================================================== */
+  var CARD_COUNTRY = {
+    kr: null, /* Korean — unchanged default */
+    jp: { locale: 'ja', htmlLang: 'ja', speech: ['ja-JP'], label: '🇯🇵 Japanese' },
+    us: { locale: 'en', htmlLang: 'en', speech: ['en-US', 'en-GB'], label: '🇺🇸 English' },
+    gb: { locale: 'en', htmlLang: 'en', speech: ['en-GB', 'en-US'], label: '🇬🇧 English' },
+    au: { locale: 'en', htmlLang: 'en', speech: ['en-AU', 'en-GB', 'en-US'], label: '🇦🇺 English' },
+    eu: { locale: 'en', htmlLang: 'en', speech: ['en-GB', 'en-US'], label: '🇪🇺 English' },
+    cn: { locale: 'zh-Hans', htmlLang: 'zh-Hans', speech: ['zh-CN'], label: '🇨🇳 Simplified Chinese' },
+    tw: { locale: 'zh-Hant', htmlLang: 'zh-Hant', speech: ['zh-TW'], label: '🇹🇼 Traditional Chinese' },
+    th: { locale: 'th', htmlLang: 'th', speech: ['th-TH'], label: '🇹🇭 Thai + English' }
+  };
+
+  /* Ambulance / fire and police numbers per country (checked December 2026). */
+  var CALL_NUMBERS = {
+    kr: { medical: { dial: '119', what: 'ambulance / fire' }, police: { dial: '112', what: 'police' } },
+    jp: { medical: { dial: '119', what: 'ambulance / fire' }, police: { dial: '110', what: 'police' } },
+    us: { medical: { dial: '911', what: 'police / fire / ambulance' }, police: { dial: '911', what: 'police / fire / ambulance' } },
+    gb: { medical: { dial: '999', what: 'police / fire / ambulance' }, police: { dial: '999', what: 'police / fire / ambulance' } },
+    eu: { medical: { dial: '112', what: 'emergency' }, police: { dial: '112', what: 'emergency' } },
+    cn: { medical: { dial: '120', what: 'ambulance' }, police: { dial: '110', what: 'police' } },
+    tw: { medical: { dial: '119', what: 'ambulance / fire' }, police: { dial: '110', what: 'police' } },
+    th: { medical: { dial: '1669', what: 'ambulance' }, police: { dial: '191', what: 'police' } },
+    au: { medical: { dial: '000', what: 'police / fire / ambulance' }, police: { dial: '000', what: 'police / fire / ambulance' } }
+  };
+
+  var MED_L10N = {
+    en: {
+      code: 'en', htmlLang: 'en', sep: ' ',
+      symptoms: {
+        'Fever': 'a fever', 'Sore throat': 'a sore throat', 'Cough': 'a cough', 'Headache': 'a headache',
+        'Stomach ache': 'a stomach ache', 'Diarrhea': 'diarrhea', 'Runny nose': 'a runny nose', 'Allergy': 'an allergy',
+        'Toothache': 'a toothache', 'Hangover': 'a hangover', 'Dizziness': 'dizziness', 'Nausea': 'nausea'
+      },
+      phrases: {
+        'Call an ambulance': 'Help! Please call an ambulance!',
+        'Call the police': 'Please call the police!',
+        'Where is the nearest hospital?': 'Where is the nearest hospital?',
+        "I'm lost": 'I’m lost. Please help me.',
+        'Do you speak English?': 'Do you speak English?',
+        "I'm sick / injured": 'I’m sick or injured. Please help me.',
+        'Where is a pharmacy?': 'Where is a pharmacy?',
+        'Help me!': 'Please help me!',
+        'Take me to the nearest police station': 'Please take me to the nearest police station.',
+        'I lost my passport': 'I lost my passport. Please help me.',
+        'I lost my wallet': 'I lost my wallet. Please help me.',
+        'I lost my phone': 'I lost my phone. Please help me.',
+        'I was robbed': 'I was robbed. Please help me.',
+        'Where is the nearest police station?': 'Where is the nearest police station?',
+        'I need a police report': 'I need a police report.',
+        'I need help from my embassy': 'I need help from my embassy.'
+      },
+      mods: {
+        pharmacy: {
+          recommend: 'Please recommend something for these symptoms.',
+          noallergy: 'I have no medicine allergies.',
+          english: 'Do you speak English?'
+        },
+        emergency: {
+          police: 'Please call the police!',
+          hospital: 'Please take me to the nearest hospital.',
+          injury: 'I’m injured. Please help me.',
+          lost: 'I’m lost. Please help me.'
+        },
+        hospital: {
+          insurance: 'I have my passport and travel insurance.',
+          english: 'I would like to see a doctor who speaks English.',
+          receipt: 'Please give me the receipt and the itemized statement.',
+          cash: 'Can I pay with a foreign card?'
+        },
+        police: {
+          report: 'I need a police report.',
+          embassy: 'I need help from my embassy.',
+          english: 'Do you speak English?'
+        }
+      },
+      pharmacy: function (sym) {
+        return sym ? 'Pharmacist, I have ' + sym + '.' : 'Pharmacist, I’m not feeling well and would like to ask about medicine.';
+      },
+      pharmacyRaw: function (text) { return 'Pharmacist, ' + text + '.'; },
+      hospital: function (sym) {
+        return sym ? 'Hello, I have ' + sym + '. I’m here to see a doctor.' : 'Hello, I’m sick and need to see a doctor.';
+      },
+      hospitalRaw: function (text) { return 'Hello, ' + text + '. I’m here to see a doctor.'; },
+      hospitalCard: 'Hello, I’m sick and need to see a doctor. I have my passport and travel insurance.'
+    },
+
+    ja: {
+      code: 'ja', htmlLang: 'ja', sep: '',
+      symptoms: {
+        'Fever': '熱', 'Sore throat': '喉の痛み', 'Cough': '咳', 'Headache': '頭痛',
+        'Stomach ache': '腹痛', 'Diarrhea': '下痢', 'Runny nose': '鼻水', 'Allergy': 'アレルギー',
+        'Toothache': '歯痛', 'Hangover': '二日酔い', 'Dizziness': 'めまい', 'Nausea': '吐き気'
+      },
+      phrases: {
+        'Call an ambulance': '助けてください！救急車を呼んでください！',
+        'Call the police': '警察を呼んでください！',
+        'Where is the nearest hospital?': '一番近い病院はどこですか？',
+        "I'm lost": '道に迷いました。助けてください。',
+        'Do you speak English?': '英語を話せますか？',
+        "I'm sick / injured": '体調が悪いです。助けてください。',
+        'Where is a pharmacy?': '薬局はどこですか？',
+        'Help me!': '助けてください！',
+        'Take me to the nearest police station': '一番近い警察署までお願いします。',
+        'I lost my passport': 'パスポートをなくしました。助けてください。',
+        'I lost my wallet': '財布をなくしました。助けてください。',
+        'I lost my phone': '携帯電話をなくしました。助けてください。',
+        'I was robbed': '泥棒に盗まれました。助けてください。',
+        'Where is the nearest police station?': '一番近い警察署はどこですか？',
+        'I need a police report': '警察の証明書（被害届）が必要です。',
+        'I need help from my embassy': '大使館の助けが必要です。'
+      },
+      mods: {
+        pharmacy: {
+          recommend: 'この症状に効く薬を勧めてください。',
+          noallergy: '薬のアレルギーはありません。',
+          english: '英語を話せますか？'
+        },
+        emergency: {
+          police: '警察を呼んでください！',
+          hospital: '近くの病院までお願いします。',
+          injury: 'けがをしました。助けてください。',
+          lost: '道に迷いました。助けてください。'
+        },
+        hospital: {
+          insurance: 'パスポートと海外旅行保険があります。',
+          english: '英語を話せる医師に診てもらいたいです。',
+          receipt: '診療費の領収書と明細書をください。',
+          cash: '海外のカードで支払えますか？'
+        },
+        police: {
+          report: '警察の証明書（被害届）が必要です。',
+          embassy: '大使館の助けが必要です。',
+          english: '英語を話せますか？'
+        }
+      },
+      pharmacy: function (sym) {
+        return sym ? '薬剤師さん、' + sym + 'があります。' : '体調が悪いです。薬局で薬を相談したいです。';
+      },
+      pharmacyRaw: function (text) { return '薬剤師さん、' + text + '。'; },
+      hospital: function (sym) {
+        return sym ? 'こんにちは、' + sym + 'があります。診察を受けに来ました。' : 'こんにちは、体調が悪いです。診察を受けに来ました。';
+      },
+      hospitalRaw: function (text) { return 'こんにちは、' + text + '。診察を受けに来ました。'; },
+      hospitalCard: 'こんにちは、体調が悪いです。診察を受けに来ました。パスポートと海外旅行保険があります。'
+    },
+
+    'zh-Hans': {
+      code: 'zh-Hans', htmlLang: 'zh-Hans', sep: '',
+      symptoms: {
+        'Fever': '发烧', 'Sore throat': '喉咙痛', 'Cough': '咳嗽', 'Headache': '头痛',
+        'Stomach ache': '肚子痛', 'Diarrhea': '腹泻', 'Runny nose': '流鼻涕', 'Allergy': '过敏',
+        'Toothache': '牙痛', 'Hangover': '宿醉', 'Dizziness': '头晕', 'Nausea': '恶心'
+      },
+      phrases: {
+        'Call an ambulance': '请帮帮我！请叫救护车！',
+        'Call the police': '请叫警察！',
+        'Where is the nearest hospital?': '最近的医院在哪里？',
+        "I'm lost": '我迷路了，请帮帮我。',
+        'Do you speak English?': '您会说英语吗？',
+        "I'm sick / injured": '我生病了／受伤了，请帮帮我。',
+        'Where is a pharmacy?': '药店在哪里？',
+        'Help me!': '请帮帮我！',
+        'Take me to the nearest police station': '请带我去最近的警察局。',
+        'I lost my passport': '我的护照丢了，请帮帮我。',
+        'I lost my wallet': '我的钱包丢了，请帮帮我。',
+        'I lost my phone': '我的手机丢了，请帮帮我。',
+        'I was robbed': '我被抢了，请帮帮我。',
+        'Where is the nearest police station?': '最近的警察局在哪里？',
+        'I need a police report': '我需要报警回执。',
+        'I need help from my embassy': '我需要大使馆的帮助。'
+      },
+      mods: {
+        pharmacy: {
+          recommend: '请推荐适合这些症状的药。',
+          noallergy: '我没有药物过敏。',
+          english: '您会说英语吗？'
+        },
+        emergency: {
+          police: '请叫警察！',
+          hospital: '请带我去最近的医院。',
+          injury: '我受伤了，请帮帮我。',
+          lost: '我迷路了，请帮帮我。'
+        },
+        hospital: {
+          insurance: '我有护照和旅行保险。',
+          english: '我想看会说英语的医生。',
+          receipt: '请给我医疗费收据和费用明细。',
+          cash: '可以用外国信用卡支付吗？'
+        },
+        police: {
+          report: '我需要报警回执。',
+          embassy: '我需要大使馆的帮助。',
+          english: '您会说英语吗？'
+        }
+      },
+      pharmacy: function (sym) {
+        return sym ? '药剂师，我' + sym + '。' : '我身体不舒服。想在药店咨询用药。';
+      },
+      pharmacyRaw: function (text) { return '药剂师，' + text + '。'; },
+      hospital: function (sym) {
+        return sym ? '您好，我' + sym + '。我是来看病的。' : '您好，我身体不舒服，想来看病。';
+      },
+      hospitalRaw: function (text) { return '您好，' + text + '。我是来看病的。'; },
+      hospitalCard: '您好，我身体不舒服，想来看病。我有护照和旅行保险。'
+    },
+
+    'zh-Hant': {
+      code: 'zh-Hant', htmlLang: 'zh-Hant', sep: '',
+      symptoms: {
+        'Fever': '發燒', 'Sore throat': '喉嚨痛', 'Cough': '咳嗽', 'Headache': '頭痛',
+        'Stomach ache': '肚子痛', 'Diarrhea': '腹瀉', 'Runny nose': '流鼻水', 'Allergy': '過敏',
+        'Toothache': '牙痛', 'Hangover': '宿醉', 'Dizziness': '頭暈', 'Nausea': '噁心'
+      },
+      phrases: {
+        'Call an ambulance': '請幫幫我！請叫救護車！',
+        'Call the police': '請叫警察！',
+        'Where is the nearest hospital?': '最近的醫院在哪裡？',
+        "I'm lost": '我迷路了，請幫幫我。',
+        'Do you speak English?': '您會說英語嗎？',
+        "I'm sick / injured": '我生病了／受傷了，請幫幫我。',
+        'Where is a pharmacy?': '藥局在哪裡？',
+        'Help me!': '請幫幫我！',
+        'Take me to the nearest police station': '請帶我去最近的警察局。',
+        'I lost my passport': '我的護照丟了，請幫幫我。',
+        'I lost my wallet': '我的錢包丟了，請幫幫我。',
+        'I lost my phone': '我的手機丟了，請幫幫我。',
+        'I was robbed': '我被搶了，請幫幫我。',
+        'Where is the nearest police station?': '最近的警察局在哪裡？',
+        'I need a police report': '我需要報案證明。',
+        'I need help from my embassy': '我需要大使館的幫助。'
+      },
+      mods: {
+        pharmacy: {
+          recommend: '請推薦適合這些症狀的藥。',
+          noallergy: '我沒有藥物過敏。',
+          english: '您會說英語嗎？'
+        },
+        emergency: {
+          police: '請叫警察！',
+          hospital: '請帶我去最近的醫院。',
+          injury: '我受傷了，請幫幫我。',
+          lost: '我迷路了，請幫幫我。'
+        },
+        hospital: {
+          insurance: '我有護照和旅行保險。',
+          english: '我想看會說英語的醫生。',
+          receipt: '請給我醫療費用收據和明細。',
+          cash: '可以用外國信用卡付款嗎？'
+        },
+        police: {
+          report: '我需要報案證明。',
+          embassy: '我需要大使館的幫助。',
+          english: '您會說英語嗎？'
+        }
+      },
+      pharmacy: function (sym) {
+        return sym ? '藥劑師，我' + sym + '。' : '我身體不舒服。想在藥局諮詢用藥。';
+      },
+      pharmacyRaw: function (text) { return '藥劑師，' + text + '。'; },
+      hospital: function (sym) {
+        return sym ? '您好，我' + sym + '。我是來看病的。' : '您好，我身體不舒服，想來看診。';
+      },
+      hospitalRaw: function (text) { return '您好，' + text + '。我是來看病的。'; },
+      hospitalCard: '您好，我身體不舒服，想來看診。我有護照和旅行保險。'
+    },
+
+    th: {
+      code: 'th', htmlLang: 'th', sep: ' ',
+      symptoms: {
+        'Fever': 'มีไข้', 'Sore throat': 'เจ็บคอ', 'Cough': 'ไอ', 'Headache': 'ปวดหัว',
+        'Stomach ache': 'ปวดท้อง', 'Diarrhea': 'ท้องเสีย', 'Runny nose': 'มีน้ำมูก', 'Allergy': 'แพ้',
+        'Toothache': 'ปวดฟัน', 'Hangover': 'เมาค้าง', 'Dizziness': 'เวียนหัว', 'Nausea': 'คลื่นไส้'
+      },
+      phrases: {
+        'Call an ambulance': 'ช่วยด้วย! ช่วยเรียกรถพยาบาลด้วย!',
+        'Call the police': 'ช่วยเรียกตำรวจด้วย!',
+        'Where is the nearest hospital?': 'โรงพยาบาลที่ใกล้ที่สุดอยู่ที่ไหน',
+        "I'm lost": 'หลงทางแล้ว ช่วยด้วย',
+        'Do you speak English?': 'พูดภาษาอังกฤษได้ไหม',
+        "I'm sick / injured": 'ไม่สบายหรือบาดเจ็บ ช่วยด้วย',
+        'Where is a pharmacy?': 'ร้านขายยาอยู่ที่ไหน',
+        'Help me!': 'ช่วยด้วย!',
+        'Take me to the nearest police station': 'ช่วยพาไปสถานีตำรวจที่ใกล้ที่สุดด้วย',
+        'I lost my passport': 'ทำหนังสือเดินทางหาย ช่วยด้วย',
+        'I lost my wallet': 'ทำกระเป๋าสตางค์หาย ช่วยด้วย',
+        'I lost my phone': 'ทำโทรศัพท์มือถือหาย ช่วยด้วย',
+        'I was robbed': 'ถูกขโมย ช่วยด้วย',
+        'Where is the nearest police station?': 'สถานีตำรวจที่ใกล้ที่สุดอยู่ที่ไหน',
+        'I need a police report': 'ต้องการใบแจ้งความจากตำรวจ',
+        'I need help from my embassy': 'ต้องการความช่วยเหลือจากสถานทูต'
+      },
+      mods: {
+        pharmacy: {
+          recommend: 'ช่วยแนะนำยาที่เหมาะกับอาการนี้ด้วย',
+          noallergy: 'ไม่มีประวัติแพ้ยา',
+          english: 'พูดภาษาอังกฤษได้ไหม'
+        },
+        emergency: {
+          police: 'ช่วยเรียกตำรวจด้วย!',
+          hospital: 'ช่วยพาไปโรงพยาบาลที่ใกล้ที่สุดด้วย',
+          injury: 'บาดเจ็บ ช่วยด้วย',
+          lost: 'หลงทางแล้ว ช่วยด้วย'
+        },
+        hospital: {
+          insurance: 'มีหนังสือเดินทางและประกันการเดินทาง',
+          english: 'อยากพบแพทย์ที่พูดภาษาอังกฤษได้',
+          receipt: 'ขอใบเสร็จและใบรายละเอียดค่ารักษาด้วย',
+          cash: 'จ่ายด้วยบัตรต่างประเทศได้ไหม'
+        },
+        police: {
+          report: 'ต้องการใบแจ้งความจากตำรวจ',
+          embassy: 'ต้องการความช่วยเหลือจากสถานทูต',
+          english: 'พูดภาษาอังกฤษได้ไหม'
+        }
+      },
+      pharmacy: function (sym) {
+        return sym ? 'เภสัชกรครับ/ค่ะ ' + sym : 'รู้สึกไม่สบาย อยากปรึกษาเรื่องยาที่ร้านขายยา';
+      },
+      pharmacyRaw: function (text) { return 'เภสัชกรครับ/ค่ะ ' + text; },
+      hospital: function (sym) {
+        return sym ? 'สวัสดีครับ/ค่ะ ' + sym + ' ขอพบแพทย์' : 'สวัสดีครับ/ค่ะ รู้สึกไม่สบาย ขอพบแพทย์';
+      },
+      hospitalRaw: function (text) { return 'สวัสดีครับ/ค่ะ ' + text + ' ขอพบแพทย์'; },
+      hospitalCard: 'สวัสดีครับ/ค่ะ รู้สึกไม่สบาย ขอพบแพทย์ มีหนังสือเดินทางและประกันการเดินทาง'
+    }
+  };
+
+  /* Korean phrase / symptom → lexicon entry, for re-translating what the user typed. */
+  var MED_ENTRY_BY_KO = {};
+  var MED_ENTRY_BY_EN = {};
+  (function () {
+    LEXICON.forEach(function (e) {
+      if (e.tag === 'symptom' || e.tag === 'emergency') {
+        MED_ENTRY_BY_KO[e.ko] = e;
+        MED_ENTRY_BY_EN[e.en] = e;
+      }
+    });
+  })();
+
+  function cardLocaleFor(countryId) {
+    return CARD_COUNTRY[countryId] || null;
+  }
+  function callInfo(countryId, kind) {
+    var c = CALL_NUMBERS[countryId] || CALL_NUMBERS.kr;
+    return c[kind] || c.medical;
+  }
+  function callLabelText(info) {
+    return 'Call ' + info.dial + ' now (' + info.what + ')';
+  }
+  function medChipText(countryId) {
+    var cc = CARD_COUNTRY[countryId];
+    if (!cc) return '';
+    return 'Card language: ' + cc.label + ' (auto)';
+  }
+  function medInputInfo(value, raw) {
+    var ko = (value && value.ko) || '';
+    if (value && value.matched && ko) {
+      var exact = MED_ENTRY_BY_KO[ko];
+      if (exact) {
+        if (exact.tag === 'symptom') return { type: 'symptoms', keys: [exact.en] };
+        return { type: 'phrase', key: exact.en };
+      }
+      var parts = ko.split(' 그리고 ');
+      var keys = [];
+      var allSym = parts.length > 0;
+      for (var i = 0; i < parts.length; i++) {
+        var ent = MED_ENTRY_BY_KO[parts[i].trim()];
+        if (ent && ent.tag === 'symptom') keys.push(ent.en);
+        else { allSym = false; break; }
+      }
+      if (allSym && keys.length) return { type: 'symptoms', keys: keys };
+    }
+    return { type: 'raw', text: String(raw || '').trim() };
+  }
+  function joinSymptoms(items, loc) {
+    if (!items.length) return '';
+    if (loc.code === 'en') {
+      if (items.length === 1) return items[0];
+      if (items.length === 2) return items[0] + ' and ' + items[1];
+      return items.slice(0, -1).join(', ') + ' and ' + items[items.length - 1];
+    }
+    return items.join(loc.code === 'ja' ? 'と' : (loc.code === 'th' ? 'และ' : '和'));
+  }
+  function buildLocalizedCard(config, value, mods, raw, loc) {
+    var info = medInputInfo(value, raw);
+    var sym = '';
+    if (info.type === 'symptoms') {
+      sym = joinSymptoms(info.keys.map(function (k) { return loc.symptoms[k] || k; }), loc);
+    }
+    var base = '';
+    if (config.id === 'pharmacy') base = (info.type === 'raw' && info.text) ? loc.pharmacyRaw(info.text) : loc.pharmacy(sym || null);
+    else if (config.id === 'hospital') base = (info.type === 'raw' && info.text) ? loc.hospitalRaw(info.text) : loc.hospital(sym || null);
+    else if (info.type === 'phrase') base = loc.phrases[info.key] || info.text || '';
+    else if (info.type === 'symptoms') base = sym;
+    else base = info.text || '';
+    var out = base || '';
+    var modMap = (loc.mods && loc.mods[config.id]) || {};
+    (mods || []).forEach(function (m) {
+      var piece = modMap[m.id];
+      if (!piece) return;
+      out = out ? (out + (loc.sep || '') + piece) : piece;
+    });
+    return out.replace(/\s{2,}/g, ' ').trim();
+  }
+
+  /* ---- Survival & fullscreen quick cards (hospital + police / lost items) ---- */
+  var QUICK_CARDS = [
+    { id: 'btnHospitalCard', type: 'hospital', icon: '🏥', kicker: 'HOSPITAL · SHOW THIS AT THE RECEPTION DESK' },
+    { id: 'btnPoliceCard', type: 'phrase', key: 'Call the police', icon: '🚓', kicker: 'POLICE · SHOW THIS TO ANYONE NEARBY' },
+    { id: 'btnPoliceStationCard', type: 'phrase', key: 'Take me to the nearest police station', icon: '🏢', kicker: 'POLICE · SHOW THIS TO ANYONE NEARBY' },
+    { id: 'btnLostPassportCard', type: 'phrase', key: 'I lost my passport', icon: '🛂', kicker: 'POLICE · SHOW THIS TO ANYONE NEARBY' },
+    { id: 'btnLostWalletCard', type: 'phrase', key: 'I lost my wallet', icon: '👛', kicker: 'POLICE · SHOW THIS TO ANYONE NEARBY' }
+  ];
+  var QUICK_KO_EN = {
+    'Call the police': 'Please call the police!',
+    'Take me to the nearest police station': 'Please take me to the nearest police station.',
+    'I lost my passport': 'I lost my passport. Please help me.',
+    'I lost my wallet': 'I lost my wallet. Please help me.'
+  };
+  function quickCardTexts(def) {
+    var cc = cardLocaleFor(state.country);
+    if (!cc) {
+      if (def.type === 'hospital') {
+        return { ko: HOSPITAL_CARD.ko, en: '“' + HOSPITAL_CARD.en + '” · tap to show big', localized: false, lang: 'ko' };
+      }
+      var ent = MED_ENTRY_BY_EN[def.key];
+      return { ko: ent ? ent.ko : '', en: '“' + QUICK_KO_EN[def.key] + '” · tap to show big', localized: false, lang: 'ko' };
+    }
+    var loc = MED_L10N[cc.locale];
+    var text = def.type === 'hospital' ? loc.hospitalCard : (loc.phrases[def.key] || '');
+    var sub = loc.code === 'en' ? '' : (def.type === 'hospital' ? MED_L10N.en.hospitalCard : (MED_L10N.en.phrases[def.key] || ''));
+    return { ko: text, en: sub, localized: true, lang: cc.htmlLang || loc.htmlLang, chip: medChipText(state.country) };
+  }
+  function renderQuickCards() {
+    QUICK_CARDS.forEach(function (def) {
+      var btn = document.getElementById(def.id);
+      if (!btn) return;
+      var t = quickCardTexts(def);
+      var koEl = btn.querySelector('.quick-ko');
+      var enEl = btn.querySelector('.quick-en');
+      var langEl = btn.querySelector('.quick-lang');
+      if (koEl) {
+        koEl.textContent = t.ko;
+        koEl.setAttribute('lang', t.lang);
+        if (t.localized) koEl.setAttribute('translate', 'no'); else koEl.removeAttribute('translate');
+      }
+      if (enEl) {
+        enEl.textContent = t.en;
+        enEl.hidden = !t.en;
+        if (t.localized) enEl.setAttribute('translate', 'no'); else enEl.removeAttribute('translate');
+      }
+      if (langEl) {
+        langEl.textContent = t.chip || '';
+        langEl.hidden = !t.chip;
+      }
+    });
+    var rowChip = document.getElementById('policeQuickLang');
+    if (rowChip) {
+      rowChip.textContent = medChipText(state.country);
+      rowChip.hidden = !medChipText(state.country);
+    }
+  }
+  function buildQuickPayload(def) {
+    var cc = cardLocaleFor(state.country);
+    var kind = def.type === 'hospital' ? 'medical' : 'police';
+    var ci = callInfo(state.country, kind);
+    var t = quickCardTexts(def);
+    if (!cc) {
+      if (def.type === 'hospital') {
+        return {
+          ko: HOSPITAL_CARD.ko, ro: HOSPITAL_CARD.ro, en: HOSPITAL_CARD.en, kicker: HOSPITAL_CARD.kicker,
+          localized: false, lang: 'ko', speech: ['ko-KR'],
+          callNumber: ci.dial, callLabel: callLabelText(ci)
+        };
+      }
+      var ent = MED_ENTRY_BY_EN[def.key];
+      return {
+        ko: ent ? ent.ko : '', ro: ent ? ent.ro : '', en: QUICK_KO_EN[def.key] || '', kicker: def.kicker,
+        localized: false, lang: 'ko', speech: ['ko-KR'],
+        callNumber: ci.dial, callLabel: callLabelText(ci)
+      };
+    }
+    var loc = MED_L10N[cc.locale];
+    return {
+      ko: t.ko, ro: '', en: t.en, kicker: def.kicker,
+      localized: true, lang: t.lang, speech: cc.speech, chip: t.chip,
+      fallbackText: loc.code === 'th' ? t.en : '',
+      fallbackSpeech: loc.code === 'th' ? ['en-US', 'en-GB'] : null,
+      callNumber: ci.dial, callLabel: callLabelText(ci)
+    };
+  }
+  function initQuickCards() {
+    QUICK_CARDS.forEach(function (def) {
+      var btn = document.getElementById(def.id);
+      if (!btn) return;
+      btn.addEventListener('click', function () { openFullscreen(buildQuickPayload(def)); });
+    });
+  }
+  function updateEmergencyCallUi(config) {
+    var bar = $('#emergencyBar');
+    if (!bar) return;
+    var show = !!(config && config.emergency);
+    bar.hidden = !show;
+    if (!show) return;
+    var ci = callInfo(state.country, config.callKind || 'medical');
+    var link = $('#emergencyCall');
+    if (link) {
+      link.setAttribute('href', 'tel:' + ci.dial);
+      var lab = $('#emergencyCallLabel');
+      if (lab) lab.textContent = callLabelText(ci);
+    }
+  }
+  function updateMedicalEmergencyLinks() {
+    var ci = callInfo(state.country, 'medical');
+    var a = $('#medicalEmergencyCall');
+    if (a) {
+      a.setAttribute('href', 'tel:' + ci.dial);
+      var s = $('#medicalEmergencyCallLabel');
+      if (s) s.textContent = callLabelText(ci);
+    }
+    var lin = $('#medicalEmergencyLink');
+    if (lin) {
+      lin.setAttribute('href', 'tel:' + ci.dial);
+      lin.textContent = ci.dial;
+    }
+    var pci = callInfo(state.country, 'police');
+    var pa = $('#policeCall');
+    if (pa) {
+      pa.setAttribute('href', 'tel:' + pci.dial);
+      var ps = $('#policeCallLabel');
+      if (ps) ps.textContent = callLabelText(pci);
+    }
+  }
+  function presetNoteText(config) {
+    if (!config || !config.note) return '';
+    if (!config.medical || state.country === 'kr' || !cardLocaleFor(state.country)) return config.note;
+    var kind = config.id === 'police' ? 'police' : 'medical';
+    var ci = callInfo(state.country, kind);
+    var tail = ci.dial + ' (' + ci.what + ')';
+    if (config.id === 'pharmacy') return 'This only helps you talk to a pharmacist — it is not medical advice. In an emergency, call ' + tail + '.';
+    if (config.id === 'emergency') return 'Emergency number here: ' + tail + '. Say where you are and what happened.';
+    if (config.id === 'hospital') return 'For anything serious, call ' + tail + '. Bring your passport and insurance details.';
+    if (config.id === 'police') return 'Police number here: ' + tail + '. Say where you are and what happened.';
+    return config.note;
+  }
+  function updatePresetNote() {
+    var note = $('#presetNote');
+    if (!note) return;
+    var config = getMode(getPreset());
+    var text = presetNoteText(config);
+    note.textContent = text;
+    note.hidden = !text;
+  }
+  function refreshCountryCards() {
+    updatePresetNote();
+    updateCard();
+    renderQuickCards();
+    updateMedicalEmergencyLinks();
   }
 
   /* ========================================================================
@@ -1803,8 +2524,9 @@
       input.setAttribute('aria-label', config.inputLabel);
     }
     if (hint) hint.textContent = config.inputHint;
-    if (note) note.textContent = config.note || '';
-    if (note) note.hidden = !config.note;
+    var noteText = typeof presetNoteText === 'function' ? presetNoteText(config) : (config.note || '');
+    if (note) note.textContent = noteText;
+    if (note) note.hidden = !noteText;
     if (kicker) kicker.textContent = config.kicker;
     if (kickerIcon) kickerIcon.textContent = preset.icon;
 
@@ -1874,25 +2596,92 @@
     var raw = (input && input.value.trim()) || config.defaultValue || '';
     var value = localize(raw);
     var mods = (config.mods || []).filter(function (m) { return state.mods.has(m.id); });
-    var built = config.build(value, mods);
-    if (value.kind === 'korean' || value.src === 'cjk') built.en = '';
-    if (value.kind === 'empty') { built.ko = ''; built.ro = ''; built.en = ''; }
 
     var koEl = $('#cardKo');
     var roEl = $('#cardRo');
     var enEl = $('#cardEn');
     var hintEl = $('#cardHint');
     var mapLink = $('#mapLookup');
-
-    if (koEl) koEl.textContent = built.ko;
-    if (roEl) roEl.textContent = built.ro;
     var pronBlock = $('#pronBlock');
+    var bi = $('#bilingual');
+    var chipEl = $('#cardLangChip');
+    var copyBtn = $('#btnCopy');
+    var studyTip = $('#studyTip');
+
+    var cc = cardLocaleFor(state.country);
+    var loc = (config.medical && cc) ? MED_L10N[cc.locale] : null;
+
+    if (loc) {
+      /* v1.1.16 — outside Korea: Emergency / Police / Hospital / Pharmacy cards
+         switch to the active country's language and voice. */
+      var text = buildLocalizedCard(config, value, mods, raw, loc);
+      var sub = loc.code === 'en' ? '' : buildLocalizedCard(config, value, mods, raw, MED_L10N.en);
+      if (koEl) {
+        koEl.textContent = text;
+        koEl.setAttribute('lang', cc.htmlLang || loc.htmlLang);
+        koEl.setAttribute('translate', 'no');
+      }
+      if (roEl) roEl.textContent = '';
+      if (pronBlock) pronBlock.hidden = true;
+      if (enEl) {
+        enEl.textContent = sub;
+        enEl.hidden = !sub;
+        enEl.setAttribute('lang', 'en');
+        enEl.setAttribute('translate', 'no');
+      }
+      if (bi) bi.hidden = true;
+      if (hintEl) { hintEl.textContent = ''; hintEl.hidden = true; }
+      if (chipEl) { chipEl.textContent = medChipText(state.country); chipEl.hidden = false; }
+      if (studyTip) studyTip.hidden = true;
+      if (copyBtn) copyBtn.textContent = '📋 Copy card text';
+
+      var lKind = config.id === 'police' ? 'police' : (config.callKind || 'medical');
+      var lci = config.medical ? callInfo(state.country, lKind) : null;
+      state.current = {
+        ko: text, ro: '', en: sub, kicker: config.kicker,
+        emergency: !!config.emergency, raw: raw, pair: null,
+        localized: true, lang: cc.htmlLang || loc.htmlLang,
+        speech: cc.speech, localeCode: loc.code,
+        chip: medChipText(state.country),
+        fallbackText: loc.code === 'th' ? sub : '',
+        fallbackSpeech: loc.code === 'th' ? ['en-US', 'en-GB'] : null,
+        callNumber: lci ? lci.dial : '',
+        callLabel: lci ? callLabelText(lci) : ''
+      };
+      updateEmergencyCallUi(config);
+      if (mapLink && preset.mapLookup) {
+        mapLink.dataset.mapQuery = raw;
+        mapLink.setAttribute('href', naverWebUrl(raw));
+        var mapLabelL = $('#mapLookupLabel');
+        if (mapLabelL) mapLabelL.textContent = preset.mapHint || 'Look up on NAVER Map';
+      }
+      return;
+    }
+
+    /* Korean default — unchanged inside Korea (and for non-medical presets). */
+    var built = config.build(value, mods);
+    if (value.kind === 'korean' || value.src === 'cjk') built.en = '';
+    if (value.kind === 'empty') { built.ko = ''; built.ro = ''; built.en = ''; }
+
+    if (koEl) {
+      koEl.textContent = built.ko;
+      koEl.setAttribute('lang', 'ko');
+      koEl.removeAttribute('translate');
+    }
+    if (roEl) roEl.textContent = built.ro;
     if (pronBlock) pronBlock.hidden = !built.ro;
-    if (enEl) { enEl.textContent = built.en; enEl.hidden = !built.en; }
+    if (enEl) {
+      enEl.textContent = built.en;
+      enEl.hidden = !built.en;
+      enEl.removeAttribute('lang');
+      enEl.removeAttribute('translate');
+    }
+    if (chipEl) { chipEl.textContent = ''; chipEl.hidden = true; }
+    if (studyTip) studyTip.hidden = false;
+    if (copyBtn) copyBtn.textContent = '📋 Copy Korean';
 
     /* Bilingual pair: the English the user typed + its Korean translation side by side */
     var showPair = value.matched && (value.kind === 'exact' || value.kind === 'composed' || value.kind === 'mixed');
-    var bi = $('#bilingual');
     if (bi) {
       bi.hidden = !showPair;
       if (showPair) {
@@ -1917,7 +2706,15 @@
       : 'Some words were translated from your English. Check the Korean name before showing it.';
     if (hintEl) { hintEl.textContent = hint; hintEl.hidden = !hint; }
 
-    state.current = { ko: built.ko, ro: built.ro, en: built.en, kicker: config.kicker, emergency: !!config.emergency, raw: raw, pair: pair };
+    var kKind = config.id === 'police' ? 'police' : (config.callKind || 'medical');
+    var kci = config.medical ? callInfo('kr', kKind) : null;
+    state.current = {
+      ko: built.ko, ro: built.ro, en: built.en, kicker: config.kicker,
+      emergency: !!config.emergency, raw: raw, pair: pair,
+      localized: false, lang: 'ko', speech: ['ko-KR'],
+      callNumber: kci ? kci.dial : '', callLabel: kci ? callLabelText(kci) : ''
+    };
+    updateEmergencyCallUi(config);
 
     if (mapLink && preset.mapLookup) {
       mapLink.dataset.mapQuery = raw;
@@ -1949,9 +2746,9 @@
       }
     });
 
-    $('#btnCopy').addEventListener('click', function () { copyText(state.current.ko); });
-    $('#btnListen').addEventListener('click', function () { speakKorean(state.current.ko, this, 1.0); });
-    $('#btnSlow').addEventListener('click', function () { speakKorean(state.current.ko, this, 0.7); });
+    $('#btnCopy').addEventListener('click', function () { copyCurrent(state.current); });
+    $('#btnListen').addEventListener('click', function () { speakCurrent(state.current, this, 1.0); });
+    $('#btnSlow').addEventListener('click', function () { speakCurrent(state.current, this, 0.7); });
     $('#btnFullscreen').addEventListener('click', function () { openFullscreen(state.current); });
     $('#btnEmergencyFullscreen').addEventListener('click', function () { openFullscreen(state.current); });
 
@@ -3458,18 +4255,8 @@
           ko: RESTROOM_CARD.ko,
           ro: RESTROOM_CARD.ro,
           en: RESTROOM_CARD.en,
-          kicker: RESTROOM_CARD.kicker
-        });
-      });
-    }
-    var hospitalBtn = $('#btnHospitalCard');
-    if (hospitalBtn) {
-      hospitalBtn.addEventListener('click', function () {
-        openFullscreen({
-          ko: HOSPITAL_CARD.ko,
-          ro: HOSPITAL_CARD.ro,
-          en: HOSPITAL_CARD.en,
-          kicker: HOSPITAL_CARD.kicker
+          kicker: RESTROOM_CARD.kicker,
+          localized: false, lang: 'ko', speech: ['ko-KR']
         });
       });
     }
@@ -3757,6 +4544,7 @@
     if (select && select.value !== state.country) select.value = state.country;
     renderEmergencyNumbers();
     setCountryStatus(countryStatusText(opts.status || 'default'), !!opts.active);
+    refreshCountryCards();
   }
   function applyEmergencyFromPosition(pos) {
     var id = countryFromPosition(pos);
@@ -3778,6 +4566,7 @@
     }
     var btn = $('#btnDetectCountry');
     if (btn) btn.addEventListener('click', function () { requestLocation(); });
+    refreshCountryCards();
   }
 
   /* ========================================================================
@@ -4259,6 +5048,7 @@
     initAirport();
     initSnap();
     initNearby();
+    initQuickCards();
     initEmergency();
     initOverlay();
     initMapLinks();

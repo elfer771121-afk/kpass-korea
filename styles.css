@@ -2028,3 +2028,54 @@ body.snap-share-open { overflow: hidden; }
   .snap-tools, .snap-hint, .snap-empty, .polaroid-actions, .polaroid-note { display: none !important; }
   .polaroid { transform: none !important; box-shadow: none; border: 1px solid #ccc; }
 }
+
+/* ==========================================================================
+ * v1.1.16 — country-aware Emergency / Medical / Police cards
+ * ========================================================================== */
+.card-lang-chip {
+  position: relative;
+  z-index: 1;
+  display: inline-block;
+  margin: 0 0 12px;
+  padding: 4px 10px;
+  border-radius: 999px;
+  border: 1px solid rgba(255, 255, 255, 0.22);
+  background: rgba(255, 255, 255, 0.10);
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 0.01em;
+  color: #C9D6FF;
+  line-height: 1.4;
+}
+.card-lang-chip[hidden] { display: none; }
+.quick-lang {
+  display: block;
+  margin: 0;
+  font-size: 11.5px;
+  font-weight: 700;
+  line-height: 1.4;
+  color: var(--muted);
+}
+.quick-lang[hidden] { display: none; }
+#police-help .quick-lang { margin: 0 0 4px; }
+.fs-lang {
+  margin: 0;
+  padding: 4px 12px;
+  border-radius: 999px;
+  border: 1px solid rgba(255, 255, 255, 0.22);
+  background: rgba(255, 255, 255, 0.08);
+  font-size: 12px;
+  font-weight: 700;
+  color: #C9D6FF;
+}
+.fs-lang[hidden] { display: none; }
+.fs-btn-emergency {
+  background: #E23D46;
+  border-color: #E23D46;
+  color: #fff;
+  text-decoration: none;
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+}
+.fs-btn-emergency[hidden] { display: none; }

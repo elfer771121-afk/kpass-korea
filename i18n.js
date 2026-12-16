@@ -216,6 +216,11 @@
         if (node.nodeType === 1 && (node.tagName === 'SCRIPT' || node.tagName === 'STYLE' || node.tagName === 'SVG')) {
           return NodeFilter.FILTER_REJECT;
         }
+        /* v1.1.16 — country-aware card text (e.g. an English card in a Korean UI)
+           is content, not UI: translate="no" keeps it as the card language. */
+        if (node.nodeType === 1 && node.getAttribute && node.getAttribute('translate') === 'no') {
+          return NodeFilter.FILTER_REJECT;
+        }
         return NodeFilter.FILTER_ACCEPT;
       }
     });

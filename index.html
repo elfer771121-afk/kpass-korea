@@ -389,6 +389,7 @@
         <div class="cards-preview">
           <article class="action-card" aria-live="polite">
             <p class="action-kicker"><span id="cardKickerIcon" aria-hidden="true">🚕</span> <span id="cardKicker">TAXI · SHOW THIS TO THE DRIVER</span></p>
+            <p class="card-lang-chip" id="cardLangChip" hidden></p>
             <p class="action-ko" id="cardKo" lang="ko"></p>
             <div class="bilingual" id="bilingual" hidden>
               <span class="bilingual-label">English → Korean</span>
@@ -401,7 +402,7 @@
             </div>
             <p class="action-en" id="cardEn"></p>
             <div class="emergency-bar" id="emergencyBar" hidden>
-              <a class="btn btn-danger" id="emergencyCall" href="tel:119"><span aria-hidden="true">📞</span> Call 119 now (ambulance / fire)</a>
+              <a class="btn btn-danger" id="emergencyCall" href="tel:119"><span aria-hidden="true">📞</span> <span id="emergencyCallLabel">Call 119 now (ambulance / fire)</span></a>
               <button class="btn btn-danger-outline" id="btnEmergencyFullscreen" type="button"><span aria-hidden="true">⛶</span> Show big</button>
             </div>
             <div class="action-buttons">
@@ -645,11 +646,55 @@
         <p class="micro-note">Country matching runs on your device from your GPS position — nothing is sent anywhere. Numbers were checked in December 2026; if a call does not connect, 112 works in most countries.</p>
       </section>
 
+      <!-- POLICE & LOST ITEMS (v1.1.16 — country-aware cards + local voice + police number) -->
+      <section class="feature" id="police-help" aria-labelledby="policeTitle">
+        <p class="section-tag"><span aria-hidden="true">🚓</span> Police &amp; lost items</p>
+        <h2 class="section-title" id="policeTitle">Need the police or lost something? Show these cards.</h2>
+        <p class="section-lead">Tap a card to show it big in the local language, with a local voice. Cards and the police number follow the country you picked above — inside Korea they stay Korean.</p>
+        <p class="quick-lang" id="policeQuickLang" hidden></p>
+        <div class="quick-card-row" id="policeQuickRow">
+          <button class="btn btn-quick" id="btnPoliceCard" type="button">
+            <span class="quick-icon" aria-hidden="true">🚓</span>
+            <span class="quick-text">
+              <span class="quick-ko" lang="ko">경찰을 불러주세요!</span>
+              <span class="quick-en">“Please call the police!” · tap to show big</span>
+              <span class="quick-lang" hidden></span>
+            </span>
+          </button>
+          <button class="btn btn-quick" id="btnPoliceStationCard" type="button">
+            <span class="quick-icon" aria-hidden="true">🏢</span>
+            <span class="quick-text">
+              <span class="quick-ko" lang="ko">가장 가까운 경찰서로 가 주세요.</span>
+              <span class="quick-en">“Please take me to the nearest police station.” · tap to show big</span>
+              <span class="quick-lang" hidden></span>
+            </span>
+          </button>
+          <button class="btn btn-quick" id="btnLostPassportCard" type="button">
+            <span class="quick-icon" aria-hidden="true">🛂</span>
+            <span class="quick-text">
+              <span class="quick-ko" lang="ko">여권을 잃어버렸어요. 도와주세요.</span>
+              <span class="quick-en">“I lost my passport. Please help me.” · tap to show big</span>
+              <span class="quick-lang" hidden></span>
+            </span>
+          </button>
+          <button class="btn btn-quick" id="btnLostWalletCard" type="button">
+            <span class="quick-icon" aria-hidden="true">👛</span>
+            <span class="quick-text">
+              <span class="quick-ko" lang="ko">지갑을 잃어버렸어요. 도와주세요.</span>
+              <span class="quick-en">“I lost my wallet. Please help me.” · tap to show big</span>
+              <span class="quick-lang" hidden></span>
+            </span>
+          </button>
+        </div>
+        <a class="btn btn-danger" id="policeCall" href="tel:112" style="margin-top:10px;"><span aria-hidden="true">📞</span> <span id="policeCallLabel">Call 112 now (police)</span></a>
+        <p class="micro-note">Calls are free and work from any phone. The police number switches with the country above (112 KR/EU · 110 JP/CN/TW · 911 US · 999 GB · 191 TH · 000 AU).</p>
+      </section>
+
       <!-- MEDICAL HELP & COSTS -->
       <section class="feature" id="medical" aria-labelledby="medicalTitle">
         <p class="section-tag"><span aria-hidden="true">🏥</span> Hospital, clinic &amp; costs</p>
         <h2 class="section-title" id="medicalTitle">See a doctor without fear — and know what it costs.</h2>
-        <p class="section-lead">No Korean number is needed to walk into a clinic — bring your passport. For an emergency call <a href="tel:119">119</a> (ambulance, free) or <a href="tel:1339">1339</a> (24h medical advice). English help on <a href="tel:1330">1330</a>, 24/7.</p>
+        <p class="section-lead">No Korean number is needed to walk into a clinic — bring your passport. For an emergency call <a href="tel:119" id="medicalEmergencyLink">119</a> (ambulance, free) or <a href="tel:1339">1339</a> (24h medical advice). English help on <a href="tel:1330">1330</a>, 24/7.</p>
 
         <div class="quick-card-row">
           <button class="btn btn-quick" id="btnHospitalCard" type="button">
@@ -657,8 +702,10 @@
             <span class="quick-text">
               <span class="quick-ko" lang="ko">안녕하세요, 몸이 아파서 진료 받으러 왔습니다. 여권과 여행자 보험이 있습니다.</span>
               <span class="quick-en">“I’m sick and need to see a doctor. I have my passport and travel insurance.” · tap to show big</span>
+              <span class="quick-lang" hidden></span>
             </span>
           </button>
+          <a class="btn btn-danger" id="medicalEmergencyCall" href="tel:119"><span aria-hidden="true">📞</span> <span id="medicalEmergencyCallLabel">Call 119 now (ambulance / fire)</span></a>
         </div>
 
         <div class="medical-help">
@@ -987,12 +1034,14 @@
       <button class="fs-close" id="fsClose" type="button" aria-label="Close fullscreen card">✕ <span>Close</span></button>
     </div>
     <div class="fs-body">
+      <p class="fs-lang" id="fsLangChip" hidden></p>
       <p class="fs-ko" id="fsKo" lang="ko"></p>
       <p class="fs-pair" id="fsPair" hidden></p>
       <p class="fs-ro" id="fsRo" lang="ko-Latn"></p>
       <p class="fs-en" id="fsEn"></p>
     </div>
     <div class="fs-actions">
+      <a class="fs-btn fs-btn-emergency" id="fsCall" href="tel:119" hidden><span aria-hidden="true">📞</span> <span id="fsCallLabel">Call 119 now (ambulance / fire)</span></a>
       <button class="fs-btn fs-btn-primary" id="fsSpeak" type="button">🔊 Listen</button>
       <button class="fs-btn" id="fsSlow" type="button">🐢 Study slow</button>
       <button class="fs-btn" id="fsCopy" type="button">📋 Copy Korean</button>
