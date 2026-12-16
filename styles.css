@@ -1268,7 +1268,7 @@ html[data-theme="dark"] .check-input:checked::before { border-color: #06281C; }
 .feedback-cta-row { display: flex; flex-wrap: wrap; align-items: center; gap: 8px 12px; margin-top: 14px; }
 .feedback-cta-hint { font-size: 12px; font-weight: 700; color: var(--muted); }
 
-.footer-actions { margin-top: 10px !important; }
+.footer-actions { margin-top: 10px !important; display: flex; flex-wrap: wrap; align-items: center; gap: 8px; }
 .footer-link {
   appearance: none;
   -webkit-appearance: none;
@@ -1287,6 +1287,10 @@ html[data-theme="dark"] .check-input:checked::before { border-color: #06281C; }
   transition: border-color 0.15s ease, color 0.15s ease, background 0.15s ease;
 }
 .footer-link:hover { border-color: var(--brand); color: var(--brand); }
+a.footer-link { text-decoration: none; }
+/* Optional support link — quieter than the feedback button so it never reads as a demand. */
+.footer-support { color: var(--muted); font-weight: 700; border-style: dashed; }
+.footer-support:hover { border-style: solid; }
 
 .fb-modal {
   position: fixed;

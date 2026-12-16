@@ -3003,6 +3003,23 @@
   }
 
   /* ========================================================================
+   * 21b. Optional support link — hidden unless config.js → supportUrl is set
+   * ====================================================================== */
+  function initSupportLink() {
+    var link = document.getElementById('supportLink');
+    if (!link) return;
+    var cfg = window.KPASS_CONFIG || {};
+    var url = typeof cfg.supportUrl === 'string' ? cfg.supportUrl.trim() : '';
+    /* Only a real https link is shown — never a broken or placeholder href. */
+    if (!/^https:\/\/[^\s]+$/i.test(url)) {
+      link.hidden = true;
+      return;
+    }
+    link.href = url;
+    link.hidden = false;
+  }
+
+  /* ========================================================================
    * 22. Monetization hooks — OFF by default (see config.js + README)
    * ====================================================================== */
   function initMonetization() {
@@ -3076,6 +3093,7 @@
     initOnlineStatus();
     initFeedback();
     initPwa();
+    initSupportLink();
     initMonetization();
   }
   if (document.readyState === 'loading') {

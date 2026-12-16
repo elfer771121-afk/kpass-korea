@@ -7,6 +7,17 @@
  * "Feedback & update requests".
  */
 window.KPASS_CONFIG = {
+  /* Optional “Support K-Pass ($1)” link — OFF by default.
+   *
+   * Paste a support/tip page URL (Gumroad, Ko-fi, Buy Me a Coffee …) and a small,
+   * low-pressure “☕ Support K-Pass ($1)” pill appears at the end of the footer
+   * (translated in 한국어 · 日本語 · 中文 like the rest of the UI).
+   *   supportUrl: "https://elferspark.gumroad.com/coffee"
+   * Leave it empty ("") and the footer shows no support link at all — the app
+   * keeps its “free · no account” promise and asks nothing of the visitor.
+   */
+  supportUrl: "https://elferspark.gumroad.com/coffee",
+
   /* Feedback & Update Requests — privacy-safe, no backend needed.
    *
    * Leave empty ("") and the app's Feedback dialog works as a copyable
