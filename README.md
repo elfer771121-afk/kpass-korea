@@ -146,7 +146,7 @@ All asset paths are relative (`./styles.css`, `./icons/…`, `manifest start_url
 2. Root Directory: `projects/kpass-web` · Framework Preset: **Other** · Build Command: *(none)* · Output Directory: *(leave default / `.`)*.
 3. Deploy → `https://<project>.vercel.app`.
 
-**Updating a deployed app:** after editing any shell file, bump `VERSION` in `sw.js` (current: `v1.1.0`) and redeploy. The new service worker precaches the shell, removes old `kpass-*` caches and takes over immediately (`skipWaiting` + `clients.claim`); the next launch shows a “new version” toast.
+**Updating a deployed app:** after editing any shell file, bump `VERSION` in `sw.js` (current: `v1.1.7`) and redeploy. The new service worker precaches the shell, removes old `kpass-*` caches and takes over immediately (`skipWaiting` + `clients.claim`); the next launch shows a “new version” toast.
 
 ## Adding or changing a UI language
 
