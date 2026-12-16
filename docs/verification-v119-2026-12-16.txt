@@ -1,0 +1,89 @@
+K-FreePass v1.1.19 — automated verification (2026-12-16, Playwright Chromium headless)
+Command: python3 tools/verify_v119.py (static server 127.0.0.1:8771)
+Coverage: ?lang=en|ko|ja|zh in the URL taking priority over the saved language on first
+          load — index.html paints <html lang> from the parameter, i18n.js calls setLang;
+          fresh browser for no-param/?lang=ja/ko/zh/en, ?lang=JA, unknown ?lang=fr, the
+          parameter combined with ?tab=survival both ways; saved-choice conflicts (URL
+          wins), saved choice without the parameter, unknown value with a saved choice;
+          sw.js v1.1.19; deploy copy identical; zero console errors, no overflow.
+
+PASS index.html: URL ?lang= read before first paint
+PASS index.html: URL value accepted for en/ko/ja/zh
+PASS i18n.js: urlLang() reader present
+PASS i18n.js: URL language passed to setLang on init
+PASS i18n.js: saved choice still used without the parameter
+PASS sw.js VERSION is v1.1.19
+PASS sw.js cache name follows VERSION
+PASS deploy/kpass-korea/index.html matches the project file
+PASS deploy/kpass-korea/i18n.js matches the project file
+PASS deploy/kpass-korea/sw.js matches the project file
+PASS [fresh /] #langSwitch shows the language
+PASS [fresh /] <html lang> follows the language
+PASS [fresh /] hero heading translated
+PASS [fresh /] eyebrow translated
+PASS [fresh /] zero console errors
+PASS [fresh ?lang=ja] #langSwitch shows the language
+PASS [fresh ?lang=ja] <html lang> follows the language
+PASS [fresh ?lang=ja] hero heading translated
+PASS [fresh ?lang=ja] eyebrow translated
+PASS [fresh ?lang=ja] choice saved as ja for next visit
+PASS [fresh ?lang=ja] header select reads 日本語
+PASS [fresh ?lang=ja] document title is Japanese
+PASS [fresh ?lang=ja] Japanese UI text on the page (レストラン/日本語 present)
+PASS [fresh ?lang=ja] no horizontal overflow
+PASS [fresh ?lang=ja] zero console errors
+PASS [fresh ?lang=ko] #langSwitch shows the language
+PASS [fresh ?lang=ko] <html lang> follows the language
+PASS [fresh ?lang=ko] hero heading translated
+PASS [fresh ?lang=ko] eyebrow translated
+PASS [fresh ?lang=ko] zero console errors
+PASS [fresh ?lang=zh] #langSwitch shows the language
+PASS [fresh ?lang=zh] <html lang> follows the language
+PASS [fresh ?lang=zh] hero heading translated
+PASS [fresh ?lang=zh] eyebrow translated
+PASS [fresh ?lang=zh] zero console errors
+PASS [fresh ?lang=en] #langSwitch shows the language
+PASS [fresh ?lang=en] <html lang> follows the language
+PASS [fresh ?lang=en] hero heading translated
+PASS [fresh ?lang=en] eyebrow translated
+PASS [fresh ?lang=en] zero console errors
+PASS [fresh ?lang=JA] #langSwitch shows the language
+PASS [fresh ?lang=JA] <html lang> follows the language
+PASS [fresh ?lang=JA] hero heading translated
+PASS [fresh ?lang=JA] eyebrow translated
+PASS [fresh ?lang=JA] zero console errors
+PASS [fresh ?lang=fr] #langSwitch shows the language
+PASS [fresh ?lang=fr] <html lang> follows the language
+PASS [fresh ?lang=fr] hero heading translated
+PASS [fresh ?lang=fr] eyebrow translated
+PASS [fresh ?lang=fr] zero console errors
+PASS [fresh ?lang=ja&tab=survival] #langSwitch shows the language
+PASS [fresh ?lang=ja&tab=survival] <html lang> follows the language
+PASS [fresh ?lang=ja&tab=survival] hero heading translated
+PASS [fresh ?lang=ja&tab=survival] eyebrow translated
+PASS [fresh ?lang=ja&tab=survival] survival tab is the open panel
+PASS [fresh ?lang=ja&tab=survival] zero console errors
+PASS [fresh ?tab=survival&lang=ja] #langSwitch shows the language
+PASS [fresh ?tab=survival&lang=ja] <html lang> follows the language
+PASS [fresh ?tab=survival&lang=ja] hero heading translated
+PASS [fresh ?tab=survival&lang=ja] eyebrow translated
+PASS [fresh ?tab=survival&lang=ja] survival tab is the open panel
+PASS [fresh ?tab=survival&lang=ja] zero console errors
+PASS [saved ko ?lang=ja] saved ko + ?lang=ja -> URL wins (ja)
+PASS [saved ko ?lang=ja] <html lang> ja
+PASS [saved ko ?lang=ja] hero heading ja
+PASS [saved ko ?lang=ja] zero console errors
+PASS [saved ja ?lang=en] saved ja + ?lang=en -> URL wins (en)
+PASS [saved ja ?lang=en] <html lang> en
+PASS [saved ja ?lang=en] hero heading en
+PASS [saved ja ?lang=en] zero console errors
+PASS [saved ja /] saved ja + no parameter -> saved ja
+PASS [saved ja /] <html lang> ja
+PASS [saved ja /] hero heading ja
+PASS [saved ja /] zero console errors
+PASS [saved ko ?lang=fr] saved ko + ?lang=fr -> unknown ignored, saved ko
+PASS [saved ko ?lang=fr] <html lang> ko
+PASS [saved ko ?lang=fr] hero heading ko
+PASS [saved ko ?lang=fr] zero console errors
+
+78 checks, 0 failures

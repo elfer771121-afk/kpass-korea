@@ -1,0 +1,52 @@
+K-FreePass v1.1.19 — LIVE verification of https://elfer771121-afk.github.io/kpass-korea/?lang=ja (2026-12-16, Playwright Chromium headless)
+Command: python3 tools/verify_v119_live.py
+Coverage: HTTP 200 for the shell and dictionaries, live sw.js v1.1.19 + cache, the live
+          index.html/i18n.js carrying the ?lang= code, and the rendered UI in live
+          ?lang=ja / ko / zh / en and with no parameter at 390 px (header select,
+          <html lang>, hero heading, Japanese page text and title, no overflow, zero
+          console errors).
+
+PASS live / answers HTTP 200
+PASS live index.html answers HTTP 200
+PASS live sw.js answers HTTP 200
+PASS live i18n.js answers HTTP 200
+PASS live README.md answers HTTP 200
+PASS live sw.js reports v1.1.19
+PASS live HTML reads ?lang= before first paint
+PASS live i18n.js has urlLang()
+PASS live i18n.js calls setLang(fromUrl) on init
+PASS [live ?lang=ja] ?lang=ja opens directly in Japanese
+PASS [live ?lang=ja] <html lang> ja
+PASS [live ?lang=ja] header select shows 日本語
+PASS [live ?lang=ja] hero heading ja
+PASS [live ?lang=ja] service worker cache is kpass-v1.1.19
+PASS [live ?lang=ja] Japanese UI text on the page (レストラン and 日本語 present)
+PASS [live ?lang=ja] document title is Japanese
+PASS [live ?lang=ja] no horizontal overflow
+PASS [live ?lang=ja] zero console errors
+PASS [live ?lang=ko] ?lang=ko opens directly in Korean
+PASS [live ?lang=ko] <html lang> ko
+PASS [live ?lang=ko] header select shows 한국어
+PASS [live ?lang=ko] hero heading ko
+PASS [live ?lang=ko] service worker cache is kpass-v1.1.19
+PASS [live ?lang=ko] zero console errors
+PASS [live ?lang=zh] ?lang=zh opens directly in Chinese
+PASS [live ?lang=zh] <html lang> zh-Hans
+PASS [live ?lang=zh] header select shows 中文
+PASS [live ?lang=zh] hero heading zh
+PASS [live ?lang=zh] service worker cache is kpass-v1.1.19
+PASS [live ?lang=zh] zero console errors
+PASS [live ?lang=en] ?lang=en opens in English
+PASS [live ?lang=en] <html lang> en
+PASS [live ?lang=en] header select shows English
+PASS [live ?lang=en] hero heading en
+PASS [live ?lang=en] service worker cache is kpass-v1.1.19
+PASS [live ?lang=en] zero console errors
+PASS [live /] / (no parameter) opens in English
+PASS [live /] <html lang> en
+PASS [live /] header select shows English
+PASS [live /] hero heading en
+PASS [live /] service worker cache is kpass-v1.1.19
+PASS [live /] zero console errors
+
+42 checks, 0 failures
