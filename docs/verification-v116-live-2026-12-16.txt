@@ -1,0 +1,102 @@
+K-FreePass v1.1.16 — live verification of https://elfer771121-afk.github.io/kpass-korea/
+Run: python3 tools/verify_v116_live.py (headless Chromium, mocked geolocation, stubbed speechSynthesis)
+
+PASS live sw.js reports v1.1.16
+PASS live page title is K-FreePass
+PASS live police & lost items section exists
+PASS live default country is South Korea
+PASS live default hospital quick card is Korean with no chip
+PASS live default: zero console errors
+PASS [live GPS Tokyo] country is jp
+PASS [live GPS Tokyo] hospital quick card lang = ja
+PASS [live GPS Tokyo] police quick card = local police text
+PASS [live GPS Tokyo] police call link 110
+PASS [live GPS Tokyo] medical call link 119
+PASS [live GPS Tokyo] Emergency card text
+PASS [live GPS Tokyo] card lang + chip
+PASS [live GPS Tokyo] emergency call 119
+PASS [live GPS Tokyo] speech lang ja-JP
+PASS [live GPS Tokyo] Police preset local text + dial 110
+PASS [live GPS Tokyo] zero console errors
+PASS [live GPS New York] country is us
+PASS [live GPS New York] hospital quick card lang = en
+PASS [live GPS New York] police quick card = local police text
+PASS [live GPS New York] police call link 911
+PASS [live GPS New York] medical call link 911
+PASS [live GPS New York] Emergency card text
+PASS [live GPS New York] card lang + chip
+PASS [live GPS New York] emergency call 911
+PASS [live GPS New York] speech lang en-US
+PASS [live GPS New York] Police preset local text + dial 911
+PASS [live GPS New York] zero console errors
+PASS [live GPS Beijing] country is cn
+PASS [live GPS Beijing] hospital quick card lang = zh-Hans
+PASS [live GPS Beijing] police quick card = local police text
+PASS [live GPS Beijing] police call link 110
+PASS [live GPS Beijing] medical call link 120
+PASS [live GPS Beijing] Emergency card text
+PASS [live GPS Beijing] card lang + chip
+PASS [live GPS Beijing] emergency call 120
+PASS [live GPS Beijing] speech lang zh-CN
+PASS [live GPS Beijing] Police preset local text + dial 110
+PASS [live GPS Beijing] zero console errors
+PASS [live GPS Seoul] country is kr
+PASS [live GPS Seoul] hospital quick card lang = ko
+PASS [live GPS Seoul] police quick card = local police text
+PASS [live GPS Seoul] police call link 112
+PASS [live GPS Seoul] medical call link 119
+PASS [live GPS Seoul] Emergency card text
+PASS [live GPS Seoul] card lang + chip
+PASS [live GPS Seoul] emergency call 119
+PASS [live GPS Seoul] speech lang ko-KR
+PASS [live GPS Seoul] Police preset local text + dial 112
+PASS [live GPS Seoul] zero console errors
+PASS [live GPS Bangkok] country is th
+PASS [live GPS Bangkok] hospital quick card lang = th
+PASS [live GPS Bangkok] police quick card = local police text
+PASS [live GPS Bangkok] police call link 191
+PASS [live GPS Bangkok] medical call link 1669
+PASS [live GPS Bangkok] Emergency card text
+PASS [live GPS Bangkok] card lang + chip
+PASS [live GPS Bangkok] emergency call 1669
+PASS [live GPS Bangkok] speech lang th-TH
+PASS [live GPS Bangkok] Thai card has English subtitle
+PASS [live GPS Bangkok] Police preset local text + dial 191
+PASS [live GPS Bangkok] zero console errors
+PASS [live GPS Taipei] country is tw
+PASS [live GPS Taipei] hospital quick card lang = zh-Hant
+PASS [live GPS Taipei] police quick card = local police text
+PASS [live GPS Taipei] police call link 110
+PASS [live GPS Taipei] medical call link 119
+PASS [live GPS Taipei] Emergency card text
+PASS [live GPS Taipei] card lang + chip
+PASS [live GPS Taipei] emergency call 119
+PASS [live GPS Taipei] speech lang zh-TW
+PASS [live GPS Taipei] Police preset local text + dial 110
+PASS [live GPS Taipei] zero console errors
+PASS [live en] police section title translated
+PASS [live en] Japan card stays Japanese
+PASS [live en] chip translated
+PASS [live en] police call label translated
+PASS [live en] US card stays English + call label translated
+PASS [live en] zero console errors
+PASS [live ko] police section title translated
+PASS [live ko] Japan card stays Japanese
+PASS [live ko] chip translated
+PASS [live ko] police call label translated
+PASS [live ko] US card stays English + call label translated
+PASS [live ko] zero console errors
+PASS [live ja] police section title translated
+PASS [live ja] Japan card stays Japanese
+PASS [live ja] chip translated
+PASS [live ja] police call label translated
+PASS [live ja] US card stays English + call label translated
+PASS [live ja] zero console errors
+PASS [live zh] police section title translated
+PASS [live zh] Japan card stays Japanese
+PASS [live zh] chip translated
+PASS [live zh] police call label translated
+PASS [live zh] US card stays English + call label translated
+PASS [live zh] zero console errors
+
+97 checks, 0 failures
