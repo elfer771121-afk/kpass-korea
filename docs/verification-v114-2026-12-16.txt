@@ -1,0 +1,209 @@
+K-FreePass v1.1.14 — automated verification (2026-12-16, Playwright Chromium headless)
+Command: python3 tools/verify_v114.py (static server 127.0.0.1:8765)
+Coverage: Polaroid quiz share — 📍 Where (default) + ❓ What toggle, dialog preview, canvas 1080×1320,
+          JPEG download k-freepass-guess-where.jpg + copied caption + localized toast, navigator.share
+          file share (stubbed) + AbortError + failure fallback, EN/KO/JA/ZH labels & dictionaries,
+          390px/320px preset-chip layout (no overlap / overflow), sw.js v1.1.14 cache.
+
+PASS [en] app.js carries Where + What headline
+PASS [en] app.js carries Where + What caption
+PASS [ko] app.js carries Where + What headline
+PASS [ko] app.js carries Where + What caption
+PASS [ja] app.js carries Where + What headline
+PASS [ja] app.js carries Where + What caption
+PASS [zh] app.js carries Where + What headline
+PASS [zh] app.js carries Where + What caption
+PASS index.html has the 2-pill toggle (Where default + What)
+PASS sw.js VERSION is v1.1.14
+PASS [ko] dictionary: "📍 Where" → "📍 어디일까요?"
+PASS [ko] dictionary: "❓ What" → "❓ 무엇일까요?"
+PASS [ko] dictionary: "Share this polaroid" → "이 폴라로이드 공유하기"
+PASS [ko] dictionary: "📤 Share" → "📤 공유(어디일까요?)"
+PASS [ko] dictionary: "Share" → "공유하기"
+PASS [ja] dictionary: "📍 Where" → "📍 ここはどこ？"
+PASS [ja] dictionary: "❓ What" → "❓ これは何？"
+PASS [ja] dictionary: "Share this polaroid" → "このポラロイドをシェア"
+PASS [ja] dictionary: "📤 Share" → "📤 シェア(ここはどこ？)"
+PASS [ja] dictionary: "Share" → "シェアする"
+PASS [zh] dictionary: "📍 Where" → "📍 这是哪里？"
+PASS [zh] dictionary: "❓ What" → "❓ 这是什么？"
+PASS [zh] dictionary: "Share this polaroid" → "分享这张拍立得"
+PASS [zh] dictionary: "📤 Share" → "📤 分享(猜猜这是哪里？)"
+PASS [zh] dictionary: "Share" → "分享"
+PASS served sw.js reports v1.1.14
+PASS service worker cache carries v1.1.14
+PASS static checks: zero console errors
+PASS Snap tab no horizontal overflow at 390px
+PASS Snap tab no horizontal overflow at 320px
+PASS [en] Share button label is localized
+PASS [en] Share + Save + Delete buttons present in order
+PASS [en] action buttons sit inside the polaroid card
+PASS [en] Share label fits its button (no clipped text)
+PASS [en] Save / Delete / Share buttons do not overlap
+PASS [en] share dialog visible
+PASS [en] dialog title localized
+PASS [en] pill labels localized
+PASS [en] default mode is 📍 Where
+PASS [en] preview canvas is 1080×1320
+PASS [en] share button label localized
+PASS [en] mode pills fit their labels
+PASS [en] tapping ❓ What switches mode
+PASS [en] ❓ What redraws the polaroid canvas
+PASS [en] What download filename is k-freepass-guess-where.jpg
+PASS [en] What sample JPEG is 1080×1320
+PASS [en] What download is non-trivial JPEG
+PASS [en] What toast is localized
+PASS [en] What caption copied to clipboard
+PASS [en] dialog closes after sharing
+PASS [en] reopening defaults back to 📍 Where
+PASS [en] Where download filename is k-freepass-guess-where.jpg
+PASS [en] Where sample JPEG is 1080×1320
+PASS [en] Where caption copied to clipboard
+PASS [en] Where and What images differ
+PASS [en] memo card is 1080×1320
+PASS [en] memo card differs from prompt card
+PASS [en] zero console errors
+PASS [en] zero page errors
+PASS [ko] Share button label is localized
+PASS [ko] Share + Save + Delete buttons present in order
+PASS [ko] action buttons sit inside the polaroid card
+PASS [ko] Share label fits its button (no clipped text)
+PASS [ko] Save / Delete / Share buttons do not overlap
+PASS [ko] share dialog visible
+PASS [ko] dialog title localized
+PASS [ko] pill labels localized
+PASS [ko] default mode is 📍 Where
+PASS [ko] preview canvas is 1080×1320
+PASS [ko] share button label localized
+PASS [ko] mode pills fit their labels
+PASS [ko] tapping ❓ What switches mode
+PASS [ko] ❓ What redraws the polaroid canvas
+PASS [ko] What download filename is k-freepass-guess-where.jpg
+PASS [ko] What sample JPEG is 1080×1320
+PASS [ko] What download is non-trivial JPEG
+PASS [ko] What toast is localized
+PASS [ko] What caption copied to clipboard
+PASS [ko] dialog closes after sharing
+PASS [ko] reopening defaults back to 📍 Where
+PASS [ko] Where download filename is k-freepass-guess-where.jpg
+PASS [ko] Where sample JPEG is 1080×1320
+PASS [ko] Where caption copied to clipboard
+PASS [ko] Where and What images differ
+PASS [ko] memo card is 1080×1320
+PASS [ko] memo card differs from prompt card
+PASS [ko] zero console errors
+PASS [ko] zero page errors
+PASS [ja] Share button label is localized
+PASS [ja] Share + Save + Delete buttons present in order
+PASS [ja] action buttons sit inside the polaroid card
+PASS [ja] Share label fits its button (no clipped text)
+PASS [ja] Save / Delete / Share buttons do not overlap
+PASS [ja] share dialog visible
+PASS [ja] dialog title localized
+PASS [ja] pill labels localized
+PASS [ja] default mode is 📍 Where
+PASS [ja] preview canvas is 1080×1320
+PASS [ja] share button label localized
+PASS [ja] mode pills fit their labels
+PASS [ja] tapping ❓ What switches mode
+PASS [ja] ❓ What redraws the polaroid canvas
+PASS [ja] What download filename is k-freepass-guess-where.jpg
+PASS [ja] What sample JPEG is 1080×1320
+PASS [ja] What download is non-trivial JPEG
+PASS [ja] What toast is localized
+PASS [ja] What caption copied to clipboard
+PASS [ja] dialog closes after sharing
+PASS [ja] reopening defaults back to 📍 Where
+PASS [ja] Where download filename is k-freepass-guess-where.jpg
+PASS [ja] Where sample JPEG is 1080×1320
+PASS [ja] Where caption copied to clipboard
+PASS [ja] Where and What images differ
+PASS [ja] memo card is 1080×1320
+PASS [ja] memo card differs from prompt card
+PASS [ja] zero console errors
+PASS [ja] zero page errors
+PASS [zh] Share button label is localized
+PASS [zh] Share + Save + Delete buttons present in order
+PASS [zh] action buttons sit inside the polaroid card
+PASS [zh] Share label fits its button (no clipped text)
+PASS [zh] Save / Delete / Share buttons do not overlap
+PASS [zh] share dialog visible
+PASS [zh] dialog title localized
+PASS [zh] pill labels localized
+PASS [zh] default mode is 📍 Where
+PASS [zh] preview canvas is 1080×1320
+PASS [zh] share button label localized
+PASS [zh] mode pills fit their labels
+PASS [zh] tapping ❓ What switches mode
+PASS [zh] ❓ What redraws the polaroid canvas
+PASS [zh] What download filename is k-freepass-guess-where.jpg
+PASS [zh] What sample JPEG is 1080×1320
+PASS [zh] What download is non-trivial JPEG
+PASS [zh] What toast is localized
+PASS [zh] What caption copied to clipboard
+PASS [zh] dialog closes after sharing
+PASS [zh] reopening defaults back to 📍 Where
+PASS [zh] Where download filename is k-freepass-guess-where.jpg
+PASS [zh] Where sample JPEG is 1080×1320
+PASS [zh] Where caption copied to clipboard
+PASS [zh] Where and What images differ
+PASS [zh] memo card is 1080×1320
+PASS [zh] memo card differs from prompt card
+PASS [zh] zero console errors
+PASS [zh] zero page errors
+PASS [en] navigator.canShare called with 1 file
+PASS [en] navigator.share receives k-freepass-guess-where.jpg
+PASS [en] navigator.share title is Where headline
+PASS [en] navigator.share text is Where caption
+PASS [en] dialog closes after navigator.share resolves
+PASS [en] What mode navigator.share title is What headline
+PASS [en] What mode navigator.share text is What caption
+PASS [en] share-sheet path: zero console errors
+PASS [ko] navigator.canShare called with 1 file
+PASS [ko] navigator.share receives k-freepass-guess-where.jpg
+PASS [ko] navigator.share title is Where headline
+PASS [ko] navigator.share text is Where caption
+PASS [ko] dialog closes after navigator.share resolves
+PASS [ko] What mode navigator.share title is What headline
+PASS [ko] What mode navigator.share text is What caption
+PASS [ko] share-sheet path: zero console errors
+PASS [en] AbortError keeps the share dialog open
+PASS [en] AbortError shows no error toast
+PASS [en] share failure falls back to download
+PASS [en] share failure copies caption
+PASS [en 390] all 8 preset chips rendered
+PASS [en 390] no preset chip overflows its own box
+PASS [en 390] preset chips stay inside the viewport
+PASS [en 390] no two preset chips overlap
+PASS [en 390] preset names stay inside their chip
+PASS [en 390] chips wrap into multiple clean rows
+PASS [en] presets view zero console errors
+PASS [ko 390] all 8 preset chips rendered
+PASS [ko 390] no preset chip overflows its own box
+PASS [ko 390] preset chips stay inside the viewport
+PASS [ko 390] no two preset chips overlap
+PASS [ko 390] preset names stay inside their chip
+PASS [ko 390] chips wrap into multiple clean rows
+PASS [ko] presets view zero console errors
+PASS [ja 390] all 8 preset chips rendered
+PASS [ja 390] no preset chip overflows its own box
+PASS [ja 390] preset chips stay inside the viewport
+PASS [ja 390] no two preset chips overlap
+PASS [ja 390] preset names stay inside their chip
+PASS [ja 390] chips wrap into multiple clean rows
+PASS [ja] presets view zero console errors
+PASS [zh 390] all 8 preset chips rendered
+PASS [zh 390] no preset chip overflows its own box
+PASS [zh 390] preset chips stay inside the viewport
+PASS [zh 390] no two preset chips overlap
+PASS [zh 390] preset names stay inside their chip
+PASS [zh 390] chips wrap into multiple clean rows
+PASS [zh] presets view zero console errors
+PASS [en 320] no preset chip overflows its own box
+PASS [en 320] no preset chips overlap
+PASS [en 320] no horizontal overflow
+PASS [ko 320] no preset chip overflows its own box
+PASS [ko 320] no preset chips overlap
+PASS [ko 320] no horizontal overflow
+
+200 checks, 0 failures
