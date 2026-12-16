@@ -1,0 +1,352 @@
+K-FreePass v1.1.15 — automated verification (2026-12-16, Playwright Chromium headless)
+Command: python3 tools/verify_v115.py (static server 127.0.0.1:8767)
+Coverage: offline country emergency directory in the Survival tab — 9 countries, tel: links,
+          📍 GPS auto-detect from lat/lon boxes (33 mocked cities incl. Fukuoka, Dublin, Toronto,
+          Urumqi, Delhi/Kyiv “no match”), the existing “Use my location” button, manual dropdown +
+          reload persistence, blocked-permission message, EN/KO/JA/ZH labels/dictionaries/rules,
+          390px/320px layout, sw.js v1.1.15 cache, and the Nearby Essentials 2-column tile
+          grid (2/3/4 columns by width, even rows, Korean keyword chips, GPS centred state).
+
+PASS sw.js VERSION is v1.1.15
+PASS index.html has the country bar
+PASS index.html keeps the Korean grid + an empty dynamic grid
+PASS app.js carries the directory and the bounding boxes
+PASS no external API or network call in the country code
+PASS styles.css styles the country bar
+PASS served sw.js reports v1.1.15
+PASS service worker cache carries v1.1.15
+PASS static checks: zero console errors
+PASS default country is South Korea
+PASS default status names South Korea
+PASS default dials are 112/119/1330/1339/1345/120
+PASS Korean grid is the hand-written one (visible)
+PASS dynamic grid is hidden for Korea
+PASS section title is the country-aware one
+PASS 📍 button label
+PASS Country label
+PASS privacy note is present
+PASS all 9 countries are in the dropdown
+PASS every dial is a tel: link
+PASS default view: zero console errors
+PASS [manual jp] dials
+PASS [manual jp] status names the country
+PASS [manual us] dials
+PASS [manual us] status names the country
+PASS [manual gb] dials
+PASS [manual gb] status names the country
+PASS [manual eu] dials
+PASS [manual eu] status names the country
+PASS [manual cn] dials
+PASS [manual cn] status names the country
+PASS [manual tw] dials
+PASS [manual tw] status names the country
+PASS [manual th] dials
+PASS [manual th] status names the country
+PASS [manual au] dials
+PASS [manual au] status names the country
+PASS [manual kr] dials
+PASS [manual kr] status names the country
+PASS manual United Kingdom shows 999 + 111
+PASS manual United Kingdom status
+PASS saved country survives a reload
+PASS saved country status says “saved choice”
+PASS saved country dials
+PASS manual + reload: zero console errors
+PASS “Use my location” (Airport Mode) switches the country to Japan
+PASS “Use my location” status is the GPS one
+PASS “Use my location”: zero console errors
+PASS blocked location keeps Korea and says to pick a country
+PASS blocked location leaves the cards intact
+PASS [390px] no horizontal overflow
+PASS [390px] country select fits the screen
+PASS [390px] every number stays inside its card
+PASS [390px] JNTO number uses the smaller type
+PASS [390px] still no overflow after rendering
+PASS [390px] zero console errors
+PASS [320px] no horizontal overflow
+PASS [320px] country select fits the screen
+PASS [320px] every number stays inside its card
+PASS [320px] JNTO number uses the smaller type
+PASS [320px] still no overflow after rendering
+PASS [320px] zero console errors
+PASS [en] button label translated
+PASS [en] country label translated
+PASS [en] section title translated
+PASS [en] default status translated
+PASS [en] dropdown options translated
+PASS [en] manual pick status translated
+PASS [en] Thailand tourist police title translated
+PASS [en] Japan cards translated
+PASS [en] United Kingdom cards translated
+PASS [en] GPS status translated
+PASS [en] GPS switched the cards
+PASS [en] zero console errors
+PASS [ko] button label translated
+PASS [ko] country label translated
+PASS [ko] section title translated
+PASS [ko] default status translated
+PASS [ko] dropdown options translated
+PASS [ko] manual pick status translated
+PASS [ko] Thailand tourist police title translated
+PASS [ko] Japan cards translated
+PASS [ko] United Kingdom cards translated
+PASS [ko] GPS status translated
+PASS [ko] GPS switched the cards
+PASS [ko] zero console errors
+PASS [ja] button label translated
+PASS [ja] country label translated
+PASS [ja] section title translated
+PASS [ja] default status translated
+PASS [ja] dropdown options translated
+PASS [ja] manual pick status translated
+PASS [ja] Thailand tourist police title translated
+PASS [ja] Japan cards translated
+PASS [ja] United Kingdom cards translated
+PASS [ja] GPS status translated
+PASS [ja] GPS switched the cards
+PASS [ja] zero console errors
+PASS [zh] button label translated
+PASS [zh] country label translated
+PASS [zh] section title translated
+PASS [zh] default status translated
+PASS [zh] dropdown options translated
+PASS [zh] manual pick status translated
+PASS [zh] Thailand tourist police title translated
+PASS [zh] Japan cards translated
+PASS [zh] United Kingdom cards translated
+PASS [zh] GPS status translated
+PASS [zh] GPS switched the cards
+PASS [zh] zero console errors
+PASS [nearby 390px] 8 facility tiles render
+PASS [nearby 390px] grid uses 2 columns
+PASS [nearby 390px] tiles in a row share one height
+PASS [nearby 390px] every label stays inside its tile
+PASS [nearby 390px] no label is clipped
+PASS [nearby 390px] hints stay inside their tile
+PASS [nearby 390px] every tile carries its Korean keyword
+PASS [nearby 390px] tiles are tappable (>= 100 px tall)
+PASS [nearby 390px] tiles link to NAVER Map searches
+PASS [nearby 390px] search queries are attached
+PASS [nearby 390px] restaurant banner stays a wide row
+PASS [nearby 390px] no horizontal overflow
+PASS [nearby 390px] zero console errors
+PASS [nearby 320px] 8 facility tiles render
+PASS [nearby 320px] grid uses 2 columns
+PASS [nearby 320px] tiles in a row share one height
+PASS [nearby 320px] every label stays inside its tile
+PASS [nearby 320px] no label is clipped
+PASS [nearby 320px] hints stay inside their tile
+PASS [nearby 320px] every tile carries its Korean keyword
+PASS [nearby 320px] tiles are tappable (>= 100 px tall)
+PASS [nearby 320px] tiles link to NAVER Map searches
+PASS [nearby 320px] search queries are attached
+PASS [nearby 320px] restaurant banner stays a wide row
+PASS [nearby 320px] no horizontal overflow
+PASS [nearby 320px] zero console errors
+PASS [nearby 768px] 8 facility tiles render
+PASS [nearby 768px] grid uses 3 columns
+PASS [nearby 768px] tiles in a row share one height
+PASS [nearby 768px] every label stays inside its tile
+PASS [nearby 768px] no label is clipped
+PASS [nearby 768px] hints stay inside their tile
+PASS [nearby 768px] every tile carries its Korean keyword
+PASS [nearby 768px] tiles are tappable (>= 100 px tall)
+PASS [nearby 768px] tiles link to NAVER Map searches
+PASS [nearby 768px] search queries are attached
+PASS [nearby 768px] restaurant banner stays a wide row
+PASS [nearby 768px] no horizontal overflow
+PASS [nearby 768px] zero console errors
+PASS [nearby 1100px] 8 facility tiles render
+PASS [nearby 1100px] grid uses 4 columns
+PASS [nearby 1100px] tiles in a row share one height
+PASS [nearby 1100px] every label stays inside its tile
+PASS [nearby 1100px] no label is clipped
+PASS [nearby 1100px] hints stay inside their tile
+PASS [nearby 1100px] every tile carries its Korean keyword
+PASS [nearby 1100px] tiles are tappable (>= 100 px tall)
+PASS [nearby 1100px] tiles link to NAVER Map searches
+PASS [nearby 1100px] search queries are attached
+PASS [nearby 1100px] restaurant banner stays a wide row
+PASS [nearby 1100px] no horizontal overflow
+PASS [nearby 1100px] zero console errors
+PASS [nearby GPS] all tiles switch to the centred state
+PASS [nearby GPS] all tiles carry the centre coordinates
+PASS [nearby GPS] all hrefs are centred on the position
+PASS [nearby GPS] zero console errors
+PASS [nearby ko] facility labels translated
+PASS [nearby ko] Korean keyword chips stay Korean
+PASS [nearby ko] zero console errors
+PASS [nearby ja] facility labels translated (not English)
+PASS [nearby ja] Korean keyword chips stay Korean
+PASS [nearby ja] zero console errors
+PASS [nearby zh] facility labels translated (not English)
+PASS [nearby zh] Korean keyword chips stay Korean
+PASS [nearby zh] zero console errors
+PASS [GPS Seoul] country is kr
+PASS [GPS Seoul] dials are ['112', '119', '1330', '1339', '1345', '120']
+PASS [GPS Seoul] status reads “Detected by GPS”
+PASS [GPS Seoul] status highlights the result
+PASS [GPS Seoul] zero console errors
+PASS [GPS Busan] country is kr
+PASS [GPS Busan] dials are ['112', '119', '1330', '1339', '1345', '120']
+PASS [GPS Busan] status reads “Detected by GPS”
+PASS [GPS Busan] status highlights the result
+PASS [GPS Busan] zero console errors
+PASS [GPS Jeju] country is kr
+PASS [GPS Jeju] dials are ['112', '119', '1330', '1339', '1345', '120']
+PASS [GPS Jeju] status reads “Detected by GPS”
+PASS [GPS Jeju] status highlights the result
+PASS [GPS Jeju] zero console errors
+PASS [GPS Tokyo] country is jp
+PASS [GPS Tokyo] dials are ['110', '119', '050-3816-2787']
+PASS [GPS Tokyo] status reads “Detected by GPS”
+PASS [GPS Tokyo] status highlights the result
+PASS [GPS Tokyo] zero console errors
+PASS [GPS Osaka] country is jp
+PASS [GPS Osaka] dials are ['110', '119', '050-3816-2787']
+PASS [GPS Osaka] status reads “Detected by GPS”
+PASS [GPS Osaka] status highlights the result
+PASS [GPS Osaka] zero console errors
+PASS [GPS Fukuoka] country is jp
+PASS [GPS Fukuoka] dials are ['110', '119', '050-3816-2787']
+PASS [GPS Fukuoka] status reads “Detected by GPS”
+PASS [GPS Fukuoka] status highlights the result
+PASS [GPS Fukuoka] zero console errors
+PASS [GPS Sapporo] country is jp
+PASS [GPS Sapporo] dials are ['110', '119', '050-3816-2787']
+PASS [GPS Sapporo] status reads “Detected by GPS”
+PASS [GPS Sapporo] status highlights the result
+PASS [GPS Sapporo] zero console errors
+PASS [GPS Naha] country is jp
+PASS [GPS Naha] dials are ['110', '119', '050-3816-2787']
+PASS [GPS Naha] status reads “Detected by GPS”
+PASS [GPS Naha] status highlights the result
+PASS [GPS Naha] zero console errors
+PASS [GPS Taipei] country is tw
+PASS [GPS Taipei] dials are ['110', '119']
+PASS [GPS Taipei] status reads “Detected by GPS”
+PASS [GPS Taipei] status highlights the result
+PASS [GPS Taipei] zero console errors
+PASS [GPS Bangkok] country is th
+PASS [GPS Bangkok] dials are ['191', '1669', '1155']
+PASS [GPS Bangkok] status reads “Detected by GPS”
+PASS [GPS Bangkok] status highlights the result
+PASS [GPS Bangkok] zero console errors
+PASS [GPS Sydney] country is au
+PASS [GPS Sydney] dials are ['000', '112']
+PASS [GPS Sydney] status reads “Detected by GPS”
+PASS [GPS Sydney] status highlights the result
+PASS [GPS Sydney] zero console errors
+PASS [GPS London] country is gb
+PASS [GPS London] dials are ['999', '111']
+PASS [GPS London] status reads “Detected by GPS”
+PASS [GPS London] status highlights the result
+PASS [GPS London] zero console errors
+PASS [GPS Dublin] country is eu
+PASS [GPS Dublin] dials are ['112']
+PASS [GPS Dublin] status reads “Detected by GPS”
+PASS [GPS Dublin] status highlights the result
+PASS [GPS Dublin] zero console errors
+PASS [GPS Paris] country is eu
+PASS [GPS Paris] dials are ['112']
+PASS [GPS Paris] status reads “Detected by GPS”
+PASS [GPS Paris] status highlights the result
+PASS [GPS Paris] zero console errors
+PASS [GPS Berlin] country is eu
+PASS [GPS Berlin] dials are ['112']
+PASS [GPS Berlin] status reads “Detected by GPS”
+PASS [GPS Berlin] status highlights the result
+PASS [GPS Berlin] zero console errors
+PASS [GPS Rome] country is eu
+PASS [GPS Rome] dials are ['112']
+PASS [GPS Rome] status reads “Detected by GPS”
+PASS [GPS Rome] status highlights the result
+PASS [GPS Rome] zero console errors
+PASS [GPS Madrid] country is eu
+PASS [GPS Madrid] dials are ['112']
+PASS [GPS Madrid] status reads “Detected by GPS”
+PASS [GPS Madrid] status highlights the result
+PASS [GPS Madrid] zero console errors
+PASS [GPS Lisbon] country is eu
+PASS [GPS Lisbon] dials are ['112']
+PASS [GPS Lisbon] status reads “Detected by GPS”
+PASS [GPS Lisbon] status highlights the result
+PASS [GPS Lisbon] zero console errors
+PASS [GPS Athens] country is eu
+PASS [GPS Athens] dials are ['112']
+PASS [GPS Athens] status reads “Detected by GPS”
+PASS [GPS Athens] status highlights the result
+PASS [GPS Athens] zero console errors
+PASS [GPS Warsaw] country is eu
+PASS [GPS Warsaw] dials are ['112']
+PASS [GPS Warsaw] status reads “Detected by GPS”
+PASS [GPS Warsaw] status highlights the result
+PASS [GPS Warsaw] zero console errors
+PASS [GPS Stockholm] country is eu
+PASS [GPS Stockholm] dials are ['112']
+PASS [GPS Stockholm] status reads “Detected by GPS”
+PASS [GPS Stockholm] status highlights the result
+PASS [GPS Stockholm] zero console errors
+PASS [GPS Reykjavik] country is eu
+PASS [GPS Reykjavik] dials are ['112']
+PASS [GPS Reykjavik] status reads “Detected by GPS”
+PASS [GPS Reykjavik] status highlights the result
+PASS [GPS Reykjavik] zero console errors
+PASS [GPS New York] country is us
+PASS [GPS New York] dials are ['911']
+PASS [GPS New York] status reads “Detected by GPS”
+PASS [GPS New York] status highlights the result
+PASS [GPS New York] zero console errors
+PASS [GPS Los Angeles] country is us
+PASS [GPS Los Angeles] dials are ['911']
+PASS [GPS Los Angeles] status reads “Detected by GPS”
+PASS [GPS Los Angeles] status highlights the result
+PASS [GPS Los Angeles] zero console errors
+PASS [GPS Chicago] country is us
+PASS [GPS Chicago] dials are ['911']
+PASS [GPS Chicago] status reads “Detected by GPS”
+PASS [GPS Chicago] status highlights the result
+PASS [GPS Chicago] zero console errors
+PASS [GPS Anchorage] country is us
+PASS [GPS Anchorage] dials are ['911']
+PASS [GPS Anchorage] status reads “Detected by GPS”
+PASS [GPS Anchorage] status highlights the result
+PASS [GPS Anchorage] zero console errors
+PASS [GPS Honolulu] country is us
+PASS [GPS Honolulu] dials are ['911']
+PASS [GPS Honolulu] status reads “Detected by GPS”
+PASS [GPS Honolulu] status highlights the result
+PASS [GPS Honolulu] zero console errors
+PASS [GPS Toronto] country is us
+PASS [GPS Toronto] dials are ['911']
+PASS [GPS Toronto] status reads “Detected by GPS”
+PASS [GPS Toronto] status highlights the result
+PASS [GPS Toronto] zero console errors
+PASS [GPS Vancouver] country is us
+PASS [GPS Vancouver] dials are ['911']
+PASS [GPS Vancouver] status reads “Detected by GPS”
+PASS [GPS Vancouver] status highlights the result
+PASS [GPS Vancouver] zero console errors
+PASS [GPS Beijing] country is cn
+PASS [GPS Beijing] dials are ['110', '120', '119']
+PASS [GPS Beijing] status reads “Detected by GPS”
+PASS [GPS Beijing] status highlights the result
+PASS [GPS Beijing] zero console errors
+PASS [GPS Shanghai] country is cn
+PASS [GPS Shanghai] dials are ['110', '120', '119']
+PASS [GPS Shanghai] status reads “Detected by GPS”
+PASS [GPS Shanghai] status highlights the result
+PASS [GPS Shanghai] zero console errors
+PASS [GPS Urumqi] country is cn
+PASS [GPS Urumqi] dials are ['110', '120', '119']
+PASS [GPS Urumqi] status reads “Detected by GPS”
+PASS [GPS Urumqi] status highlights the result
+PASS [GPS Urumqi] zero console errors
+PASS [GPS Delhi] unlisted country keeps a valid selection and says so
+PASS [GPS Delhi] falls back to a complete card set
+PASS [GPS Delhi] zero console errors
+PASS [GPS Kyiv] unlisted country keeps a valid selection and says so
+PASS [GPS Kyiv] falls back to a complete card set
+PASS [GPS Kyiv] zero console errors
+
+341 checks, 0 failures
