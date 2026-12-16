@@ -635,7 +635,7 @@ window.KPASS_I18N_DICT.ko = {
   "Point at what you want to keep, then tap Capture.": "남기고 싶은 것을 비추고 촬영을 누르세요.",
   "The camera is still starting — try again in a second.": "카메라가 아직 준비 중입니다 — 잠시 후 다시 눌러주세요.",
   "Camera preview isn’t available here — opening your camera instead.": "여기서는 카메라 미리보기를 쓸 수 없어 휴대폰 카메라를 대신 열었습니다.",
-  "The camera feed stays on this device and is never recorded or uploaded.": "카메라 화면은 이 기기 안에만 머물며 기록·업로드되지 않습니다.",  "Photos are shrunk to 720px and kept only in this browser. The full-size photo stays in your phone’s gallery — on iPhone, long-press a polaroid to save it to Photos.": "사진은 720px로 줄여 이 브라우저에만 저장됩니다. 원본은 휴대폰 갤러리에 그대로 남아 있습니다 — 아이폰에서는 폴라로이드를 길게 눌러 사진 앱에 저장하세요.",
+  "The camera feed stays on this device and is never recorded or uploaded.": "카메라 화면은 이 기기 안에만 머물며 기록·업로드되지 않습니다.",  "Up to 100 photos are shrunk to 720px and kept only in this browser. The full-size photo stays in your phone’s gallery — on iPhone, long-press a polaroid to save it to Photos.": "사진은 최대 100장까지 720px로 줄여 이 브라우저에만 저장됩니다. 원본은 휴대폰 갤러리에 그대로 남아 있습니다 — 아이폰에서는 폴라로이드를 길게 눌러 사진 앱에 저장하세요.",
   "Clearing this browser’s data deletes these polaroids. They are never uploaded, so keep the ones you love in your gallery too.": "브라우저 데이터를 지우면 이 폴라로이드도 함께 사라집니다. 어디에도 업로드되지 않으니 마음에 드는 사진은 갤러리에도 남겨두세요.",
   "One-line note": "한 줄 메모",
   "Note for this polaroid": "이 폴라로이드 메모",

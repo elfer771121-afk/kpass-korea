@@ -635,7 +635,7 @@ window.KPASS_I18N_DICT.ja = {
   "Point at what you want to keep, then tap Capture.": "残したいものを写して「撮影」を押してください。",
   "The camera is still starting — try again in a second.": "カメラの準備中です — 少し待ってからもう一度押してください。",
   "Camera preview isn’t available here — opening your camera instead.": "ここではカメラのプレビューを使えないため、端末のカメラを開きました。",
-  "The camera feed stays on this device and is never recorded or uploaded.": "カメラ映像はこの端末内にとどまり、記録・送信されることはありません。",  "Photos are shrunk to 720px and kept only in this browser. The full-size photo stays in your phone’s gallery — on iPhone, long-press a polaroid to save it to Photos.": "写真は720pxに縮小され、このブラウザにだけ保存されます。元の写真はスマホのアルバムに残っています — iPhoneではポラロイドを長押しすると「写真」に保存できます。",
+  "The camera feed stays on this device and is never recorded or uploaded.": "カメラ映像はこの端末内にとどまり、記録・送信されることはありません。",  "Up to 100 photos are shrunk to 720px and kept only in this browser. The full-size photo stays in your phone’s gallery — on iPhone, long-press a polaroid to save it to Photos.": "写真は最大100枚まで720pxに縮小され、このブラウザにだけ保存されます。元の写真はスマホのアルバムに残っています — iPhoneではポラロイドを長押しすると「写真」に保存できます。",
   "Clearing this browser’s data deletes these polaroids. They are never uploaded, so keep the ones you love in your gallery too.": "ブラウザのデータを消すとこのポラロイドも消えます。どこにも送信されないので、気に入った写真はアルバムにも残しておきましょう。",
   "One-line note": "ひとことメモ",
   "Note for this polaroid": "このポラロイドのメモ",

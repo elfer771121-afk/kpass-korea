@@ -635,7 +635,7 @@ window.KPASS_I18N_DICT.zh = {
   "Point at what you want to keep, then tap Capture.": "对准想留下的画面，然后点“拍摄”。",
   "The camera is still starting — try again in a second.": "相机还在启动，请稍后再按一次。",
   "Camera preview isn’t available here — opening your camera instead.": "这里无法使用相机预览，已改为打开手机相机。",
-  "The camera feed stays on this device and is never recorded or uploaded.": "相机画面只留在本机，不会被录制或上传。",  "Photos are shrunk to 720px and kept only in this browser. The full-size photo stays in your phone’s gallery — on iPhone, long-press a polaroid to save it to Photos.": "照片会缩小到720px，只保存在这个浏览器里。原图仍留在手机相册中 — iPhone 上长按拍立得即可存到“照片”。",
+  "The camera feed stays on this device and is never recorded or uploaded.": "相机画面只留在本机，不会被录制或上传。",  "Up to 100 photos are shrunk to 720px and kept only in this browser. The full-size photo stays in your phone’s gallery — on iPhone, long-press a polaroid to save it to Photos.": "照片最多保存100张，会缩小到720px，只保存在这个浏览器里。原图仍留在手机相册中 — iPhone 上长按拍立得即可存到“照片”。",
   "Clearing this browser’s data deletes these polaroids. They are never uploaded, so keep the ones you love in your gallery too.": "清除浏览器数据会一并删掉这些拍立得。它们从不上传，所以喜欢的照片也请在相册里留一份。",
   "One-line note": "一句话备注",
   "Note for this polaroid": "这张拍立得的备注",
