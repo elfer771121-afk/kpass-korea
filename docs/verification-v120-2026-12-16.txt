@@ -1,0 +1,58 @@
+K-FreePass v1.1.20 — intro splash halved — automated verification (2026-12-16, Playwright Chromium headless)
+Command: python3 tools/verify_v120.py (static server 127.0.0.1:8772)
+Coverage: timing constants halved (2.3 s -> 1.15 s close, 0.4 s -> 0.2 s fade,
+          420 -> 220 ms removal, 2.1 s -> 1.05 s progress bar), sw.js v1.1.20, deploy copy
+          identical; fresh load shows the splash covering the viewport, measured auto-close
+          and removal times in the live DOM, tap-anywhere skip, ?lang=ja still Japanese,
+          390 px and 320 px layout, zero console errors.
+
+PASS index.html: splash fade transition is 0.2s (was 0.4s)
+PASS index.html: progress bar fills in 1.05s (was 2.1s)
+PASS index.html: closeIntro timer is 1150ms (was 2300ms)
+PASS index.html: node removal timer is 220ms (was 420ms)
+PASS index.html: no leftovers of the old timings
+PASS sw.js VERSION is v1.1.20
+PASS sw.js cache name follows VERSION
+PASS README: Koko intro now says 1.15-second
+PASS README: updating section says current v1.1.20
+PASS deploy/kpass-korea/index.html matches the project file
+PASS deploy/kpass-korea/sw.js matches the project file
+PASS deploy/kpass-korea/README.md matches the project file
+PASS [fresh /] intro is present at DOMContentLoaded
+PASS [fresh /] intro is fully opaque and visible
+PASS [fresh /] intro sits above everything (z-index 9999)
+PASS [fresh /] intro covers the whole viewport
+PASS [fresh /] intro shows K-FreePass + Tap anywhere to skip
+PASS [fresh /] intro transition is 0.2s
+PASS [fresh /] progress bar animates kpassLoad in 1.05s
+PASS [fresh /] no horizontal overflow while intro is up
+PASS [fresh /] intro auto-closes at ~1150ms (measured)
+PASS [fresh /] intro node is removed at ~1370ms (measured)
+PASS [fresh /] close moment is half the old 2300ms (<= 1300ms)
+PASS [fresh /] fade-out lasts ~220ms
+PASS [fresh /] intro is gone from the DOM afterwards
+PASS [fresh /] page is interactive after the splash (hero heading present)
+PASS [fresh /] no horizontal overflow after the splash
+PASS [fresh /] zero console errors
+PASS [tap skip] intro still up before the tap
+PASS [tap skip] tap starts the fade at once (opacity 0, hidden)
+PASS [tap skip] node is removed within ~220ms of the tap
+PASS [tap skip] intro gone before the 1150ms auto timer would have fired
+PASS [tap skip] zero console errors
+PASS [?lang=ja] intro shows on the Japanese page too
+PASS [?lang=ja] Japanese first paint: <html lang="ja">
+PASS [?lang=ja] intro layout has no horizontal overflow
+PASS [?lang=ja] intro still shows K-FreePass
+PASS [?lang=ja] intro auto-closes at ~1150ms (measured)
+PASS [?lang=ja] intro removed afterwards
+PASS [?lang=ja] language switch shows ja
+PASS [?lang=ja] <html lang> is ja
+PASS [?lang=ja] hero heading is Japanese
+PASS [?lang=ja] no horizontal overflow after the splash
+PASS [?lang=ja] zero console errors
+PASS [320px] intro covers the 320x640 viewport
+PASS [320px] no horizontal overflow while intro is up
+PASS [320px] intro cleared itself in the halved time and is gone
+PASS [320px] zero console errors
+
+48 checks, 0 failures

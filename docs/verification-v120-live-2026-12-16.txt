@@ -1,0 +1,47 @@
+K-FreePass v1.1.20 — LIVE verification of the halved intro splash on https://elfer771121-afk.github.io/kpass-korea/ (2026-12-16, Playwright Chromium headless)
+Command: python3 tools/verify_v120_live.py
+Coverage: HTTP 200 for the live shell and README, live sw.js v1.1.20 + cache, the live
+          index.html carrying the halved timings; rendered splash at launch, measured
+          auto-close (~1150 ms) and removal (~1370 ms), tap-anywhere skip, ?lang=ja still
+          Japanese, 390 px layout, zero console errors.
+
+PASS live / answers HTTP 200
+PASS live index.html answers HTTP 200
+PASS live sw.js answers HTTP 200
+PASS live README.md answers HTTP 200
+PASS live sw.js reports v1.1.20
+PASS live HTML carries the 1150ms close timer
+PASS live HTML carries the 0.2s fade
+PASS live HTML carries the 220ms removal timer
+PASS live HTML carries the 1.05s progress bar
+PASS live README describes the 1.15-second splash
+PASS [live /] intro is present at DOMContentLoaded
+PASS [live /] intro is opaque, visible, z-index 9999
+PASS [live /] intro covers the whole viewport
+PASS [live /] intro shows K-FreePass + Tap anywhere to skip
+PASS [live /] transition is 0.2s
+PASS [live /] progress bar animates kpassLoad in 1.05s
+PASS [live /] no horizontal overflow while intro is up
+PASS [live /] intro auto-closes at ~1150ms (measured)
+PASS [live /] intro node is removed at ~1370ms (measured)
+PASS [live /] intro is gone from the DOM afterwards
+PASS [live /] page is interactive after the splash (English hero)
+PASS [live /] no horizontal overflow after the splash
+PASS [live /] service worker cache is kpass-v1.1.20
+PASS [live /] zero console errors
+PASS [live tap skip] tap starts the fade at once (opacity 0, hidden)
+PASS [live tap skip] node is removed within ~220ms of the tap
+PASS [live tap skip] intro gone before the 1150ms auto timer would have fired
+PASS [live tap skip] zero console errors
+PASS [live ?lang=ja] intro shows on the Japanese page too
+PASS [live ?lang=ja] Japanese first paint: <html lang="ja">
+PASS [live ?lang=ja] no horizontal overflow while intro is up
+PASS [live ?lang=ja] intro auto-closes at ~1150ms (measured)
+PASS [live ?lang=ja] intro removed afterwards
+PASS [live ?lang=ja] language switch shows ja
+PASS [live ?lang=ja] <html lang> is ja
+PASS [live ?lang=ja] hero heading is Japanese
+PASS [live ?lang=ja] no horizontal overflow after the splash
+PASS [live ?lang=ja] zero console errors
+
+38 checks, 0 failures
