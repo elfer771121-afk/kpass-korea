@@ -1,0 +1,150 @@
+K-FreePass v1.1.17 — automated verification (2026-12-16, Playwright Chromium headless)
+Command: python3 tools/verify_v117.py (static server 127.0.0.1:8769)
+Coverage: “🔗 Share K-FreePass” — header icon (>=480 px), Cards hero pill, Survival share card and
+          footer link open the modal; ✕ / backdrop / Escape close it with focus restored and trapped;
+          offline v4-Q QR painted as inline SVG and decoded with OpenCV at 320/390/desktop, light +
+          dark and with the network off; 📋 Copy link + clipboard-failure fallback; 📱 navigator.share
+          payload (title/text/url), AbortError silence, failure and no-Web-Share fallbacks;
+          EN/KO/JA/ZH strings, toasts and share payload; 320/480/768/1120 layout; sw.js v1.1.17 cache;
+          no external QR service; zero console errors.
+
+PASS sw.js VERSION is v1.1.17
+PASS app.js holds the share module (URL, matrix, SVG builder, init)
+PASS app.js calls navigator.share with title + text + url
+PASS app.js falls back to the clipboard when sharing is unavailable
+PASS no external QR service is referenced
+PASS the QR is inline SVG (no canvas/image/fetch for the code)
+PASS QR matrix is a v4 code (33x33 modules)
+PASS index.html has the modal, the header icon, the hero pill, the Survival card and the footer link
+PASS index.html modal has QR host, URL, native share and copy buttons
+PASS styles.css styles the pill, the sheet and a white QR card
+PASS QR matrix is up to date (tools/make-share-qr.py --check)
+PASS [ko] dictionary has every v1.1.17 string
+PASS [ja] dictionary has every v1.1.17 string
+PASS [zh] dictionary has every v1.1.17 string
+PASS ko.js still parses as a dict (sanity)
+PASS served sw.js reports v1.1.17
+PASS service worker cache carries v1.1.17
+PASS static checks: zero console errors
+PASS [390] header share icon is out of the way on a narrow phone
+PASS [390] hero pill sits in the first screen and is a comfortable tap target
+PASS [390] hero pill text + share glyph
+PASS [390] hero pill opens the modal
+PASS [390] opening the modal focuses the dialog and locks the page behind it
+PASS [390] QR SVG is painted
+PASS [390] ✕ closes the modal and gives focus back to the pill
+PASS [390] footer link opens the modal
+PASS [390] Escape closes the modal
+PASS [390] backdrop tap closes the modal
+PASS [390] focus trap keeps Tab inside the dialog
+PASS [390] Survival card heading
+PASS [390] Survival card opens the modal
+PASS [390] zero console errors (entry points)
+PASS [1120] header share icon is visible
+PASS [1120] header share icon has a label
+PASS [1120] header icon opens the modal
+PASS [1120] zero console errors (desktop)
+PASS QR SVG viewBox adds a 4-module quiet zone (41 = 33 + 4 + 4)
+PASS QR host carries a translatable label
+PASS QR is one crisp path on a white plate (no image, no external reference)
+PASS [QR light 390px] decodes to the live K-FreePass URL
+PASS [QR light 390px] zero console errors
+PASS [QR light 320px] decodes to the live K-FreePass URL
+PASS [QR light 320px] zero console errors
+PASS [QR light 1120px] decodes to the live K-FreePass URL
+PASS [QR light 1120px] zero console errors
+PASS [QR dark 390px] decodes to the live K-FreePass URL
+PASS [QR dark 390px] zero console errors
+PASS [copy] clipboard holds the live URL
+PASS [copy] toast confirms the copy
+PASS [copy] the modal stays open after copying
+PASS [copy] failure shows the long-press fallback
+PASS [share ok] navigator.share gets title, text and URL
+PASS [share ok] no toast (user completed or dismissed the sheet)
+PASS [share ok] zero console errors
+PASS [share abort] navigator.share gets title, text and URL
+PASS [share abort] no toast (user completed or dismissed the sheet)
+PASS [share abort] zero console errors
+PASS [share fail] navigator.share gets title, text and URL
+PASS [share fail] toast: Link copied — paste it into any chat or 
+PASS [share fail] the link is copied as the fallback
+PASS [share fail] zero console errors
+PASS [share none] navigator.share is not offered
+PASS [share none] toast: Sharing isn’t available in this browser 
+PASS [share none] the link is copied as the fallback
+PASS [share none] zero console errors
+PASS [share fail + no clipboard] toast admits the whole fallback failed
+PASS [en 390px] entry point label
+PASS [en 390px] every modal string is in en
+PASS [en 390px] copy toast translated
+PASS [en 390px] zero console errors
+PASS [en 1120px] entry point label
+PASS [en 1120px] header icon label translated
+PASS [en 1120px] every modal string is in en
+PASS [en 1120px] copy toast translated
+PASS [en 1120px] zero console errors
+PASS [en] Survival share card title
+PASS [en] native share payload is localized
+PASS [ko 390px] entry point label
+PASS [ko 390px] every modal string is in ko
+PASS [ko 390px] copy toast translated
+PASS [ko 390px] zero console errors
+PASS [ko 1120px] entry point label
+PASS [ko 1120px] header icon label translated
+PASS [ko 1120px] every modal string is in ko
+PASS [ko 1120px] copy toast translated
+PASS [ko 1120px] zero console errors
+PASS [ko] Survival share card title
+PASS [ko] native share payload is localized
+PASS [ja 390px] entry point label
+PASS [ja 390px] every modal string is in ja
+PASS [ja 390px] copy toast translated
+PASS [ja 390px] zero console errors
+PASS [ja 1120px] entry point label
+PASS [ja 1120px] header icon label translated
+PASS [ja 1120px] every modal string is in ja
+PASS [ja 1120px] copy toast translated
+PASS [ja 1120px] zero console errors
+PASS [ja] Survival share card title
+PASS [ja] native share payload is localized
+PASS [zh 390px] entry point label
+PASS [zh 390px] every modal string is in zh
+PASS [zh 390px] copy toast translated
+PASS [zh 390px] zero console errors
+PASS [zh 1120px] entry point label
+PASS [zh 1120px] header icon label translated
+PASS [zh 1120px] every modal string is in zh
+PASS [zh 1120px] copy toast translated
+PASS [zh 1120px] zero console errors
+PASS [zh] Survival share card title
+PASS [zh] native share payload is localized
+PASS [320px] no horizontal overflow (closed)
+PASS [320px] share icon hidden so the top bar keeps its fit
+PASS [320px] modal fits the viewport with no horizontal overflow
+PASS [320px] QR, URL and buttons stay inside the sheet
+PASS [320px] zero console errors
+PASS [390px] no horizontal overflow (closed)
+PASS [390px] share icon hidden so the top bar keeps its fit
+PASS [390px] modal fits the viewport with no horizontal overflow
+PASS [390px] QR, URL and buttons stay inside the sheet
+PASS [390px] zero console errors
+PASS [480px] no horizontal overflow (closed)
+PASS [480px] share icon visible and inside the top bar
+PASS [480px] modal fits the viewport with no horizontal overflow
+PASS [480px] QR, URL and buttons stay inside the sheet
+PASS [480px] zero console errors
+PASS [768px] no horizontal overflow (closed)
+PASS [768px] share icon visible and inside the top bar
+PASS [768px] modal fits the viewport with no horizontal overflow
+PASS [768px] QR, URL and buttons stay inside the sheet
+PASS [768px] zero console errors
+PASS [1120px] no horizontal overflow (closed)
+PASS [1120px] share icon visible and inside the top bar
+PASS [1120px] modal fits the viewport with no horizontal overflow
+PASS [1120px] QR, URL and buttons stay inside the sheet
+PASS [1120px] zero console errors
+PASS [390] collapsed intro hides the hero pill (footer link still opens the modal)
+PASS [390] footer link works with the intro collapsed
+PASS [offline] the QR still renders and decodes with the network off
+
+138 checks, 0 failures

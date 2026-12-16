@@ -1,0 +1,34 @@
+K-FreePass v1.1.17 — LIVE verification of https://elfer771121-afk.github.io/kpass-korea/ (2026-12-16, Playwright Chromium headless)
+Command: python3 tools/verify_v117_live.py
+Coverage: deployed version + cache, the four entry points, the live QR decoded with OpenCV at
+          320/390/desktop, copy-link clipboard + toast, navigator.share payload, EN/KO/JA/ZH
+          strings and toasts, layout, zero console errors.
+
+PASS live sw.js reports v1.1.17
+PASS live service worker cache carries v1.1.17
+PASS [live 390] hero pill opens the sheet
+PASS [live 390] no horizontal overflow with the sheet open
+PASS [live 390] the live QR decodes to the live URL
+PASS [live] copy link puts the live URL on the clipboard
+PASS [live] copy toast
+PASS [live] navigator.share payload
+PASS [live] Escape closes the sheet
+PASS [live] zero console errors
+PASS [live 320] sheet opens without horizontal overflow
+PASS [live 320] QR decodes
+PASS [live 1120] header share icon is visible
+PASS [live 1120] header icon opens the sheet
+PASS [live ko] hero pill label
+PASS [live ko] sheet strings translated
+PASS [live ko] copy toast translated
+PASS [live ko] zero console errors
+PASS [live ja] hero pill label
+PASS [live ja] sheet strings translated
+PASS [live ja] copy toast translated
+PASS [live ja] zero console errors
+PASS [live zh] hero pill label
+PASS [live zh] sheet strings translated
+PASS [live zh] copy toast translated
+PASS [live zh] zero console errors
+
+26 checks, 0 failures
