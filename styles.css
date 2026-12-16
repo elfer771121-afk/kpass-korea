@@ -984,53 +984,103 @@ html[data-theme="dark"] .check-input:checked::before { border-color: #06281C; }
 .spot-hours { margin: 4px 0 0; font-size: 12px; font-weight: 700; line-height: 1.45; color: var(--brand); }
 .spot-note { margin: 5px 0 0; font-size: 12px; line-height: 1.5; color: var(--muted); }
 
-/* Nearby Essentials (GPS) */
-.nearby-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px; margin-top: 12px; }
+/* Nearby Essentials (GPS) — compact 2-column tiles (v1.1.15 polish) */
+.nearby-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; margin-top: 12px; align-items: stretch; }
 .nearby-item {
+  position: relative;
   display: flex;
+  flex-direction: column;
   align-items: center;
+  justify-content: flex-start;
   gap: 9px;
-  min-height: 66px;
-  padding: 10px 10px;
+  min-height: 0;
+  padding: 15px 11px 13px;
+  text-align: center;
   text-decoration: none;
   color: var(--ink);
   background: var(--surface-3);
   border: 1.5px solid var(--line);
-  border-radius: 16px;
-  transition: border-color 0.15s ease, background 0.15s ease;
+  border-radius: 18px;
+  transition: border-color 0.15s ease, background 0.15s ease, transform 0.15s ease;
 }
-.nearby-item:hover { border-color: var(--brand); background: var(--brand-soft); }
+.nearby-item:hover { border-color: var(--brand); background: var(--brand-soft); transform: translateY(-1px); }
+.nearby-item:focus-visible { outline: 2px solid var(--brand); outline-offset: 2px; }
 .nearby-item.is-centered { border-color: var(--brand); }
-.nearby-item.is-centered .nearby-arrow { background: var(--brand); color: var(--brand-ink); }
+.nearby-item.is-centered .nearby-icon { background: var(--brand); }
+.nearby-item.is-centered .nearby-arrow { background: var(--brand); color: var(--brand-ink); opacity: 1; }
 .nearby-icon {
   flex: none;
-  width: 38px;
-  height: 38px;
+  width: 46px;
+  height: 46px;
   display: grid;
   place-items: center;
-  font-size: 19px;
-  border-radius: 12px;
+  font-size: 23px;
+  line-height: 1;
+  border-radius: 15px;
   background: var(--brand-soft);
 }
-.nearby-text { display: flex; flex-direction: column; gap: 2px; min-width: 0; flex: 1; }
-.nearby-label { font-size: 12.5px; font-weight: 800; line-height: 1.25; letter-spacing: -0.005em; }
-.nearby-hint { font-size: 10.5px; line-height: 1.35; color: var(--muted); overflow-wrap: anywhere; }
+.nearby-text { display: flex; flex-direction: column; align-items: center; gap: 3px; min-width: 0; width: 100%; }
+.nearby-label { font-size: 13px; font-weight: 800; line-height: 1.26; letter-spacing: -0.005em; text-wrap: balance; }
+.nearby-hint {
+  font-size: 10.5px;
+  line-height: 1.35;
+  color: var(--muted);
+  overflow-wrap: break-word;
+  display: -webkit-box;
+  -webkit-line-clamp: 2;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+}
+.nearby-ko {
+  display: inline-block;
+  margin-top: 3px;
+  max-width: 100%;
+  padding: 3px 9px;
+  border-radius: 999px;
+  background: var(--surface);
+  border: 1px solid var(--line);
+  color: var(--ink-soft);
+  font-family: var(--font-ko);
+  font-size: 11px;
+  font-weight: 700;
+  line-height: 1.3;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+.nearby-item.is-centered .nearby-ko { border-color: var(--brand); color: var(--brand); }
 .nearby-arrow {
-  flex: none;
-  width: 26px;
-  height: 26px;
+  position: absolute;
+  top: 7px;
+  right: 7px;
+  width: 20px;
+  height: 20px;
   display: grid;
   place-items: center;
   border-radius: 50%;
-  background: var(--brand-soft);
-  color: var(--brand);
-  font-size: 14px;
+  background: transparent;
+  color: var(--muted);
+  font-size: 11px;
   font-weight: 800;
+  opacity: 0.7;
 }
 
 .food-finder { display: grid; gap: 8px; margin-top: 9px; }
-.nearby-food { background: var(--surface); border-color: var(--brand); min-height: 74px; padding: 12px 13px; }
-.nearby-food .nearby-hint { font-size: 11.5px; }
+.nearby-food {
+  flex-direction: row;
+  align-items: center;
+  justify-content: flex-start;
+  text-align: left;
+  gap: 12px;
+  min-height: 78px;
+  padding: 12px 14px;
+  background: var(--surface);
+  border-color: var(--brand);
+}
+.nearby-food .nearby-text { align-items: flex-start; flex: 1; width: auto; }
+.nearby-food .nearby-icon { width: 44px; height: 44px; font-size: 22px; }
+.nearby-food .nearby-hint { -webkit-line-clamp: 3; font-size: 11.5px; }
+.nearby-food .nearby-arrow { position: static; width: 26px; height: 26px; font-size: 14px; background: var(--brand-soft); color: var(--brand); opacity: 1; }
 .food-finder-side { display: flex; flex-wrap: wrap; gap: 6px; }
 .mini-link {
   appearance: none;
@@ -1796,6 +1846,7 @@ body.snap-share-open { overflow: hidden; }
 @media (min-width: 560px) {
   .price-grid { grid-template-columns: 1fr 1fr; }
   .number-grid { grid-template-columns: 1fr 1fr; }
+  .nearby-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); }
   .feedback-do-dont { grid-template-columns: 1fr 1fr; }
   .fb-limits-cols { grid-template-columns: 1fr 1fr; }
 }

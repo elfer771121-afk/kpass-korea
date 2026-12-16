@@ -44,7 +44,7 @@ eSIM with SMS · WOWPASS or Climate Card / T-money · NAVER Map in English · k.
 ### 4. Survival & Transit
 - **✈️ Airport Mode (GPS or manual terminal)** — Incheon T1, Incheon T2 and Gimpo (GMP). Detects the terminal from `navigator.geolocation` (only on tap) or lets you pick manually; shows terminal-specific **currency exchange & WOWPASS kiosks, eSIM/SIM & roaming counters, AREX trains, limousine bus gates, taxi stands, 24h convenience stores and tax-refund counters**.
   - Every spot has a 1-tap **Open in NAVER Map** link (free: `https://map.naver.com/p/search/…?c=…`; Android also tries `nmap://` first and falls back to web).
-- **📍 Nearby Essentials (GPS, $0)** — one-tap NAVER Map searches centred on your exact coordinates:
+- **📍 Nearby Essentials (GPS, $0)** — one-tap NAVER Map searches centred on your exact coordinates, laid out as **compact 2-column tiles** (3 columns from 560 px, 4 from 1000 px): icon, English title, one-line hint and the Korean word you will see on the sign (화장실 · 약국 · 응급실 · 외국인 진료 · 편의점 · 물품보관함 · ATM · 환전 · 카페). Tiles share one height per row, nothing stretches into a wide bar, and a tap opens NAVER Map:
   🚻 Public restrooms (`공중화장실 개방화장실`) · 💊 Pharmacy (`약국`) · 🏥 Hospital / ER (`병원 응급실`) · 🩺 English-friendly clinic (`외국인 진료 병원`) · 🏪 24h convenience store (`편의점`) · 🧳 Luggage locker (`물품보관함`) · 🏧 Global ATM / exchange (`글로벌 ATM 환전소`) · ☕ Cafe (`카페`)
   - **🍽️ Nearby restaurants** (`맛집` — star ratings, reviews and menu photos on NAVER Map) + a **CatchTable** link for rated/waitlisted spots.
   - Quick Korean card: **실례지만 화장실이 어디예요?** (fullscreen + Korean voice).

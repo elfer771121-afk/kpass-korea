@@ -1358,14 +1358,14 @@
    * 8. Nearby Essentials (GPS) — $0: NAVER Map search URLs only
    * ---------------------------------------------------------------------- */
   var NEARBY = [
-    { id: 'restroom', icon: '🚻', label: 'Public restrooms', hint: 'Public & open restrooms', query: '공중화장실 개방화장실' },
-    { id: 'pharmacy', icon: '💊', label: 'Pharmacy', hint: 'Open pharmacies', query: '약국' },
-    { id: 'er', icon: '🏥', label: 'Hospital / ER', hint: 'Emergency rooms', query: '병원 응급실' },
-    { id: 'clinic', icon: '🩺', label: 'English-friendly clinic', hint: 'Foreign patient clinics', query: '외국인 진료 병원' },
-    { id: 'cvs', icon: '🏪', label: '24h convenience store', hint: 'CU · GS25 · 7-Eleven', query: '편의점' },
-    { id: 'locker', icon: '🧳', label: 'Luggage locker', hint: 'Stations & malls', query: '물품보관함' },
-    { id: 'atm', icon: '🏧', label: 'Global ATM / exchange', hint: 'Foreign-card ATMs & money exchange', query: '글로벌 ATM 환전소' },
-    { id: 'cafe', icon: '☕', label: 'Cafe', hint: 'Coffee & a seat', query: '카페' }
+    { id: 'restroom', icon: '🚻', label: 'Public restrooms', hint: 'Public & open restrooms', ko: '화장실', query: '공중화장실 개방화장실' },
+    { id: 'pharmacy', icon: '💊', label: 'Pharmacy', hint: 'Open pharmacies', ko: '약국', query: '약국' },
+    { id: 'er', icon: '🏥', label: 'Hospital / ER', hint: 'Emergency rooms', ko: '응급실', query: '병원 응급실' },
+    { id: 'clinic', icon: '🩺', label: 'English-friendly clinic', hint: 'Foreign patient clinics', ko: '외국인 진료', query: '외국인 진료 병원' },
+    { id: 'cvs', icon: '🏪', label: '24h convenience store', hint: 'CU · GS25 · 7-Eleven', ko: '편의점', query: '편의점' },
+    { id: 'locker', icon: '🧳', label: 'Luggage locker', hint: 'Stations & malls', ko: '물품보관함', query: '물품보관함' },
+    { id: 'atm', icon: '🏧', label: 'Global ATM / exchange', hint: 'Foreign-card ATMs & money exchange', ko: 'ATM · 환전', query: '글로벌 ATM 환전소' },
+    { id: 'cafe', icon: '☕', label: 'Cafe', hint: 'Coffee & a seat', ko: '카페', query: '카페' }
   ];
   var RESTROOM_CARD = {
     ko: '실례지만 화장실이 어디예요?',
@@ -3397,7 +3397,7 @@
         target: '_blank',
         rel: 'noopener noreferrer',
         dataset: { mapQuery: item.query, nearby: item.id },
-        'aria-label': item.label + ' — open NAVER Map search' + (pos ? ' centred on your location' : '')
+        'aria-label': item.label + ' (' + item.ko + ') — open NAVER Map search' + (pos ? ' centred on your location' : '')
       };
       if (pos) {
         attrs.dataset.mapLat = String(pos.lat);
@@ -3408,7 +3408,8 @@
         el('span', { class: 'nearby-icon', 'aria-hidden': 'true', text: item.icon }),
         el('span', { class: 'nearby-text' }, [
           el('span', { class: 'nearby-label', text: item.label }),
-          el('span', { class: 'nearby-hint', text: item.hint + ' · ' + item.query })
+          el('span', { class: 'nearby-hint', text: item.hint }),
+          el('span', { class: 'nearby-ko', lang: 'ko', text: item.ko })
         ]),
         el('span', { class: 'nearby-arrow', 'aria-hidden': 'true', text: '↗' })
       ]));
