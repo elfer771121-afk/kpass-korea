@@ -1,0 +1,118 @@
+K-FreePass v1.1.18 — automated verification (2026-12-16, Playwright Chromium headless)
+Command: python3 tools/verify_v118.py (static server 127.0.0.1:8770)
+Coverage: the 120 Dasan Call Center card copy — new English description and meta line in
+          index.html, matching keys/translations in lang/ko.js, lang/ja.js and lang/zh.js and
+          the old keys gone; rendered heading/description/meta in EN/KO/JA/ZH at 390 and 320 px;
+          no English words left in the translated card (digits and 24/7 are data); tel:120 link;
+          live language switch EN→KO→JA→ZH→EN; deploy copy identical to the project;
+          sw.js v1.1.18 cache; zero console errors, no horizontal overflow.
+
+PASS index.html: new 120 description present
+PASS index.html: new 120 meta line present
+PASS index.html: old 120 description gone
+PASS index.html: old 120 meta line gone
+PASS index.html: 120 card still dials tel:120
+PASS lang/ko.js: new description key + translation
+PASS lang/ko.js: new meta key + translation
+PASS lang/ko.js: old description key gone
+PASS lang/ko.js: old meta key gone
+PASS lang/ja.js: new description key + translation
+PASS lang/ja.js: new meta key + translation
+PASS lang/ja.js: old description key gone
+PASS lang/ja.js: old meta key gone
+PASS lang/zh.js: new description key + translation
+PASS lang/zh.js: new meta key + translation
+PASS lang/zh.js: old description key gone
+PASS lang/zh.js: old meta key gone
+PASS sw.js VERSION is v1.1.18
+PASS sw.js cache name follows VERSION
+PASS deploy/kpass-korea/index.html matches the project file
+PASS deploy/kpass-korea/lang/ko.js matches the project file
+PASS deploy/kpass-korea/lang/ja.js matches the project file
+PASS deploy/kpass-korea/lang/zh.js matches the project file
+PASS deploy/kpass-korea/sw.js matches the project file
+PASS deploy/kpass-korea/README.md matches the project file
+PASS [en 390] 120 card found
+PASS [en 390] heading
+PASS [en 390] description
+PASS [en 390] meta line
+PASS [en 390] dial number + href
+PASS [en 390]<html lang> follows the language
+PASS [en 390] no horizontal overflow
+PASS [en 390] zero console errors
+PASS [en 320] 120 card found
+PASS [en 320] heading
+PASS [en 320] description
+PASS [en 320] meta line
+PASS [en 320] dial number + href
+PASS [en 320]<html lang> follows the language
+PASS [en 320] no horizontal overflow
+PASS [en 320] zero console errors
+PASS [ko 390] 120 card found
+PASS [ko 390] heading
+PASS [ko 390] description
+PASS [ko 390] meta line
+PASS [ko 390] dial number + href
+PASS [ko 390]<html lang> follows the language
+PASS [ko 390] no English words left in the card
+PASS [ko 390] no horizontal overflow
+PASS [ko 390] zero console errors
+PASS [ko 320] 120 card found
+PASS [ko 320] heading
+PASS [ko 320] description
+PASS [ko 320] meta line
+PASS [ko 320] dial number + href
+PASS [ko 320]<html lang> follows the language
+PASS [ko 320] no English words left in the card
+PASS [ko 320] no horizontal overflow
+PASS [ko 320] zero console errors
+PASS [ja 390] 120 card found
+PASS [ja 390] heading
+PASS [ja 390] description
+PASS [ja 390] meta line
+PASS [ja 390] dial number + href
+PASS [ja 390]<html lang> follows the language
+PASS [ja 390] no English words left in the card
+PASS [ja 390] no horizontal overflow
+PASS [ja 390] zero console errors
+PASS [ja 320] 120 card found
+PASS [ja 320] heading
+PASS [ja 320] description
+PASS [ja 320] meta line
+PASS [ja 320] dial number + href
+PASS [ja 320]<html lang> follows the language
+PASS [ja 320] no English words left in the card
+PASS [ja 320] no horizontal overflow
+PASS [ja 320] zero console errors
+PASS [zh 390] 120 card found
+PASS [zh 390] heading
+PASS [zh 390] description
+PASS [zh 390] meta line
+PASS [zh 390] dial number + href
+PASS [zh 390]<html lang> follows the language
+PASS [zh 390] no English words left in the card
+PASS [zh 390] no horizontal overflow
+PASS [zh 390] zero console errors
+PASS [zh 320] 120 card found
+PASS [zh 320] heading
+PASS [zh 320] description
+PASS [zh 320] meta line
+PASS [zh 320] dial number + href
+PASS [zh 320]<html lang> follows the language
+PASS [zh 320] no English words left in the card
+PASS [zh 320] no horizontal overflow
+PASS [zh 320] zero console errors
+PASS [switch ko] heading re-rendered
+PASS [switch ko] description re-rendered
+PASS [switch ko] no English words left
+PASS [switch ja] heading re-rendered
+PASS [switch ja] description re-rendered
+PASS [switch ja] no English words left
+PASS [switch zh] heading re-rendered
+PASS [switch zh] description re-rendered
+PASS [switch zh] no English words left
+PASS [switch en] heading re-rendered
+PASS [switch en] description re-rendered
+PASS [switch] zero console errors
+
+107 checks, 0 failures
