@@ -2999,21 +2999,21 @@ summary:active .fold-pill { transform: scale(0.97); }
    comfortably beside the eyebrow at 320 px and 390 px. The arrow points up
    while the intro is showing and down once it is folded away.
    v1.1.32 (#7651 “앱버전 인트로 위로 살짝 올려서 줄 마추고 …”) — optical
-   line-up with the eyebrow. A line box carries descender space below the
-   hangul ink, so a flex-centred 44 px pill looked ~2 px low beside “한국어 액션
-   카드”. The pill now rides 2 px higher (position: relative; top: -2px) and
-   gives 2 px of that back as extra top padding (pt – pb = 4 px) so the two-line
-   label stays on the eyebrow's text line while only the pill outline rises;
-   the eyebrow is padded 4 px at the top and pulled back with margin-top: -4px,
-   which leaves the text where it was but moves its element box centre onto
-   the ink. Result: eyebrow box centre = pill box centre (0 px difference) and
-   pill outline centre = eyebrow ink centre (was 2.25 px low). */
+   line-up with the eyebrow while both sat on one line (top: -2px + 4 px / -4 px
+   eyebrow padding hack; removed in v1.1.33 because the toggle now spans BOTH
+   lines).
+   v1.1.33 (#7713 → #7718 → #7723 “그럼 2개를 마차야 할거 아녀 아오”) — the
+   toggle sits in .hero-head-row beside the left 2-line stack (#btnHeroShare
+   line + .eyebrow) and stretches (align-self: stretch) to the full height of
+   that stack: top edge, bottom edge and vertical centre match the whole left
+   stack (0 px) at 390 / 320 / 1280 px × EN·KO·JA·ZH, open or collapsed. The
+   two-line label stays 2 lines (never 3) and is flex-centred inside the pill
+   with symmetric padding. */
 #btnToggleHero {
-  position: relative;
-  top: -2px;
+  align-self: stretch;
   min-width: 0;
   min-height: 44px;
-  padding: 7px 10px 3px 8px;
+  padding: 7px 10px;
   border-color: var(--line-strong);
   border-width: 1.5px;
   border-radius: 18px;
@@ -3022,7 +3022,7 @@ summary:active .fold-pill { transform: scale(0.97); }
   font-size: 12.5px;
   line-height: 1.14;
   white-space: normal;
-  text-align: left;
+  text-align: center;
   cursor: pointer;
   box-shadow: 0 1px 2px rgba(20, 24, 33, 0.06);
 }
@@ -3043,39 +3043,61 @@ html[lang="ja"] #btnToggleHero .fold-pill-label { max-width: 3.2em; }    /* 案�
 #btnToggleHero:hover,
 #btnToggleHero:focus-visible { background: var(--brand-soft); color: var(--brand); border-color: var(--brand); }
 
-.hero-top {
+/* v1.1.33 (#7723) — one two-column header row: the left column stacks the 📤
+   share chip above the “Korean Action Cards” eyebrow (both centred on the same
+   axis), and the intro toggle on the right stretches to the height of both
+   lines. align-items: stretch keeps the toggle's top/bottom exactly on the
+   stack's top/bottom; justify-content: space-between pushes it to the right
+   edge (the left column shrinks to the eyebrow width, so the chip is centred
+   over the eyebrow, not over the whole page). */
+.hero-head-row {
   display: flex;
-  align-items: center;
+  align-items: stretch;
   justify-content: space-between;
   gap: 8px;
   flex-wrap: nowrap;
   min-width: 0;
+  /* A small breath between the two-line header row and the headline (the
+     toggle ends at the row bottom, so without this the title sits right
+     against the eyebrow). Collapsed has no headline — keep it at 0. */
+  margin: 0 0 6px;
+}
+#cardsHero.is-collapsed .hero-head-row { margin-bottom: 0; }
+.hero-head-left {
+  flex: 0 1 auto;
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
 }
 /* v1.1.30 (#7500 “한국어 액션카드 글씨 강조”) — the Cards-tab eyebrow is the
    first heading a visitor reads, so it grows from an 11.5 px tag to a bold
    15–17 px label in brand blue (≥ 6.5:1 on the light page, ≥ 8:1 in dark),
    still on one line beside the two-line intro pill at 320 px. */
-.hero-top .eyebrow {
-  margin: -4px 0 0;
-  padding: 4px 0 0;
+.hero-head-left .eyebrow {
+  margin: 0;
+  padding: 0;
   min-width: 0;
   white-space: nowrap;
+  text-align: center;
   font-size: 16px;
   font-weight: 800;
   line-height: 1.15;
   letter-spacing: 0.02em;
   color: var(--brand);
 }
-#btnToggleHero { flex: none; margin-left: auto; }
+#btnToggleHero { flex: none; }
 
 @media (max-width: 400px) {
-  .hero-top { gap: 6px; }
-  .hero-top .eyebrow { font-size: 15px; letter-spacing: 0.005em; }
+  .hero-head-row { gap: 6px; }
+  .hero-head-left .eyebrow { font-size: 15px; letter-spacing: 0.005em; }
 }
 /* The folded card adds side padding, so on a 320 px screen the row would lose
    28 px. Give some of it back so the 15 px eyebrow and the two-line pill keep
    a clear gap in EN (the longest label) at 320 px. `html` prefix outranks the
-   inline <style> rule in index.html that sets the 10px 14px collapsed pad. */
+   inline <style> rule in index.html that sets the collapsed 4px 14px pad. */
 @media (max-width: 359px) {
   html #cardsHero.is-collapsed { padding-left: 8px; padding-right: 8px; }
 }
@@ -3083,7 +3105,7 @@ html[lang="ja"] #btnToggleHero .fold-pill-label { max-width: 3.2em; }    /* 案�
 @media (max-width: 400px) {
   .fold-pill { min-width: 76px; min-height: 40px; padding: 7px 11px 7px 9px; font-size: 12.5px; gap: 4px; }
   .fold-pill-arrow { font-size: 16px; }
-  #btnToggleHero { min-width: 0; min-height: 44px; padding: 6px 9px 2px 7px; font-size: 12px; }
+  #btnToggleHero { min-width: 0; min-height: 44px; padding: 6px 9px; font-size: 12px; }
   #btnToggleHero .fold-pill-arrow { font-size: 14px; }
 }
 
@@ -3182,15 +3204,23 @@ details.diet-fold > .diet-body {
  * the chip on the hero / page axis (measured centre offset 0.0 px at 390, 320
  * and 1280 px, intro open or collapsed) right above the eyebrow row, with the
  * same 7.4 px gap to the eyebrow box (7.5 px to the ink).
+ *
+ * v1.1.33 (#7713 → #7718 → #7723) — the chip is now the first line of the
+ * left-hand .hero-head-left stack: .hero-share-top has no negative margin, the
+ * stack gap is 6 px, and the chip is centred straight over the eyebrow (the
+ * left column's centre). The hero starts 2 px tighter (9 px under the header
+ * bar) and the row ends where the eyebrow ends, so no blank band opens up
+ * between the header row and the intro copy. The ::after tap pad is 9 px above
+ * / 10 px below the 27 px chip (44 px tall) so the whole pad stays below the
+ * header bar with a 9 px top gap.
  * ========================================================================== */
-#cardsHero { margin-top: -3px; }
+#cardsHero { margin-top: -5px; }
 .hero-share-top {
   display: flex;
   justify-content: center;
   width: 100%;
-  margin: 0 0 -6px;
+  margin: 0;
 }
-#cardsHero.is-collapsed .hero-share-top { margin-bottom: -6px; }
 .hero-share-chip {
   appearance: none;
   -webkit-appearance: none;
@@ -3217,7 +3247,9 @@ details.diet-fold > .diet-body {
 .hero-share-chip::after {
   content: '';
   position: absolute;
-  inset: -9.5px -2px;
+  /* 9 px above / 10 px below the 27 px chip → 44 px tap target whose top edge
+     lands right on the header-bar bottom with the 9 px hero top gap. */
+  inset: -9px -2px -10px -2px;
   border-radius: 999px;
 }
 .hero-share-emoji { font-size: 12px; line-height: 1; }
@@ -3378,7 +3410,7 @@ html[data-theme="dark"] {
   body { font-size: 16px; line-height: 1.55; }
   .lead { font-size: 15.5px; line-height: 1.62; }
   .eyebrow { font-size: 12px; }
-  .hero-top .eyebrow { font-size: 17px; }
+  .hero-head-left .eyebrow { font-size: 17px; }
   .field-label { font-size: 12.5px; }
   .control-title { font-size: 13px; }
   .field-hint { font-size: 12.5px; line-height: 1.5; }

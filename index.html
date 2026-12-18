@@ -279,13 +279,21 @@
              v1.1.32 (#7651 “앱버전 인트로 위로 살짝 올려서 줄 마추고 공유 는 한국어액션카드 위에
              가운데로 정열”) — the intro pill is lifted 2 px optically so its outline is centred on
              the eyebrow ink (both element boxes share one vertical centre), and the share chip row
-             stays full-width centred (0.0 px offset) right above the “Korean Action Cards” row. -->
+             stays full-width centred (0.0 px offset) right above the “Korean Action Cards” row.
+             v1.1.33 (#7713 → #7718 → #7723 “그럼 2개를 마차야 할거 아녀 아오”) — the 📤 share chip
+             line and the “Korean Action Cards” eyebrow are now one left-hand 2-line stack
+             (.hero-head-left inside .hero-head-row), the chip centred right over the eyebrow, and
+             the intro toggle beside it stretches to the full height of both lines (top, bottom and
+             centre line up within 2 px). Spacing is compact: 6 px between the two lines, a 9 px
+             top gap under the header bar and no extra blank band between the row and the intro. -->
         <div class="hero-bar">
-          <div class="hero-share-top">
-            <button type="button" id="btnHeroShare" class="hero-share-chip" aria-label="Share K-FreePass"><span class="hero-share-emoji" aria-hidden="true">📤</span> <span id="heroShareLabel" translate="no">Share K-FreePass</span></button>
-          </div>
-          <div class="hero-top">
-            <p class="eyebrow">Korean Action Cards</p>
+          <div class="hero-head-row">
+            <div class="hero-head-left">
+              <div class="hero-share-top">
+                <button type="button" id="btnHeroShare" class="hero-share-chip" aria-label="Share K-FreePass"><span class="hero-share-emoji" aria-hidden="true">📤</span> <span id="heroShareLabel" translate="no">Share K-FreePass</span></button>
+              </div>
+              <p class="eyebrow">Korean Action Cards</p>
+            </div>
             <button type="button" id="btnToggleHero" class="fold-pill fold-pill-btn intro-toggle" aria-expanded="true" aria-controls="heroBody"><span class="fold-pill-arrow" aria-hidden="true">▾</span><span class="fold-pill-label fold-label-closed">Show intro</span><span class="fold-pill-label fold-label-expanded">Hide intro</span></button>
           </div>
         </div>
@@ -304,7 +312,7 @@
         </div>
       </header>
       <style>
-        #cardsHero.is-collapsed { padding: 8px 14px; margin-bottom: 10px; }
+        #cardsHero.is-collapsed { padding: 4px 14px; margin-bottom: 10px; }
         #cardsHero.is-collapsed #heroBody,
         #cardsHero.is-collapsed #heroMascot { display: none; }
         #panel-cards .preset-strip { margin-bottom: 10px; }
