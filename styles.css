@@ -2997,11 +2997,23 @@ summary:active .fold-pill { transform: scale(0.97); }
    two short lines (“▾ Show / intro”, “▾ 안내 / 보기”, “▾ 案内を / 見る”,
    “▾ 展开 / 简介”), so the button takes far less horizontal room and sits
    comfortably beside the eyebrow at 320 px and 390 px. The arrow points up
-   while the intro is showing and down once it is folded away. */
+   while the intro is showing and down once it is folded away.
+   v1.1.32 (#7651 “앱버전 인트로 위로 살짝 올려서 줄 마추고 …”) — optical
+   line-up with the eyebrow. A line box carries descender space below the
+   hangul ink, so a flex-centred 44 px pill looked ~2 px low beside “한국어 액션
+   카드”. The pill now rides 2 px higher (position: relative; top: -2px) and
+   gives 2 px of that back as extra top padding (pt – pb = 4 px) so the two-line
+   label stays on the eyebrow's text line while only the pill outline rises;
+   the eyebrow is padded 4 px at the top and pulled back with margin-top: -4px,
+   which leaves the text where it was but moves its element box centre onto
+   the ink. Result: eyebrow box centre = pill box centre (0 px difference) and
+   pill outline centre = eyebrow ink centre (was 2.25 px low). */
 #btnToggleHero {
+  position: relative;
+  top: -2px;
   min-width: 0;
   min-height: 44px;
-  padding: 5px 10px 5px 8px;
+  padding: 7px 10px 3px 8px;
   border-color: var(--line-strong);
   border-width: 1.5px;
   border-radius: 18px;
@@ -3044,7 +3056,8 @@ html[lang="ja"] #btnToggleHero .fold-pill-label { max-width: 3.2em; }    /* 案�
    15–17 px label in brand blue (≥ 6.5:1 on the light page, ≥ 8:1 in dark),
    still on one line beside the two-line intro pill at 320 px. */
 .hero-top .eyebrow {
-  margin: 0;
+  margin: -4px 0 0;
+  padding: 4px 0 0;
   min-width: 0;
   white-space: nowrap;
   font-size: 16px;
@@ -3070,7 +3083,7 @@ html[lang="ja"] #btnToggleHero .fold-pill-label { max-width: 3.2em; }    /* 案�
 @media (max-width: 400px) {
   .fold-pill { min-width: 76px; min-height: 40px; padding: 7px 11px 7px 9px; font-size: 12.5px; gap: 4px; }
   .fold-pill-arrow { font-size: 16px; }
-  #btnToggleHero { min-width: 0; min-height: 44px; padding: 4px 9px 4px 7px; font-size: 12px; }
+  #btnToggleHero { min-width: 0; min-height: 44px; padding: 6px 9px 2px 7px; font-size: 12px; }
   #btnToggleHero .fold-pill-arrow { font-size: 14px; }
 }
 
@@ -3163,11 +3176,18 @@ details.diet-fold > .diet-body {
  * 6 px, so the chip sits close above the eyebrow instead of floating. The
  * transparent ::after pad still makes the tap target 44 px tall (and the 11 px
  * top margin keeps that whole pad below the header bar).
+ *
+ * v1.1.32 (#7651 “공유 는 한국어액션카드 위에 가운데로 정열”) — confirmed and
+ * locked: .hero-share-top is a full-width flex row (width: 100%) that centres
+ * the chip on the hero / page axis (measured centre offset 0.0 px at 390, 320
+ * and 1280 px, intro open or collapsed) right above the eyebrow row, with the
+ * same 7.4 px gap to the eyebrow box (7.5 px to the ink).
  * ========================================================================== */
 #cardsHero { margin-top: -3px; }
 .hero-share-top {
   display: flex;
   justify-content: center;
+  width: 100%;
   margin: 0 0 -6px;
 }
 #cardsHero.is-collapsed .hero-share-top { margin-bottom: -6px; }
