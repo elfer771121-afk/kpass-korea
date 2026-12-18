@@ -1,0 +1,165 @@
+K-FreePass v1.1.25 — card whitespace clean-up (#6845) — automated verification
+(2026-12-18, Playwright Chromium headless; static server 127.0.0.1:8781)
+Coverage: Cards tab #dietShortcut compact one-row banner (icon · title · location hint ·
+          button, EN/KO/JA/ZH, 390/320/1280, dark), no empty block beside the button;
+          Snap tab #dietCard / #dietAi tightened (padding, gaps, line-heights), 9 chips as a
+          3-column grid (2 columns + full-width last chip under 360px) with 44px tap targets;
+          before/after metric comparison against v1.1.24 (banner 139→67px, diet card 1122→920px,
+          AI area 799→630px, chip rows 3-5→3); jump/scroll/flash, mocked Gemini run, offline
+          behaviour, zero console / page errors.
+
+PASS index.html has the compact banner (icon · copy · button)
+PASS banner sits after the preset strip and before the cards layout
+PASS banner title carries the EN copy
+PASS banner hint carries the EN location line
+PASS banner button reads Go there →
+PASS banner keeps its translated aria-label
+PASS the old one-sentence EN banner copy is gone
+PASS sw.js VERSION is v1.1.25
+PASS styles.css: banner is a one-row flex, not a wrapping block
+PASS styles.css: chips use a 3-column grid with 6px gaps
+PASS styles.css: chips keep the 44px tap target
+PASS styles.css: 320px falls back to 2 columns with a full-width last chip
+PASS styles.css: diet card is tighter than v1.1.24 (gap 9, padding 13/12)
+PASS styles.css: AI area is tighter (gap 8, padding 11/10)
+PASS styles.css: keeps the jump scroll-margin and flash
+PASS [ko] dictionary carries the banner title
+PASS [ko] dictionary carries the banner hint
+PASS [ko] dictionary keeps the button + aria-label
+PASS [ko] old one-sentence banner entry removed
+PASS [ja] dictionary carries the banner title
+PASS [ja] dictionary carries the banner hint
+PASS [ja] dictionary keeps the button + aria-label
+PASS [ja] old one-sentence banner entry removed
+PASS [zh] dictionary carries the banner title
+PASS [zh] dictionary carries the banner hint
+PASS [zh] dictionary keeps the button + aria-label
+PASS [zh] old one-sentence banner entry removed
+PASS ko.js keeps the whole KO sentence, split over title + hint
+PASS no new PNG at the app root (80-file quota)
+PASS before/after: Cards banner at 390px at least 40% shorter (139 → 67 px)
+PASS before/after: banner text and button on one row at 390px
+PASS before/after: Snap diet card at 390px at least 15% shorter (1122 → 920 px)
+PASS before/after: AI area at 390px at least 18% shorter (799 → 630 px)
+PASS before/after [en]: chip rows tidied (3 → 3 rows)
+PASS before/after [en]: card shorter at 390px (1122 → 920 px)
+PASS before/after [ko]: chip rows tidied (4 → 3 rows)
+PASS before/after [ko]: card shorter at 390px (1038 → 865 px)
+PASS before/after [ja]: chip rows tidied (5 → 3 rows)
+PASS before/after [ja]: card shorter at 390px (1147 → 932 px)
+PASS before/after [zh]: chip rows tidied (4 → 3 rows)
+PASS before/after [zh]: card shorter at 390px (1018 → 849 px)
+PASS before/after: 320px banner shorter and still one row
+PASS before/after: desktop banner shorter and one row
+PASS EN: banner visible on the Cards tab
+PASS EN: banner title renders
+PASS EN: banner hint renders
+PASS EN: banner button reads "Go there →"
+PASS EN: banner aria-label intact
+PASS EN: banner is flex (one row)
+PASS EN: text and button share one row
+PASS EN: button sits to the right of the text
+PASS EN: button is vertically centered (no blank strip under it)
+PASS EN: banner is at most 80px tall (was 139)
+PASS EN: button is at least 44px tall
+PASS EN: banner still directly under the preset strip
+PASS EN: banner sits above the cards layout
+PASS EN: brand callout styling kept
+PASS EN: default preset is Taxi, banner not highlighted
+PASS EN: no horizontal overflow at 390px (Cards)
+PASS EN: no console errors (Cards)
+PASS EN: Restaurant preset highlights the banner
+PASS EN: banner click switches to the Snap tab
+PASS EN: #dietCard flashes after the jump
+PASS EN: jump scrolls to #dietCard
+PASS EN: flash clears
+PASS EN: no console errors during the jump
+PASS EN snap: diet card and AI area visible
+PASS EN snap: chips form a 3-column grid
+PASS EN snap: 9 chips in exactly 3 rows
+PASS EN snap: every chip keeps a 44px tap target
+PASS EN snap: chip grid fills the card width (no ragged holes)
+PASS EN snap: chips block is at most 150px tall (was 148 for 3 ragged rows)
+PASS EN snap: diet card is at most 960px tall (was 1122)
+PASS EN snap: AI area is at most 660px tall (was 799)
+PASS EN snap: Pickle box still above the Gemini key row
+PASS EN snap: help line still above the Pickle box
+PASS EN snap: AI lead / divider / Pickle title copy intact
+PASS EN snap: Pickle invite button still visible and 44px
+PASS EN snap: Check button starts disabled, >= 44px
+PASS EN snap: no horizontal overflow at 390px (Snap)
+PASS EN snap: no console errors
+PASS EN snap: chips still build the Korean staff sentence
+PASS EN snap: chosen chips keep the 44px target and grid cells
+PASS Gemini flow: request still goes to gemini-2.5-flash with the key
+PASS Gemini flow: ⚠️ Caution result renders after the compact layout
+PASS Gemini flow: no console errors
+PASS [ko] banner title translated
+PASS [ko] banner hint translated
+PASS [ko] banner button translated
+PASS [ko] banner stays one row with the button on the right
+PASS [ko] banner is at most 100px tall
+PASS [ko] button centered in the row, no blank strip beside it
+PASS [ko] no horizontal overflow at 390px (Cards)
+PASS [ko] banner click reaches the Snap tab and #dietCard
+PASS [ko] chips still a 3-column, 3-row grid
+PASS [ko] chips keep 44px and no overflow
+PASS [ko] AI lead translated
+PASS [ko] Gemini divider translated
+PASS [ko] diet card is shorter than v1.1.24
+PASS [ko] no console errors
+PASS [ja] banner title translated
+PASS [ja] banner hint translated
+PASS [ja] banner button translated
+PASS [ja] banner stays one row with the button on the right
+PASS [ja] banner is at most 100px tall
+PASS [ja] button centered in the row, no blank strip beside it
+PASS [ja] no horizontal overflow at 390px (Cards)
+PASS [ja] banner click reaches the Snap tab and #dietCard
+PASS [ja] chips still a 3-column, 3-row grid
+PASS [ja] chips keep 44px and no overflow
+PASS [ja] AI lead translated
+PASS [ja] Gemini divider translated
+PASS [ja] diet card is shorter than v1.1.24
+PASS [ja] no console errors
+PASS [zh] banner title translated
+PASS [zh] banner hint translated
+PASS [zh] banner button translated
+PASS [zh] banner stays one row with the button on the right
+PASS [zh] banner is at most 100px tall
+PASS [zh] button centered in the row, no blank strip beside it
+PASS [zh] no horizontal overflow at 390px (Cards)
+PASS [zh] banner click reaches the Snap tab and #dietCard
+PASS [zh] chips still a 3-column, 3-row grid
+PASS [zh] chips keep 44px and no overflow
+PASS [zh] AI lead translated
+PASS [zh] Gemini divider translated
+PASS [zh] diet card is shorter than v1.1.24
+PASS [zh] no console errors
+PASS 320px: banner visible, one row, button >= 44px
+PASS 320px: banner at most 110px tall
+PASS 320px: no horizontal overflow (Cards)
+PASS 320px: chips fall back to 2 columns
+PASS 320px: last chip spans the full row (no empty cell)
+PASS 320px: chips keep 44px and no horizontal overflow
+PASS 320px: diet card shorter than v1.1.24 (1347)
+PASS 320px: no console errors
+PASS 320px [ko]: banner one row, no overflow
+PASS 320px [ko]: chips 2 columns, last chip full width, no overflow
+PASS 320px [ko]: no console errors
+PASS dark: theme active, banner one row and compact
+PASS dark: no horizontal overflow
+PASS dark: Snap diet card compact and chips in 3 rows
+PASS dark: no console errors
+PASS 1280px: banner one row, at most 70px tall
+PASS 1280px: no horizontal overflow (Cards)
+PASS 1280px: chips stay on one line (flex at wide widths) and card is compact
+PASS 1280px: no horizontal overflow (Snap)
+PASS 1280px: no console errors
+PASS offline: chips still build the Korean sentence
+PASS offline: Gemini run shows the internet notice
+PASS offline: no Gemini request attempted
+PASS offline: layout unchanged (3 chip rows, Pickle above key)
+PASS offline: no console errors
+
+153 checks, 0 failed
