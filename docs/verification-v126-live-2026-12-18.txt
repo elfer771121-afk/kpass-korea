@@ -1,0 +1,116 @@
+K-FreePass v1.1.26 — LIVE verification (GitHub Pages) — all example cards tidy-up (#6964 · #6976)
++ collapsible footer Privacy & disclaimer (#7017)
+(2026-12-18, cache-busted requests; Playwright Chromium headless)
+URL: https://elfer771121-afk.github.io/kpass-korea/
+
+PASS live sw.js answers 200
+PASS live sw.js reports v1.1.26
+PASS live index.html answers 200
+PASS live index.html: footer legal is a collapsed <details> card
+PASS live index.html: footer title is an h2 inside the summary with a chevron
+PASS live index.html: Cards control card padding updated
+PASS live styles.css answers 200
+PASS live styles.css has the even chip grid (6 tracks / 3 cols)
+PASS live styles.css has the even pill grid (4 tracks / 2 cols)
+PASS live styles.css has the tighter output card + footer details rules
+PASS live index.html matches local SHA-256
+PASS live styles.css matches local SHA-256
+PASS live sw.js matches local SHA-256
+PASS live app.js matches local SHA-256
+PASS live config.js matches local SHA-256
+PASS live i18n.js matches local SHA-256
+PASS live lang/ko.js matches local SHA-256
+PASS live lang/ja.js matches local SHA-256
+PASS live lang/zh.js matches local SHA-256
+PASS live EN: nine situation presets
+PASS live EN: output card padding 16px 14px 14px
+PASS live EN: control card padding 10px 12px 11px
+PASS live EN: input keeps a 44px tap target
+PASS live EN [taxi]: 14 chips in 5 full rows, 44px+
+PASS live EN [taxi]: 4 pills in 2 full rows, 44px+
+PASS live EN [taxi]: no horizontal overflow
+PASS live EN [food]: 12 chips in 4 full rows, 44px+
+PASS live EN [food]: 6 pills in 3 full rows, 44px+
+PASS live EN [food]: no horizontal overflow
+PASS live EN [delivery]: 4 pills in 2 full rows, 44px+
+PASS live EN [delivery]: no horizontal overflow
+PASS live EN [shop]: 11 chips in 4 full rows, 44px+
+PASS live EN [shop]: 4 pills in 2 full rows, 44px+
+PASS live EN [shop]: no horizontal overflow
+PASS live EN [pharmacy]: 8 chips in 3 full rows, 44px+
+PASS live EN [pharmacy]: 3 pills in 2 full rows, 44px+
+PASS live EN [pharmacy]: no horizontal overflow
+PASS live EN [hospital]: 8 chips in 3 full rows, 44px+
+PASS live EN [hospital]: 4 pills in 2 full rows, 44px+
+PASS live EN [hospital]: no horizontal overflow
+PASS live EN [police]: 8 chips in 3 full rows, 44px+
+PASS live EN [police]: 3 pills in 2 full rows, 44px+
+PASS live EN [police]: no horizontal overflow
+PASS live EN [restroom]: 4 pills in 2 full rows, 44px+
+PASS live EN [restroom]: no horizontal overflow
+PASS live EN [walking]: 2 chips in 1 full rows, 44px+
+PASS live EN [walking]: 4 pills in 2 full rows, 44px+
+PASS live EN [walking]: no horizontal overflow
+PASS live EN: no console/page errors cycling nine presets
+PASS live EN [food]: chip fills the input + builds the Korean card
+PASS live EN [food]: pill adds the Korean phrase
+PASS [live ko] chips translated (first: 명동역)
+PASS [live ko] chips in 5 full rows, 44px+
+PASS [live ko] pills fill every row and stay 44px
+PASS [live ko] no horizontal overflow (Cards)
+PASS [live ko] footer title translated and collapsed by default
+PASS [live ko] footer opens on tap with the 4 legal points
+PASS [live ko] no overflow with footer open
+PASS [live ko] apps no horizontal overflow
+PASS [live ko] checklist no horizontal overflow
+PASS [live ko] survival no horizontal overflow
+PASS [live ko] no console/page errors
+PASS [live ja] chips translated (first: 明洞駅)
+PASS [live ja] chips in 5 full rows, 44px+
+PASS [live ja] pills fill every row and stay 44px
+PASS [live ja] no horizontal overflow (Cards)
+PASS [live ja] footer title translated and collapsed by default
+PASS [live ja] footer opens on tap with the 4 legal points
+PASS [live ja] no overflow with footer open
+PASS [live ja] apps no horizontal overflow
+PASS [live ja] checklist no horizontal overflow
+PASS [live ja] survival no horizontal overflow
+PASS [live ja] no console/page errors
+PASS [live zh] chips translated (first: 明洞站)
+PASS [live zh] chips in 5 full rows, 44px+
+PASS [live zh] pills fill every row and stay 44px
+PASS [live zh] no horizontal overflow (Cards)
+PASS [live zh] footer title translated and collapsed by default
+PASS [live zh] footer opens on tap with the 4 legal points
+PASS [live zh] no overflow with footer open
+PASS [live zh] apps no horizontal overflow
+PASS [live zh] checklist no horizontal overflow
+PASS [live zh] survival no horizontal overflow
+PASS [live zh] no console/page errors
+PASS live 320 [taxi]: 14 chips in 7 full 2-col rows
+PASS live 320 [taxi]: pills fill rows, 44px+, no overflow
+PASS live 320 [food]: 12 chips in 6 full 2-col rows
+PASS live 320 [food]: pills fill rows, 44px+, no overflow
+PASS live 320 [hospital]: 8 chips in 4 full 2-col rows
+PASS live 320 [hospital]: pills fill rows, 44px+, no overflow
+PASS live 320: footer collapsed by default, no overflow
+PASS live 320: no console/page errors
+PASS live dark: theme active, chips & pills fill every row
+PASS live dark: no horizontal overflow
+PASS live dark [apps]: no horizontal overflow
+PASS live dark [checklist]: no horizontal overflow
+PASS live dark [survival]: no horizontal overflow
+PASS live dark: footer collapsed by default
+PASS live dark: no console/page errors
+PASS live Apps: 8 cards, padding 12px 13px, gap 7px, 44px setup row
+PASS live Checklist: padding 10px 12px, time tag on title line, Guide 44px at right
+PASS live Survival: terminal picker 2 even columns, 3rd spans the row
+PASS live Survival: no horizontal overflow
+PASS live Apps/Checklist/Survival: no console/page errors
+PASS live EN: footer <details> collapsed on load (<= 60px, 44px summary)
+PASS live EN: legal list hidden while closed
+PASS live EN: tapping the title opens the 4 legal points
+PASS live EN: tapping again collapses it
+PASS live EN footer: no console/page errors
+
+109 checks, 0 failed
