@@ -2948,3 +2948,24 @@ details.app-fold[open] .app-chev { transform: rotate(180deg); }
 .app-summary .app-verdict { margin-top: 7px; }
 details.app-fold[open] > summary.app-summary { margin-bottom: 7px; }
 details.app-fold[open] > *:not(summary) + *:not(summary) { margin-top: 7px; }
+
+/* ==========================================================================
+ * v1.1.26 (#7073 · #7084) — Snap diet card: realistic restaurant caution.
+ * Many Korean restaurants cannot or will not customise dishes for allergies
+ * or vegan diets — shown right under the Korean staff sentence in 4 languages.
+ * ========================================================================== */
+.diet-note {
+  margin: 0;
+  padding: 8px 10px;
+  border-radius: 11px;
+  border-left: 3px solid var(--warn);
+  background: var(--warn-soft);
+  color: var(--warn);
+  font-size: 11.5px;
+  line-height: 1.45;
+  font-weight: 700;
+  word-break: keep-all;
+  overflow-wrap: anywhere;
+}
+html[lang="ja"] .diet-note,
+html[lang="zh"] .diet-note { word-break: normal; }
