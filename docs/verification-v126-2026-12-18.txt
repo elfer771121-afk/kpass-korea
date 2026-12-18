@@ -1,0 +1,318 @@
+K-FreePass v1.1.26 — all example cards whitespace & alignment tidy-up (#6964 / #6976) — automated verification
+(2026-12-18, Playwright Chromium headless; static server 127.0.0.1:8782)
+Coverage: Cards tab all 9 presets — example chips in an even 3-column grid (2 columns at 320px; leftover
+          chips stretch), add-on pills in an even 2-column grid, 44px tap targets, tighter input card /
+          Korean output card / helper blocks, chip & pill interactions; Apps / Checklist / Survival card
+          density (paddings, gaps, line-heights, 44px targets, terminal picker grid, Guide button at right),
+          KO/JA/ZH, dark, 320x640, 1280x900, offline, all-tab overflow & console errors; before/after metrics
+          against v1.1.25 (metrics-before.json / metrics-after.json, before/ · after/ screenshots).
+
+PASS sw.js VERSION is v1.1.26
+PASS styles.css: suggestion chips use a 6-track grid (3 columns)
+PASS styles.css: add-on pills use a 4-track grid (2 columns)
+PASS styles.css: example chips keep a 44px tap target
+PASS styles.css: add-on pills keep a 44px tap target
+PASS styles.css: leftover chip(s) stretch to fill the last row
+PASS styles.css: odd last pill spans the full row
+PASS styles.css: 320px falls back to 2 chip columns with full-width odd last chip
+PASS styles.css: chips & pills go back to inline flex from 560px
+PASS styles.css: output card padding is tighter (.cards-preview .action-card 16/14/14)
+PASS styles.css: helper blocks tightened (kicker/bilingual/pron/en/buttons/study tip)
+PASS styles.css: text input keeps a 44px tap target
+PASS index.html: Cards control card padding updated in the inline style
+PASS styles.css: Apps cards tighter (.app-card gap 7 / padding 12 13)
+PASS styles.css: Checklist titleline keeps the time tag on line 1
+PASS styles.css: Checklist Guide button at the right edge from 375px
+PASS styles.css: Survival feature cards & terminal picker tightened
+PASS README notes v1.1.26 + current version line
+PASS index.html: Privacy & disclaimer is a <details> card, collapsed by default
+PASS index.html: title stays an h2 inside the summary with a chevron
+PASS index.html: all four legal points stay inside the details
+PASS styles.css: footer summary is a 44px tap row with hidden marker + rotating chevron
+PASS before/after footer: Privacy & disclaimer collapsed by default (was 535 px open, now 46 px)
+PASS before/after footer: opening restores the full legal text (en 542 px)
+PASS footer [KO]: title translated and collapsed by default (h=46)
+PASS footer [KO]: opening shows the translated legal text
+PASS footer [JA]: title translated and collapsed by default (h=46)
+PASS footer [JA]: opening shows the translated legal text
+PASS footer [ZH]: title translated and collapsed by default (h=46)
+PASS footer [ZH]: opening shows the translated legal text
+PASS 80-file quota: no file added or removed in projects/kpass-web since v1.1.25
+PASS only the shell files changed (index.html · styles.css · sw.js · README.md)
+PASS app.js untouched (copy unchanged)
+PASS lang dictionaries untouched
+PASS before/after [taxi]: chips at 390px fill every row (was 0/5, now 5/5)
+PASS before/after [taxi]: every example chip is 44px tall (was 28)
+PASS before/after [taxi]: pills at 390px fill every row (was 0/2, now 2/2)
+PASS before/after [taxi]: every pill is 44px tall (was 38)
+PASS before/after [taxi]: output card shorter (645 → 592 px)
+PASS before/after [taxi]: Cards panel not taller at 390px (1561 → 1562 px)
+PASS before/after [food]: chips at 390px fill every row (was 0/4, now 4/4)
+PASS before/after [food]: every example chip is 44px tall (was 28)
+PASS before/after [food]: pills at 390px fill every row (was 0/3, now 3/3)
+PASS before/after [food]: every pill is 44px tall (was 38)
+PASS before/after [food]: output card shorter (592 → 539 px)
+PASS before/after [food]: Cards panel not taller at 390px (1480 → 1474 px)
+PASS before/after [delivery]: pills at 390px fill every row (was 0/2, now 2/2)
+PASS before/after [delivery]: every pill is 44px tall (was 38)
+PASS before/after [delivery]: output card shorter (707 → 659 px)
+PASS before/after [delivery]: Cards panel not taller at 390px (1449 → 1377 px)
+PASS before/after [shop]: chips at 390px fill every row (was 1/3, now 4/4)
+PASS before/after [shop]: every example chip is 44px tall (was 28)
+PASS before/after [shop]: pills at 390px fill every row (was 0/2, now 2/2)
+PASS before/after [shop]: every pill is 44px tall (was 38)
+PASS before/after [shop]: output card shorter (719 → 665 px)
+PASS before/after [shop]: Cards panel not taller at 390px (1567 → 1585 px)
+PASS before/after [pharmacy]: chips at 390px fill every row (was 0/3, now 3/3)
+PASS before/after [pharmacy]: every example chip is 44px tall (was 28)
+PASS before/after [pharmacy]: pills at 390px fill every row (was 0/2, now 2/2)
+PASS before/after [pharmacy]: every pill is 44px tall (was 38)
+PASS before/after [pharmacy]: output card shorter (789 → 711 px)
+PASS before/after [pharmacy]: Cards panel not taller at 390px (1647 → 1593 px)
+PASS before/after [hospital]: chips at 390px fill every row (was 0/3, now 3/3)
+PASS before/after [hospital]: every example chip is 44px tall (was 28)
+PASS before/after [hospital]: pills at 390px fill every row (was 0/4, now 2/2)
+PASS before/after [hospital]: every pill is 44px tall (was 38)
+PASS before/after [hospital]: output card shorter (822 → 764 px)
+PASS before/after [hospital]: Cards panel not taller at 390px (1740 → 1617 px)
+PASS before/after [police]: chips at 390px fill every row (was 0/3, now 3/3)
+PASS before/after [police]: every example chip is 44px tall (was 28)
+PASS before/after [police]: pills at 390px fill every row (was 0/2, now 2/2)
+PASS before/after [police]: every pill is 44px tall (was 38)
+PASS before/after [police]: output card shorter (648 → 593 px)
+PASS before/after [police]: Cards panel not taller at 390px (1457 → 1428 px)
+PASS before/after [restroom]: pills at 390px fill every row (was 0/2, now 2/2)
+PASS before/after [restroom]: every pill is 44px tall (was 38)
+PASS before/after [restroom]: output card shorter (763 → 705 px)
+PASS before/after [restroom]: Cards panel not taller at 390px (1523 → 1441 px)
+PASS before/after [walking]: chips at 390px fill every row (was 0/1, now 1/1)
+PASS before/after [walking]: every example chip is 44px tall (was 28)
+PASS before/after [walking]: pills at 390px fill every row (was 0/2, now 2/2)
+PASS before/after [walking]: every pill is 44px tall (was 38)
+PASS before/after [walking]: output card shorter (792 → 685 px)
+PASS before/after [walking]: Cards panel not taller at 390px (1609 → 1490 px)
+PASS before/after: ragged chip rows existed in 7 presets at v1.1.25
+PASS before/after: nine-output-card total at least 8% shorter (6477 → 5913 px)
+PASS before/after: nine-preset Cards panel total shorter (14033 → 13567 px)
+PASS before/after: helper blocks shorter (bilingual/pron/en/kicker)
+PASS after: output card padding 16px 14px 14px at 390px
+PASS after: control card padding 10px 12px 11px
+PASS after: text input height back to >= 44px
+PASS before/after 320 [taxi]: 2 even chip columns, 7 rows all full (was 8 rows, 0 full)
+PASS before/after 320 [taxi]: pill rows all full (was 0/2)
+PASS before/after 320 [taxi]: chips/pills still 44px
+PASS before/after 320 [taxi]: Cards panel shorter (1910 → 1906 px)
+PASS before/after 320 [food]: 2 even chip columns, 6 rows all full (was 6 rows, 0 full)
+PASS before/after 320 [food]: pill rows all full (was 1/4)
+PASS before/after 320 [food]: chips/pills still 44px
+PASS before/after 320 [food]: Cards panel shorter (1851 → 1811 px)
+PASS before/after 320 [hospital]: 2 even chip columns, 4 rows all full (was 3 rows, 0 full)
+PASS before/after 320 [hospital]: pill rows all full (was 0/4)
+PASS before/after 320 [hospital]: chips/pills still 44px
+PASS before/after 320 [hospital]: Cards panel shorter (1999 → 1907 px)
+PASS before/after KO: chips fill every row (was 0/4)
+PASS before/after KO: chips translated (not English)
+PASS before/after JA: chips fill every row (was 0/4)
+PASS before/after JA: chips translated (not English)
+PASS before/after ZH: chips fill every row (was 0/2)
+PASS before/after ZH: chips translated (not English)
+PASS KO chips are translated
+PASS after dark 390: chips & pills fill every row
+PASS after 1280: chips stay inline flex (not grid)
+PASS before/after 1280: output card shorter (490 → 439)
+PASS before/after Apps 390: app grid at least 13% shorter (3923 → 3369 px)
+PASS before/after Apps 390: Apps panel at least 12% shorter (4212 → 3648 px)
+PASS before/after Apps: every app card shorter
+PASS after Apps: card padding 12px 13px
+PASS after Apps: Step-by-step summary row has a 44px tap target
+PASS before/after Apps 320: app grid at least 15% shorter (4893 → 4033 px)
+PASS before/after Apps 320: Apps panel at least 15% shorter (5211 → 4341 px)
+PASS before/after Checklist 390: Checklist panel at least 15% shorter (1315 → 1079 px)
+PASS before/after Checklist: every item shorter
+PASS before/after Checklist: "2 min" tag no longer drops under the title (titleline 60 → 53, title 53)
+PASS after Checklist: Guide button 44px tall
+PASS before/after Checklist 320: Checklist panel shorter (1596 → 1389 px)
+PASS before/after Survival 390: Survival panel at least 10% shorter (11048 → 9770 px)
+PASS before/after Survival: every feature card shorter
+PASS before/after Survival: terminal picker in 2 even columns, odd last spans the row
+PASS before/after Survival: terminal buttons 44px tall (were 40)
+PASS after Survival: CatchTable links share one even row
+PASS before/after Survival 320: Survival panel at least 8% shorter (12573 → 11419 px)
+PASS after Survival 320: terminal picker stacks into 1 column
+PASS EN: nine situation presets on the Cards tab
+PASS EN: chips grid shows 3 columns (6 tracks) at 390px
+PASS EN: pills grid shows 2 columns (4 tracks) at 390px
+PASS EN: input keeps a 44px tap target
+PASS EN: control card padding 10px 12px 11px
+PASS EN: output card padding 16px 14px 14px
+PASS EN: output card helper spacing tightened
+PASS EN [taxi]: 14 example chips in 5 full rows, all ≥44px
+PASS EN [taxi]: 4 add-on pills in 2 full rows, all ≥44px
+PASS EN [taxi]: no horizontal overflow at 390px
+PASS EN [food]: 12 example chips in 4 full rows, all ≥44px
+PASS EN [food]: 6 add-on pills in 3 full rows, all ≥44px
+PASS EN [food]: no horizontal overflow at 390px
+PASS EN [delivery]: no example chips (block hidden)
+PASS EN [delivery]: 4 add-on pills in 2 full rows, all ≥44px
+PASS EN [delivery]: no horizontal overflow at 390px
+PASS EN [shop]: 11 example chips in 4 full rows, all ≥44px
+PASS EN [shop]: 4 add-on pills in 2 full rows, all ≥44px
+PASS EN [shop]: no horizontal overflow at 390px
+PASS EN [pharmacy]: 8 example chips in 3 full rows, all ≥44px
+PASS EN [pharmacy]: 3 add-on pills in 2 full rows, all ≥44px
+PASS EN [pharmacy]: no horizontal overflow at 390px
+PASS EN [hospital]: 8 example chips in 3 full rows, all ≥44px
+PASS EN [hospital]: 4 add-on pills in 2 full rows, all ≥44px
+PASS EN [hospital]: no horizontal overflow at 390px
+PASS EN [police]: 8 example chips in 3 full rows, all ≥44px
+PASS EN [police]: 3 add-on pills in 2 full rows, all ≥44px
+PASS EN [police]: no horizontal overflow at 390px
+PASS EN [restroom]: no example chips (block hidden)
+PASS EN [restroom]: 4 add-on pills in 2 full rows, all ≥44px
+PASS EN [restroom]: no horizontal overflow at 390px
+PASS EN [walking]: 2 example chips in 1 full rows, all ≥44px
+PASS EN [walking]: 4 add-on pills in 2 full rows, all ≥44px
+PASS EN [walking]: no horizontal overflow at 390px
+PASS EN: no console/page errors cycling all nine presets
+PASS EN [walking]: both chips split the single row evenly
+PASS EN [food]: tapping a chip fills the input
+PASS EN [food]: Korean output card updates to the chosen dish
+PASS EN [food]: tapping an add-on pill adds the Korean phrase
+PASS EN [food]: chosen pill is aria-pressed and stays 44px+
+PASS EN [food]: no overflow after picking
+PASS EN: no console/page errors after picking chip + pill
+PASS 320 [taxi]: 14 chips in 7 full 2-column rows
+PASS 320 [taxi]: pills fill their rows and stay 44px
+PASS 320 [taxi]: no horizontal overflow
+PASS 320 [food]: 12 chips in 6 full 2-column rows
+PASS 320 [food]: pills fill their rows and stay 44px
+PASS 320 [food]: no horizontal overflow
+PASS 320 [hospital]: 8 chips in 4 full 2-column rows
+PASS 320 [hospital]: pills fill their rows and stay 44px
+PASS 320 [hospital]: no horizontal overflow
+PASS 320 [shop]: 11 chips in 6 full 2-column rows
+PASS 320 [shop]: pills fill their rows and stay 44px
+PASS 320 [shop]: no horizontal overflow
+PASS 320: no console/page errors (Cards)
+PASS 390px [apps]: no horizontal overflow
+PASS 390px [checklist]: no horizontal overflow
+PASS 390px [survival]: no horizontal overflow
+PASS 390px [snap]: no horizontal overflow
+PASS 390px [cards]: no horizontal overflow
+PASS 390px: no console/page errors on any tab
+PASS 320px [apps]: no horizontal overflow
+PASS 320px [checklist]: no horizontal overflow
+PASS 320px [survival]: no horizontal overflow
+PASS 320px [snap]: no horizontal overflow
+PASS 320px [cards]: no horizontal overflow
+PASS 320px: no console/page errors on any tab
+PASS KO: chips translated (first chip: 명동역)
+PASS KO: taxi chips fill every row at 390px
+PASS KO: pills fill every row and stay 44px
+PASS KO: no horizontal overflow (Cards)
+PASS KO [hospital]: chips fill every row
+PASS KO [hospital]: pills fill every row
+PASS KO: checklist no horizontal overflow
+PASS KO: survival no horizontal overflow
+PASS KO: apps no horizontal overflow
+PASS KO: no console/page errors
+PASS JA: chips translated (first chip: 明洞駅)
+PASS JA: taxi chips fill every row at 390px
+PASS JA: pills fill every row and stay 44px
+PASS JA: no horizontal overflow (Cards)
+PASS JA [hospital]: chips fill every row
+PASS JA [hospital]: pills fill every row
+PASS JA: checklist no horizontal overflow
+PASS JA: survival no horizontal overflow
+PASS JA: apps no horizontal overflow
+PASS JA: no console/page errors
+PASS ZH: chips translated (first chip: 明洞站)
+PASS ZH: taxi chips fill every row at 390px
+PASS ZH: pills fill every row and stay 44px
+PASS ZH: no horizontal overflow (Cards)
+PASS ZH [hospital]: chips fill every row
+PASS ZH [hospital]: pills fill every row
+PASS ZH: checklist no horizontal overflow
+PASS ZH: survival no horizontal overflow
+PASS ZH: apps no horizontal overflow
+PASS ZH: no console/page errors
+PASS dark: chips & pills fill every row (taxi)
+PASS dark: theme attribute active
+PASS dark [apps]: no horizontal overflow
+PASS dark [checklist]: no horizontal overflow
+PASS dark [survival]: no horizontal overflow
+PASS dark: no console/page errors
+PASS Apps: 8 cards, padding 12px 13px, gap 7px
+PASS Apps: Step-by-step setup row is 44px tall
+PASS Apps: category filter shows the 2 money apps
+PASS Apps: guide opens with steps and no overflow
+PASS Apps: no console/page errors
+PASS Checklist: card padding 10px 12px
+PASS Checklist: time tag shares the title line (titleline == title)
+PASS Checklist: Guide button is 44px and sits at the card right edge
+PASS Checklist: three-column grid at 390px
+PASS Checklist: ticking an item updates the progress text
+PASS Checklist: Guide button jumps to the Apps tab
+PASS Checklist: reset clears the tick
+PASS Checklist: no console/page errors
+PASS Checklist 320: Guide button stacks under the text (2 columns)
+PASS Checklist 320: Guide still 44px, no overflow
+PASS Checklist 320: no console/page errors
+PASS Survival: feature card padding 14px 13px
+PASS Survival: terminal picker 2 even columns, 3rd spans the row
+PASS Survival: terminal buttons 44px tall
+PASS Survival: CatchTable links side by side, 44px
+PASS Survival: partner cards still render
+PASS Survival: picking ICN T1 fills the airport spots
+PASS Survival: no horizontal overflow after terminal pick
+PASS Survival: switching to ICN T2 works
+PASS Survival: no console/page errors
+PASS Survival 320: terminal picker in 1 column
+PASS Survival 320: CatchTable links stack in 1 column
+PASS Survival 320: no horizontal overflow
+PASS Survival 320: no console/page errors
+PASS footer [EN]: <details> closed on load, 44px+ summary row
+PASS footer [EN]: legal list hidden while closed
+PASS footer [EN]: no horizontal overflow while closed
+PASS footer [EN]: tapping the title opens the card
+PASS footer [EN]: chevron flips when open
+PASS footer [EN]: no horizontal overflow when open
+PASS footer [EN]: tapping again collapses it
+PASS footer [EN]: no console/page errors
+PASS footer [KO]: <details> closed on load, 44px+ summary row
+PASS footer [KO]: legal list hidden while closed
+PASS footer [KO]: no horizontal overflow while closed
+PASS footer [KO]: tapping the title opens the card
+PASS footer [KO]: chevron flips when open
+PASS footer [KO]: no horizontal overflow when open
+PASS footer [KO]: tapping again collapses it
+PASS footer [KO]: no console/page errors
+PASS footer [JA]: <details> closed on load, 44px+ summary row
+PASS footer [JA]: legal list hidden while closed
+PASS footer [JA]: no horizontal overflow while closed
+PASS footer [JA]: tapping the title opens the card
+PASS footer [JA]: chevron flips when open
+PASS footer [JA]: no horizontal overflow when open
+PASS footer [JA]: tapping again collapses it
+PASS footer [JA]: no console/page errors
+PASS footer [ZH]: <details> closed on load, 44px+ summary row
+PASS footer [ZH]: legal list hidden while closed
+PASS footer [ZH]: no horizontal overflow while closed
+PASS footer [ZH]: tapping the title opens the card
+PASS footer [ZH]: chevron flips when open
+PASS footer [ZH]: no horizontal overflow when open
+PASS footer [ZH]: tapping again collapses it
+PASS footer [ZH]: no console/page errors
+PASS Snap: diet card untouched (3 rows, 44px chips, <= 920px)
+PASS Snap: no console/page errors
+PASS offline: chips still form an even 3-column grid
+PASS offline: chip click still builds the Korean card
+PASS offline: no horizontal overflow
+PASS offline: no console/page errors
+PASS 1280: chips back to inline flex (not grid)
+PASS 1280: pills back to inline flex
+PASS 1280: no horizontal overflow
+PASS 1280: survival no horizontal overflow
+PASS 1280: no console/page errors
+
+307 checks, 0 failed
