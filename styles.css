@@ -1652,25 +1652,48 @@ html[data-theme="dark"] .share-pill { background: linear-gradient(135deg, #84A2F
 .footer-brand { color: var(--ink); font-weight: 800; font-size: 12.5px; }
 .footer-brand span { color: var(--muted); font-weight: 600; }
 
-/* Legal / privacy / disclaimer callout: three short points, readable at phone size. */
+/* Legal / privacy / disclaimer callout: three short points, readable at phone size.
+   v1.1.26 (#7017) — a <details> card, collapsed by default; the title row is a
+   44 px tap target and the chevron flips when it opens. */
 .footer-legal {
   margin: 10px 0 4px;
-  padding: 11px 13px 12px;
   border: 1px solid var(--line);
   border-radius: 14px;
   background: var(--surface-3);
 }
+.footer-legal-summary {
+  display: flex;
+  align-items: center;
+  min-height: 44px;
+  padding: 11px 13px;
+  list-style: none;
+  cursor: pointer;
+  border-radius: 14px;
+}
+.footer-legal-summary::-webkit-details-marker { display: none; }
+.footer-legal-summary:focus-visible { outline: 2px solid var(--brand); outline-offset: -2px; }
+.footer-legal[open] > .footer-legal-summary { padding-bottom: 7px; }
 .footer-legal-title {
   display: flex;
   align-items: center;
   gap: 6px;
-  margin: 0 0 7px;
+  flex: 1 1 auto;
+  min-width: 0;
+  margin: 0;
   font-size: 12px;
   font-weight: 800;
   letter-spacing: -0.005em;
   color: var(--ink);
 }
-.footer-legal-list { margin: 0; padding: 0; list-style: none; }
+.footer-legal-chev {
+  margin-left: auto;
+  font-size: 10px;
+  line-height: 1;
+  color: var(--muted);
+  transition: transform 0.15s ease;
+}
+.footer-legal[open] .footer-legal-chev { transform: rotate(180deg); }
+.footer-legal-list { margin: 0; padding: 0 13px 12px; list-style: none; }
 .footer-legal-list li { position: relative; padding-left: 12px; margin: 0; }
 .footer-legal-list li + li { margin-top: 8px; }
 .footer-legal-list li::before {
@@ -2572,4 +2595,275 @@ body.snap-share-open { overflow: hidden; }
 @media (min-width: 560px) {
   .diet-chips { display: flex; flex-wrap: wrap; gap: 6px; }
   .diet-chip { font-size: 12.5px; }
+}
+
+/* ==========================================================================
+ * v1.1.26 — all example cards tidy-up (#6964 “다른 예시 카드들도 정리” ·
+ * #6976 “어디로 가세요 나 다른 표현들”)
+ *
+ * Cards tab — every one of the nine situation presets:
+ *   · quick-example chips (#suggestionChips) sit in an even 3-column grid
+ *     (2 columns under 360 px) so rows never end in a ragged empty gap;
+ *     a short last row stretches instead of leaving a hole (one leftover
+ *     chip takes the row, two split it 50/50)
+ *   · add-on phrase pills (#modifierPills) sit in an even 2-column grid
+ *     (odd last pill spans the row) — no more one-pill-per-line stacks
+ *   · chips and pills keep a 44 px tap target; at ≥560 px they go back to
+ *     inline flex so the desktop layout stays compact
+ *   · input card, Korean output card (.action-card) and the helper blocks
+ *     (bilingual pair, romanization, English line, study tip) are tighter
+ * ========================================================================== */
+#suggestionChips {
+  display: grid;
+  grid-template-columns: repeat(6, minmax(0, 1fr));
+  gap: 6px;
+  margin-top: 8px;
+}
+#suggestionChips .chip {
+  grid-column: span 2;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 44px;
+  padding: 4px 6px;
+  font-size: 11.5px;
+  text-align: center;
+  line-height: 1.2;
+  white-space: normal;
+  overflow-wrap: anywhere;
+  word-break: keep-all;
+}
+#suggestionChips .chip:last-child:nth-child(3n+1) { grid-column: 1 / -1; }
+#suggestionChips .chip:nth-last-child(2):nth-child(3n+1),
+#suggestionChips .chip:last-child:nth-child(3n+2) { grid-column: span 3; }
+
+#modifierPills {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 6px;
+}
+#modifierPills .pill {
+  grid-column: span 2;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 44px;
+  padding: 5px 10px;
+  text-align: center;
+  line-height: 1.2;
+  white-space: normal;
+  overflow-wrap: anywhere;
+  word-break: keep-all;
+}
+#modifierPills .pill:last-child:nth-child(odd) { grid-column: 1 / -1; }
+
+/* Cards tab — tighter input card, output card and helper blocks */
+#panel-cards .cards-layout { gap: 11px; }
+#panel-cards .cards-controls .control-card { padding: 10px 12px 11px; margin-bottom: 10px; }
+#panel-cards .field-label { margin-bottom: 5px; }
+#panel-cards .text-input { padding: 10px 12px; min-height: 44px; }
+#panel-cards .field-hint { margin: 5px 2px 0; line-height: 1.45; }
+#panel-cards .map-lookup { margin-top: 8px; }
+#panel-cards .control-title { margin-bottom: 7px; }
+#panel-cards .mode-toggle { margin-bottom: 8px; }
+#panel-cards .note-line { line-height: 1.45; }
+.cards-preview .action-card { padding: 16px 14px 14px; }
+.action-kicker { margin-bottom: 8px; }
+.action-ko { margin-bottom: 8px; }
+.bilingual { margin-bottom: 8px; padding: 7px 10px 8px; }
+.bilingual-line { line-height: 1.4; }
+.bi-ro { margin-top: 2px; }
+.pron-block { margin-bottom: 8px; padding: 6px 10px 7px; }
+.action-en { margin-bottom: 10px; padding-top: 8px; }
+.emergency-bar { margin-bottom: 8px; }
+.action-buttons { gap: 6px; }
+.study-tip { margin: 8px 2px 0; line-height: 1.45; }
+.card-hint { margin: 8px 2px 0; }
+.micro-note { margin: 8px 4px 0; line-height: 1.5; }
+.cards-preview .micro-note { margin: 7px 4px 0; }
+
+/* Narrow phones (320 px): two example chips per row; an odd last chip takes
+   the whole row so no empty cell is left behind. */
+@media (max-width: 359px) {
+  #suggestionChips .chip,
+  #suggestionChips .chip:nth-last-child(2):nth-child(3n+1),
+  #suggestionChips .chip:last-child:nth-child(3n+1),
+  #suggestionChips .chip:last-child:nth-child(3n+2) { grid-column: span 3; }
+  #suggestionChips .chip:last-child:nth-child(odd) { grid-column: 1 / -1; }
+}
+
+/* Wide enough for inline chips again (same as the diet chips). */
+@media (min-width: 560px) {
+  #suggestionChips { display: flex; flex-wrap: wrap; gap: 6px; }
+  #suggestionChips .chip { flex: 0 0 auto; }
+  #modifierPills { display: flex; flex-wrap: wrap; gap: 6px; }
+  #modifierPills .pill { flex: 0 0 auto; }
+}
+
+@media (min-width: 1000px) {
+  .cards-preview .action-card { padding: 20px 20px 18px; }
+}
+
+/* ==========================================================================
+ * v1.1.26 — Apps · Checklist · Survival cards: same density as #dietShortcut
+ * and #dietCard (tighter padding / gaps / line-heights), with the 44 px tap
+ * target kept on the controls that carry one.
+ * ========================================================================== */
+
+/* ---------- Apps tab ---------- */
+.directory-bar { gap: 6px; margin-bottom: 10px; }
+.legend { gap: 4px 12px; }
+.app-grid { gap: 11px; }
+.app-card { gap: 7px; padding: 12px 13px; }
+.app-head { gap: 10px; }
+.app-icon { width: 42px; height: 42px; font-size: 21px; border-radius: 12px; }
+.app-name { font-size: 16px; }
+.app-ko { margin-top: 1px; }
+.app-verdict { font-size: 14px; line-height: 1.38; }
+.badges { gap: 5px; }
+.badge { padding: 3px 8px; font-size: 11px; }
+.app-caveat { font-size: 12px; line-height: 1.45; }
+details.app-guide { padding-top: 0; }
+.app-guide-summary { padding: 4px 2px; min-height: 44px; }
+.app-steps { margin: 0 0 4px; line-height: 1.5; }
+.app-steps li { margin-bottom: 4px; }
+.app-links { gap: 5px; }
+.btn-link { padding: 7px 10px; font-size: 12px; }
+.app-checked { font-size: 11px; line-height: 1.4; }
+.result-count, .empty-note { margin: 10px 4px 0; }
+
+/* ---------- Checklist tab ---------- */
+.check-progress { padding: 12px 13px; margin-bottom: 10px; }
+.progress-copy { margin-bottom: 7px; }
+.progress-track { height: 8px; }
+.check-list { gap: 7px; }
+.check-item { padding: 10px 12px; gap: 6px 9px; }
+.check-main { gap: 8px; }
+.check-icon { font-size: 19px; }
+.check-text { gap: 2px; }
+/* The "2 min" tag stays on the first title line instead of dropping to a row
+   of its own under long titles. */
+.check-titleline { flex-wrap: nowrap; align-items: flex-start; justify-content: space-between; gap: 6px; }
+.check-title { flex: 1 1 auto; min-width: 0; font-size: 13.5px; }
+.check-time { flex: none; margin-top: 1px; }
+.check-desc { font-size: 12px; line-height: 1.45; }
+.check-link { padding: 6px 10px; min-height: 44px; }
+.check-footer { margin-top: 10px; }
+/* From 375 px the Guide button sits at the card's right edge (44 px tall)
+   instead of a half-empty row under the text; narrow phones keep it stacked. */
+@media (min-width: 375px) {
+  .check-item { grid-template-columns: auto 1fr auto; }
+  .check-link { grid-column: auto; justify-self: end; align-self: center; }
+}
+
+/* ---------- Survival tab ---------- */
+.feature { padding: 14px 13px; border-radius: 22px; margin-bottom: 12px; }
+.feature-head { gap: 8px; margin-bottom: 2px; }
+.section-tag { margin-bottom: 4px; }
+.section-title { margin-bottom: 4px; }
+.section-lead { font-size: 13px; line-height: 1.5; }
+.feature-status { margin-top: 8px; padding: 8px 10px; font-size: 12px; line-height: 1.45; }
+
+.terminal-picker { gap: 6px; margin-top: 9px; }
+.terminal-btn { padding: 5px 10px 5px 5px; min-height: 44px; font-size: 12px; }
+/* Phones: the three terminal buttons line up in two even columns, with the
+   odd last one taking the full row (no lone pill beside an empty gap). */
+@media (max-width: 719px) {
+  .terminal-picker { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .terminal-btn { justify-content: flex-start; min-width: 0; }
+  .terminal-btn:last-child:nth-child(odd) { grid-column: 1 / -1; }
+  .terminal-name { min-width: 0; text-align: left; line-height: 1.2; }
+}
+.airport-groups { margin-top: 10px; gap: 10px; }
+.airport-group { padding: 10px; border-radius: 16px; }
+.airport-group-title { margin-bottom: 7px; font-size: 13.5px; }
+.spot-list { gap: 7px; }
+.spot { padding: 9px 10px; border-radius: 13px; }
+.spot-where { margin-top: 4px; line-height: 1.45; }
+.spot-hours { margin-top: 3px; }
+.spot-note { margin-top: 3px; line-height: 1.45; }
+
+.nearby-grid { gap: 8px; margin-top: 9px; }
+.nearby-item { padding: 11px 9px 10px; gap: 6px; border-radius: 16px; }
+.nearby-icon { width: 40px; height: 40px; font-size: 20px; border-radius: 13px; }
+.nearby-text { gap: 2px; }
+.nearby-hint { line-height: 1.3; }
+.food-finder { margin-top: 7px; gap: 6px; }
+.nearby-food { min-height: 60px; padding: 9px 11px; gap: 10px; border-radius: 16px; }
+.nearby-food .nearby-icon { width: 38px; height: 38px; font-size: 19px; }
+@media (max-width: 719px) {
+  .food-finder-side { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 6px; }
+  .mini-link { justify-content: center; text-align: center; min-height: 44px; padding: 6px 8px; line-height: 1.25; }
+}
+
+.quick-card-row { gap: 6px; margin-top: 9px; }
+.btn-quick { padding: 9px 11px; min-height: 54px; gap: 10px; border-radius: 16px; }
+.quick-icon { width: 38px; height: 38px; font-size: 19px; border-radius: 12px; }
+.quick-text { gap: 2px; }
+.quick-ko { font-size: 14.5px; line-height: 1.35; }
+.quick-en { font-size: 11.5px; line-height: 1.4; }
+
+.price-grid { gap: 6px; margin-top: 9px; }
+.price-item { padding: 9px 10px; gap: 9px; border-radius: 14px; }
+.price-icon { width: 34px; height: 34px; font-size: 17px; border-radius: 10px; }
+.price-body p { margin-top: 2px; line-height: 1.45; }
+.price-note { margin-top: 9px; line-height: 1.5; }
+
+.country-bar { gap: 8px; margin-top: 9px; padding: 10px; border-radius: 16px; }
+.country-controls { gap: 8px; }
+.number-grid { gap: 8px; margin-top: 9px; }
+.number-card { padding: 11px 12px; gap: 4px; border-radius: 16px; }
+.number-card h3 { margin-top: 1px; font-size: 14px; }
+.number-card p { line-height: 1.48; }
+.number-card .number-meta { margin-top: 1px; }
+
+.medical-help { gap: 6px; margin-top: 9px; }
+.medical-help-item { padding: 10px; gap: 9px; border-radius: 14px; }
+.cost-card { margin-top: 10px; padding: 12px; border-radius: 18px; }
+.cost-head { margin-bottom: 8px; }
+.cost-head h3 { font-size: 17px; }
+.cost-list { gap: 6px; }
+.cost-list li { padding: 9px 10px; gap: 9px; }
+.cost-body p { margin-top: 2px; line-height: 1.45; }
+.cost-tip { margin-top: 8px; padding: 9px 10px; border-radius: 13px; line-height: 1.5; }
+.cost-note { margin-top: 8px; line-height: 1.5; }
+
+.plans { gap: 10px; margin-top: 9px; }
+.plan-card { padding: 12px; border-radius: 18px; }
+.plan-price-tag { margin: 7px 0 8px; line-height: 1.5; }
+.plan-rows { gap: 6px; }
+.plan-row { padding-top: 6px; }
+.plan-row dd { line-height: 1.5; }
+.plan-verdict { margin-top: 9px; padding: 8px 10px; line-height: 1.5; }
+
+.rule-grid { gap: 8px; margin-top: 9px; }
+.rule-card { padding: 11px; border-radius: 16px; }
+.rule-card h3 { margin-bottom: 4px; }
+.rule-card p, .rule-steps { line-height: 1.5; }
+.rule-steps li { margin-bottom: 4px; }
+
+.feedback-do-dont { gap: 8px; margin-top: 9px; }
+.feedback-dd { padding: 10px 11px; border-radius: 14px; }
+.feedback-dd h3 { margin-bottom: 4px; }
+.feedback-dd ul { line-height: 1.45; }
+.feedback-dd li { margin-bottom: 3px; }
+.feedback-cta-row { margin-top: 10px; gap: 6px 10px; }
+.feedback-support { margin-top: 9px; padding: 9px 10px; gap: 6px 10px; }
+.feedback-support-note { line-height: 1.45; }
+.share-card-row { margin-top: 9px; }
+.ad-slot { margin: 12px auto 0; }
+.ad-slot:not([hidden]) { padding: 8px 10px 9px; }
+.ad-slot:not([hidden])::before { margin-bottom: 4px; }
+.affiliate-card { padding: 6px 8px; }
+
+@media (max-width: 359px) {
+  .terminal-picker { grid-template-columns: 1fr; }
+  .food-finder-side { grid-template-columns: 1fr; }
+}
+
+@media (min-width: 720px) {
+  .feature { padding: 18px 18px; }
+}
+@media (min-width: 900px) {
+  .feature { padding: 20px 20px; }
 }

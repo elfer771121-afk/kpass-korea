@@ -289,7 +289,7 @@
         #cardsHero.is-collapsed #heroBody,
         #cardsHero.is-collapsed #heroMascot { display: none; }
         #panel-cards .preset-strip { margin-bottom: 10px; }
-        #panel-cards .control-card { padding: 12px 14px; }
+        #panel-cards .control-card { padding: 10px 12px 11px; }
       </style>
       <script>
         (function () {
@@ -1049,9 +1049,12 @@
   <footer class="site-footer">
     <p class="footer-brand">K-FreePass — Korea Travel Companion <span>· free · offline-ready · no account</span></p>
 
-    <!-- Legal / privacy / disclaimer — three plain-language points, translated like the rest of the UI. -->
-    <section class="footer-legal" aria-labelledby="footerLegalTitle">
-      <h2 class="footer-legal-title" id="footerLegalTitle"><span aria-hidden="true">🛡️</span> Privacy &amp; disclaimer</h2>
+    <!-- Legal / privacy / disclaimer — three plain-language points, translated like the rest of the UI.
+         v1.1.26 (#7017) — collapsed by default; tap the title row to open. -->
+    <details class="footer-legal" id="footerLegal">
+      <summary class="footer-legal-summary">
+        <h2 class="footer-legal-title" id="footerLegalTitle"><span aria-hidden="true">🛡️</span> <span>Privacy &amp; disclaimer</span><span class="footer-legal-chev" aria-hidden="true">▾</span></h2>
+      </summary>
       <ul class="footer-legal-list">
         <li>
           <strong>Unofficial, independent guide.</strong>
@@ -1070,7 +1073,7 @@
           <span>Some “travel tools” links are affiliate links. If you book through them, K-FreePass may earn a small commission — you pay the same price.</span>
         </li>
       </ul>
-    </section>
+    </details>
 
     <p class="footer-actions"><button class="footer-link" type="button" data-open-share><span aria-hidden="true">🔗</span> Share K-FreePass</button><button class="footer-link" type="button" data-open-feedback><span aria-hidden="true">💬</span> Feedback &amp; Update Requests</button><a class="footer-link footer-support" id="supportLink" href="#" target="_blank" rel="noopener noreferrer" hidden><span aria-hidden="true">☕</span> <span>Support K-FreePass ($1)</span></a></p>
   </footer>
