@@ -19,6 +19,74 @@
   var DICT = window.KPASS_I18N_DICT || {};
   var ATTRS = ['placeholder', 'aria-label', 'title', 'alt', 'content'];
 
+  /* v1.1.35 — offline reference exchange rates (Korea Eximbank base rate,
+     18 Dec 2026): 1 USD = 1,350 KRW · 100 JPY = 836 KRW · 1 CNY = 201 KRW.
+     English adds (≈ $…), Japanese (≈ ¥…), Chinese (≈ …元); Korean is the base
+     currency and stays as it is. Action-card output, tel:/mailto: links,
+     code/pre and anything marked data-no-currency are never touched. */
+  var KRW_PER_USD = 1350;
+  var KRW_PER_JPY = 8.36;
+  var KRW_PER_CNY = 201;
+  var KRW_PATTERN = /₩\s?((?:[0-9]{1,3}(?:,[0-9]{3})+|[0-9]+))(\+)?(?:\s*[–—~〜～\-]\s*₩?\s?((?:[0-9]{1,3}(?:,[0-9]{3})+|[0-9]+))(\+)?)?/g;
+  var CURRENCY_SKIP_IDS = {
+    cardKo: 1, cardRo: 1, cardEn: 1, biKo: 1, biEn: 1, biRo: 1,
+    fsKo: 1, fsRo: 1, fsEn: 1, fsPair: 1
+  };
+
+  function groupNum(n) {
+    return String(n).replace(/\B(?=(\d{3})+(?!\d))/g, ',');
+  }
+
+  function krwToUsd(krw) {
+    var v = krw / KRW_PER_USD;
+    if (Math.round(v) >= 10) return '$' + groupNum(Math.round(v));
+    return '$' + (Math.round(v * 10) / 10).toFixed(1);
+  }
+
+  function krwToJpy(krw) {
+    var v = krw / KRW_PER_JPY;
+    if (v >= 1000) return '¥' + groupNum(Math.round(v / 100) * 100);
+    return '¥' + groupNum(Math.round(v / 10) * 10);
+  }
+
+  function krwToCny(krw) {
+    return groupNum(Math.round(krw / KRW_PER_CNY));
+  }
+
+  function convertKrw(text, lang) {
+    if (lang !== 'en' && lang !== 'ja' && lang !== 'zh') return text;
+    if (text.indexOf('₩') === -1) return text;
+    return text.replace(KRW_PATTERN, function (whole, a, plusA, b, plusB) {
+      var lo = parseInt(String(a).replace(/,/g, ''), 10);
+      if (b == null) {
+        if (lang === 'en') return whole + ' (≈ ' + krwToUsd(lo) + (plusA || '') + ')';
+        if (lang === 'ja') return whole + ' (≈ ' + krwToJpy(lo) + (plusA || '') + ')';
+        return whole + ' (≈ ' + krwToCny(lo) + (plusA || '') + '元)';
+      }
+      var hi = parseInt(String(b).replace(/,/g, ''), 10);
+      var out;
+      if (lang === 'en') out = krwToUsd(lo) + '–' + krwToUsd(hi) + (plusB || '');
+      else if (lang === 'ja') out = krwToJpy(lo) + '–' + krwToJpy(hi) + (plusB || '');
+      else out = krwToCny(lo) + '–' + krwToCny(hi) + (plusB || '') + '元';
+      return whole + ' (≈ ' + out + ')';
+    });
+  }
+
+  function skipKrw(node) {
+    for (var p = node.parentNode; p && p.nodeType === 1; p = p.parentNode) {
+      var tag = p.tagName;
+      if (tag === 'SCRIPT' || tag === 'STYLE' || tag === 'TEXTAREA' || tag === 'CODE' || tag === 'PRE' || tag === 'SVG') return true;
+      if (p.id && CURRENCY_SKIP_IDS[p.id]) return true;
+      if (p.getAttribute('data-no-currency') != null) return true;
+      if (p.getAttribute('translate') === 'no') return true;
+      if (tag === 'A') {
+        var href = p.getAttribute('href') || '';
+        if (/^(tel:|mailto:)/i.test(href)) return true;
+      }
+    }
+    return false;
+  }
+
   var current = 'en';
   var observer = null;
   var applying = false;
@@ -171,21 +239,40 @@
   }
 
   function translateNode(node, table) {
-    var raw = node.nodeValue;
-    if (!raw || !/[A-Za-z]/.test(raw)) return;
-    var key = norm(raw);
-    if (!key) return;
-    var value = translateValue(key, table, rules());
-    if (value == null) return;
-    if (node.__kpassEn == null) node.__kpassEn = raw;
-    rememberText(node);
-    var lead = raw.match(/^\s*/)[0];
-    var trail = raw.match(/\s*$/)[0];
-    var next = lead + value + trail;
-    if (node.nodeValue !== next) node.nodeValue = next;
+    var stored = node.__kpassEn;
+    var raw = stored != null ? stored : node.nodeValue;
+    if (raw == null || raw === '') return;
+    var out = raw;
+
+    if (table && /[A-Za-z]/.test(raw)) {
+      var key = norm(raw);
+      if (key) {
+        var value = translateValue(key, table, rules());
+        if (value != null) {
+          var lead = raw.match(/^\s*/)[0];
+          var trail = raw.match(/\s*$/)[0];
+          out = lead + value + trail;
+        }
+      }
+    }
+
+    /* v1.1.35 — currency parenthetical after translation, so every language
+       shows its own symbol; Korean keeps the original ₩ figures. */
+    if (current !== 'ko' && out.indexOf('₩') !== -1 && !skipKrw(node)) {
+      out = convertKrw(out, current);
+    }
+
+    if (out !== raw) {
+      if (stored == null) node.__kpassEn = raw;
+      rememberText(node);
+      if (node.nodeValue !== out) node.nodeValue = out;
+    } else if (node.nodeValue !== raw) {
+      node.nodeValue = raw;
+    }
   }
 
   function translateAttr(el, attr, table) {
+    if (!table) return;
     var raw = el.getAttribute(attr);
     if (!raw || !/[A-Za-z]/.test(raw)) return;
     var value = table[norm(raw)];
@@ -251,21 +338,20 @@
   }
 
   function apply() {
-    if (current === 'en') return;
-    var table = dict();
-    if (!table) return;
+    var table = current === 'en' ? null : dict();
+    if (current !== 'en' && !table) return;
     applying = true;
     try {
       walk(document.body, table);
       /* The modal and fullscreen overlay live in the body, the title is outside it. */
-      syncChrome();
+      if (table) syncChrome();
     } finally {
       applying = false;
     }
   }
 
   function schedule() {
-    if (current === 'en' || pending) return;
+    if (pending) return;
     pending = true;
     (window.requestAnimationFrame || window.setTimeout)(function () {
       pending = false;
@@ -341,7 +427,11 @@
 
     if (fromUrl) setLang(fromUrl, { announce: false });
     else if (saved !== 'en') setLang(saved, { announce: false });
-    else syncChrome();
+    else {
+      /* v1.1.35 — English needs the currency pass too. */
+      apply();
+      syncChrome();
+    }
   }
 
   window.KPassI18n = {
