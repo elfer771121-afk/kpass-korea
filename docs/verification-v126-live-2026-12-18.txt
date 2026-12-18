@@ -13,6 +13,11 @@ PASS live styles.css answers 200
 PASS live styles.css has the even chip grid (6 tracks / 3 cols)
 PASS live styles.css has the even pill grid (4 tracks / 2 cols)
 PASS live styles.css has the tighter output card + footer details rules
+PASS live index.html: ten Survival sections are <details> fold cards, only airport open
+PASS live styles.css has the fold rules for Survival sections and Apps cards
+PASS live app.js builds folding app cards (<details class="app-card app-fold">)
+PASS live index.html: #dietCard carries the EN caution note (id="dietNote")
+PASS live styles.css has the .diet-note rule
 PASS live index.html matches local SHA-256
 PASS live styles.css matches local SHA-256
 PASS live sw.js matches local SHA-256
@@ -102,15 +107,31 @@ PASS live dark [checklist]: no horizontal overflow
 PASS live dark [survival]: no horizontal overflow
 PASS live dark: footer collapsed by default
 PASS live dark: no console/page errors
-PASS live Apps: 8 cards, padding 12px 13px, gap 7px, 44px setup row
+PASS live Apps: 8 fold cards, all closed by default, ≤160px each, padding 12px 13px
+PASS live Apps: Step-by-step setup row is 44px tall
+PASS live Apps: tapping a card opens badges, caveat, guide and links
+PASS live Apps: tapping again folds the card
 PASS live Checklist: padding 10px 12px, time tag on title line, Guide 44px at right
+PASS live Survival: ten fold cards; only Airport Mode starts open
+PASS live Survival: nine closed cards ≤150px each
 PASS live Survival: terminal picker 2 even columns, 3rd spans the row
 PASS live Survival: no horizontal overflow
+PASS live Survival: tapping Emergency numbers opens its 6 number cards
+PASS live Survival: tapping again folds it
 PASS live Apps/Checklist/Survival: no console/page errors
 PASS live EN: footer <details> collapsed on load (<= 60px, 44px summary)
 PASS live EN: legal list hidden while closed
 PASS live EN: tapping the title opens the 4 legal points
 PASS live EN: tapping again collapses it
 PASS live EN footer: no console/page errors
+PASS live Snap: EN caution note visible inside #dietCard
+PASS live Snap: EN note text exact (cannot or will not customize)
+PASS live Snap: no console/page errors (EN)
+PASS live [KO] Snap: caution note translated
+PASS live [KO] Snap: no console/page errors
+PASS live [JA] Snap: caution note translated
+PASS live [JA] Snap: no console/page errors
+PASS live [ZH] Snap: caution note translated
+PASS live [ZH] Snap: no console/page errors
 
-109 checks, 0 failed
+130 checks, 0 failed

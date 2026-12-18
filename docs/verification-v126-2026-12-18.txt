@@ -38,9 +38,13 @@ PASS footer [JA]: opening shows the translated legal text
 PASS footer [ZH]: title translated and collapsed by default (h=46)
 PASS footer [ZH]: opening shows the translated legal text
 PASS 80-file quota: no file added or removed in projects/kpass-web since v1.1.25
-PASS only the shell files changed (index.html · styles.css · sw.js · README.md)
-PASS app.js untouched (copy unchanged)
-PASS lang dictionaries untouched
+PASS only the shell files changed (app.js · index.html · lang/* · styles.css · sw.js · README.md)
+PASS app.js: app cards fold into <details class="app-card app-fold"> with a summary
+PASS index.html: ten Survival sections are <details class="feature … feature-fold">, only airport open
+PASS styles.css: fold-card rules for Survival sections and Apps cards
+PASS lang dictionaries only gained the Snap diet caution entry (no other copy changed)
+PASS index.html: #dietCard carries the EN caution note (id="dietNote")
+PASS styles.css: .diet-note styled as a warning note
 PASS before/after [taxi]: chips at 390px fill every row (was 0/5, now 5/5)
 PASS before/after [taxi]: every example chip is 44px tall (was 28)
 PASS before/after [taxi]: pills at 390px fill every row (was 0/2, now 2/2)
@@ -120,24 +124,27 @@ PASS KO chips are translated
 PASS after dark 390: chips & pills fill every row
 PASS after 1280: chips stay inline flex (not grid)
 PASS before/after 1280: output card shorter (490 → 439)
-PASS before/after Apps 390: app grid at least 13% shorter (3923 → 3369 px)
-PASS before/after Apps 390: Apps panel at least 12% shorter (4212 → 3648 px)
+PASS after Apps: 8 fold cards, all closed by default, each <= 160px ([114, 114, 114])
+PASS before/after Apps 390: app grid at least 70% shorter with fold cards (3923 → 986 px)
+PASS before/after Apps 390: Apps panel at least 65% shorter (4212 → 1265 px)
 PASS before/after Apps: every app card shorter
 PASS after Apps: card padding 12px 13px
 PASS after Apps: Step-by-step summary row has a 44px tap target
-PASS before/after Apps 320: app grid at least 15% shorter (4893 → 4033 px)
-PASS before/after Apps 320: Apps panel at least 15% shorter (5211 → 4341 px)
+PASS before/after Apps 320: app grid at least 15% shorter (4893 → 1080 px)
+PASS before/after Apps 320: Apps panel at least 15% shorter (5211 → 1388 px)
 PASS before/after Checklist 390: Checklist panel at least 15% shorter (1315 → 1079 px)
 PASS before/after Checklist: every item shorter
 PASS before/after Checklist: "2 min" tag no longer drops under the title (titleline 60 → 53, title 53)
 PASS after Checklist: Guide button 44px tall
 PASS before/after Checklist 320: Checklist panel shorter (1596 → 1389 px)
-PASS before/after Survival 390: Survival panel at least 10% shorter (11048 → 9770 px)
+PASS before/after Survival 390: Survival panel at least 80% shorter with fold cards (11048 → 1755 px)
+PASS after Survival: 10 fold cards; only Airport Mode starts open ([('airport', True, 626), ('nearby', False, 115), ('food-prices', False, 67)])
+PASS after Survival: the 9 closed cards are compact (<= 150px each)
 PASS before/after Survival: every feature card shorter
 PASS before/after Survival: terminal picker in 2 even columns, odd last spans the row
 PASS before/after Survival: terminal buttons 44px tall (were 40)
 PASS after Survival: CatchTable links share one even row
-PASS before/after Survival 320: Survival panel at least 8% shorter (12573 → 11419 px)
+PASS before/after Survival 320: Survival panel at least 8% shorter (12573 → 1960 px)
 PASS after Survival 320: terminal picker stacks into 1 column
 PASS EN: nine situation presets on the Cards tab
 PASS EN: chips grid shows 3 columns (6 tracks) at 390px
@@ -242,10 +249,14 @@ PASS dark [apps]: no horizontal overflow
 PASS dark [checklist]: no horizontal overflow
 PASS dark [survival]: no horizontal overflow
 PASS dark: no console/page errors
-PASS Apps: 8 cards, padding 12px 13px, gap 7px
+PASS Apps: 8 cards, padding 12px 13px
+PASS Apps: every app card is a closed <details> fold card (<= 160px each)
+PASS Apps: summary shows icon · name · category and the one-line verdict (≥44px, chevron)
 PASS Apps: Step-by-step setup row is 44px tall
 PASS Apps: category filter shows the 2 money apps
+PASS Apps: tapping a card opens badges, caveat and links (no overflow)
 PASS Apps: guide opens with steps and no overflow
+PASS Apps: tapping the summary again folds the card
 PASS Apps: no console/page errors
 PASS Checklist: card padding 10px 12px
 PASS Checklist: time tag shares the title line (titleline == title)
@@ -253,12 +264,20 @@ PASS Checklist: Guide button is 44px and sits at the card right edge
 PASS Checklist: three-column grid at 390px
 PASS Checklist: ticking an item updates the progress text
 PASS Checklist: Guide button jumps to the Apps tab
+PASS Checklist: Guide jump opens the target app card
 PASS Checklist: reset clears the tick
 PASS Checklist: no console/page errors
 PASS Checklist 320: Guide button stacks under the text (2 columns)
 PASS Checklist 320: Guide still 44px, no overflow
 PASS Checklist 320: no console/page errors
-PASS Survival: feature card padding 14px 13px
+PASS Survival: ten guide sections are <details> fold cards
+PASS Survival: only Airport Mode is open on load (others closed & hidden)
+PASS Survival: closed fold cards are compact (<= 150px) and show their title
+PASS Survival: fold summary padding 13px 13px 12px, card padding 0
+PASS Survival: tapping Nearby Essentials opens its content (8 tiles visible, no overflow)
+PASS Survival: opening one card still keeps the layout tidy (Airport stays open, others closed)
+PASS Survival: tapping again folds Nearby Essentials
+PASS Survival: Emergency & help numbers opens with its 6 number cards visible
 PASS Survival: terminal picker 2 even columns, 3rd spans the row
 PASS Survival: terminal buttons 44px tall
 PASS Survival: CatchTable links side by side, 44px
@@ -303,8 +322,21 @@ PASS footer [ZH]: chevron flips when open
 PASS footer [ZH]: no horizontal overflow when open
 PASS footer [ZH]: tapping again collapses it
 PASS footer [ZH]: no console/page errors
-PASS Snap: diet card untouched (3 rows, 44px chips, <= 920px)
+PASS Snap: diet card keeps 3 chip rows, 44px chips, and ≤ 930px without the note
+PASS Snap: EN caution note is visible inside #dietCard
+PASS Snap: EN note carries the “cannot or will not customize” wording
 PASS Snap: no console/page errors
+PASS [KO] Snap: diet caution note translated
+PASS [KO] Snap: no horizontal overflow with the note
+PASS [KO] Snap: no console/page errors
+PASS [JA] Snap: diet caution note translated
+PASS [JA] Snap: no horizontal overflow with the note
+PASS [JA] Snap: no console/page errors
+PASS [ZH] Snap: diet caution note translated
+PASS [ZH] Snap: no horizontal overflow with the note
+PASS [ZH] Snap: no console/page errors
+PASS Snap 320: caution note visible, no horizontal overflow
+PASS Snap 320: no console/page errors
 PASS offline: chips still form an even 3-column grid
 PASS offline: chip click still builds the Korean card
 PASS offline: no horizontal overflow
@@ -315,4 +347,4 @@ PASS 1280: no horizontal overflow
 PASS 1280: survival no horizontal overflow
 PASS 1280: no console/page errors
 
-307 checks, 0 failed
+339 checks, 0 failed
