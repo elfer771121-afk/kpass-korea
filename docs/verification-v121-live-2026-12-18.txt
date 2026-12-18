@@ -1,0 +1,84 @@
+K-FreePass v1.1.21 — LIVE verification of the GetYourGuide partner cards
+(https://elfer771121-afk.github.io/kpass-korea/, 2026-12-18, Playwright Chromium headless, fresh profile per page)
+Command: python3 tools/verify_v121_live.py
+Coverage: cache-busted HTTP fetch of the live shell, config, lang files and QA log;
+          live sw.js v1.1.21 + service-worker cache; Airport Mode and Transit cards
+          (href with partner_id=SSL59JP, rel=sponsored noopener noreferrer, new tab,
+          label, copy, CTA), reserved checklist slot hidden, one card per panel, footer
+          affiliate disclosure, ?lang=ko|ja|zh translations, 390 px layout, zero
+          console errors.
+
+PASS live / answers HTTP 200
+PASS live index.html answers HTTP 200
+PASS live sw.js answers HTTP 200
+PASS live config.js answers HTTP 200
+PASS live app.js answers HTTP 200
+PASS live styles.css answers HTTP 200
+PASS live lang/ko.js answers HTTP 200
+PASS live lang/ja.js answers HTTP 200
+PASS live lang/zh.js answers HTTP 200
+PASS live README.md answers HTTP 200
+PASS live docs/verification-v121-2026-12-18.txt answers HTTP 200
+PASS live sw.js reports v1.1.21
+PASS live index.html has the airport-tools slot
+PASS live index.html has the transit-tools slot
+PASS live index.html has the checklist-top slot
+PASS live config.js has exactly two partner links
+PASS live config.js uses the GetYourGuide airport link
+PASS live config.js uses the GetYourGuide Seoul link
+PASS live index.html carries the affiliate-disclosure point
+PASS live privacy sentence no longer claims "no ads"
+PASS live privacy sentence says "no ad networks, no profiles"
+PASS live README describes the two live partner cards
+PASS live lang/ko.js translates the airport card
+PASS live lang/ko.js translates the disclosure
+PASS live lang/ja.js translates the airport card
+PASS live lang/ja.js translates the disclosure
+PASS live lang/zh.js translates the airport card
+PASS live lang/zh.js translates the disclosure
+PASS [live /] config.js loaded with two affiliate entries
+PASS [live /] Airport Mode renders the partner card
+PASS [live /] Airport Mode shows exactly one card
+PASS [live /] Airport card href is the tracked transfer link
+PASS [live /] Airport card carries partner_id=SSL59JP
+PASS [live /] Airport card rel is sponsored noopener noreferrer
+PASS [live /] Airport card opens in a new tab
+PASS [live /] Airport card label is Partner
+PASS [live /] Airport card text is the English copy
+PASS [live /] Airport card CTA reads "See transfers ↗"
+PASS [live /] Transit renders the partner card
+PASS [live /] Transit shows exactly one card
+PASS [live /] Transit card href is the tracked Seoul link
+PASS [live /] Transit card carries partner_id=SSL59JP
+PASS [live /] Transit card rel is sponsored noopener noreferrer
+PASS [live /] Transit card text is the English copy
+PASS [live /] Transit card CTA reads "See Seoul tours ↗"
+PASS [live /] reserved checklist slot stays hidden
+PASS [live /] no panel shows more than one partner card
+PASS [live /] footer shows the affiliate disclosure
+PASS [live /] no horizontal overflow at 390 px
+PASS [live /] zero console errors
+PASS [live /] live service worker cache is kpass-v1.1.21
+PASS [live ?lang=ko] card text is translated
+PASS [live ?lang=ko] card CTA is translated
+PASS [live ?lang=ko] footer disclosure is translated
+PASS [live ?lang=ko] html lang follows the choice
+PASS [live ?lang=ko] Partner label is translated
+PASS [live ?lang=ko] no horizontal overflow
+PASS [live ?lang=ko] zero console errors
+PASS [live ?lang=ja] card text is translated
+PASS [live ?lang=ja] card CTA is translated
+PASS [live ?lang=ja] footer disclosure is translated
+PASS [live ?lang=ja] html lang follows the choice
+PASS [live ?lang=ja] Partner label is translated
+PASS [live ?lang=ja] no horizontal overflow
+PASS [live ?lang=ja] zero console errors
+PASS [live ?lang=zh] card text is translated
+PASS [live ?lang=zh] card CTA is translated
+PASS [live ?lang=zh] footer disclosure is translated
+PASS [live ?lang=zh] html lang follows the choice
+PASS [live ?lang=zh] Partner label is translated
+PASS [live ?lang=zh] no horizontal overflow
+PASS [live ?lang=zh] zero console errors
+
+72 checks, 0 failed
