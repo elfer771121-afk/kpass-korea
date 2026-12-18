@@ -1,0 +1,62 @@
+K-FreePass v1.1.22 — $1 coffee support note in the feedback card — automated verification
+(2026-12-18, Playwright Chromium headless; static server 127.0.0.1:8774)
+Coverage: feedbackSupport block (note + ☕ button) under the feedback CTA row,
+          Gumroad href / target=_blank / rel=noopener noreferrer, 44 px tap target,
+          feedback modal still opens, ko/ja/zh translations, dark theme, 390/320/1280 px
+          layouts, footer pill unchanged, supportUrl guard (empty / http / javascript),
+          zero console errors.
+
+PASS index.html has the feedbackSupport block
+PASS index.html has the feedbackSupportLink anchor
+PASS index.html carries the English note copy
+PASS index.html carries the English button label
+PASS support block sits below the feedback CTA row in the source
+PASS config.js supportUrl is the Gumroad coffee page
+PASS sw.js VERSION is v1.1.22
+PASS support link anchor uses target=_blank + noopener noreferrer
+PASS ko.js translates the coffee note
+PASS ko.js translates the coffee button
+PASS ja.js translates the coffee note
+PASS ja.js translates the coffee button
+PASS zh.js translates the coffee note
+PASS zh.js translates the coffee button
+PASS feedback card is visible in the survival tab
+PASS coffee support box exists and is shown
+PASS coffee note text is the English copy
+PASS coffee button is rendered
+PASS coffee button href is the Gumroad coffee page
+PASS coffee button opens in a new tab
+PASS coffee button rel is noopener noreferrer
+PASS coffee button text reads "☕ Buy Koko a $1 coffee"
+PASS coffee button tap target is at least 44 px tall
+PASS coffee block comes right after the feedback CTA row
+PASS coffee button sits below (not above) the Open feedback button
+PASS footer support pill stays in place and visible
+PASS no horizontal overflow at 390 px
+PASS no console errors on load
+PASS no uncaught page errors
+PASS Open feedback & update requests still opens the form
+PASS [ko] coffee note is translated
+PASS [ko] coffee button is translated
+PASS [ko] html lang follows the choice
+PASS [ko] no horizontal overflow at 390 px
+PASS [ja] coffee note is translated
+PASS [ja] coffee button is translated
+PASS [ja] html lang follows the choice
+PASS [ja] no horizontal overflow at 390 px
+PASS [zh] coffee note is translated
+PASS [zh] coffee button is translated
+PASS [zh] html lang follows the choice
+PASS [zh] no horizontal overflow at 390 px
+PASS no horizontal overflow at 1280 px
+PASS no horizontal overflow at 320 px
+PASS coffee button still renders at 320 px
+PASS coffee button stays >= 44 px tall at 320 px
+PASS supportUrl '' hides the feedback coffee button
+PASS supportUrl '' hides the footer support pill
+PASS supportUrl 'http://insecure.example/coffee' hides the feedback coffee button
+PASS supportUrl 'http://insecure.example/coffee' hides the footer support pill
+PASS supportUrl 'javascript:alert(1)' hides the feedback coffee button
+PASS supportUrl 'javascript:alert(1)' hides the footer support pill
+
+52 checks, 0 failed
