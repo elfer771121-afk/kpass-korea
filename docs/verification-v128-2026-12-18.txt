@@ -1,0 +1,248 @@
+K-FreePass v1.1.28 — Snap diet card fold (#7195) + Cards Share chip (#7217 · #7228)
+date: 2026-12-18  ·  local server http://127.0.0.1:8798/  ·  245 checks, 0 failed
+
+PASS  sw.js VERSION is v1.1.28
+PASS  index.html: #dietCard is a <details class="diet-card diet-fold">
+PASS  index.html: #dietCard has no `open` attribute (collapsed by default)
+PASS  index.html: #dietCard summary carries title, lead and the shared fold pill
+PASS  index.html: 13 static .fold-pill controls (12 old + diet card)
+PASS  index.html: diet body wrapped in .diet-body, chips/note/AI kept
+PASS  index.html: compact Share chip markup sits above the hero-top row
+PASS  index.html: old data-open-share entry points untouched (4)
+PASS  styles.css: diet-fold rules + pill flip selectors
+PASS  styles.css: hero share chip rules (compact + hit pad)
+PASS  app.js: Cards shortcut opens the diet <details> before scrolling
+PASS  app.js: hero share chip calls onShareNative + label sync
+PASS  lang/ko.js: fold + share keys present
+PASS  lang/ja.js: fold + share keys present
+PASS  lang/zh.js: fold + share keys present
+PASS  README: v1.1.28 documented with #7195 and #7217/#7228
+PASS  projects/kpass-web: no file added (80-file preview quota)
+PASS  projects/kpass-web: no file removed
+PASS  projects/kpass-web: only the expected shell files changed
+PASS  EN-390 Snap: #dietCard is a closed <details> by default
+PASS  EN-390 Snap: collapsed card is compact (title + lead + pill only)
+PASS  EN-390 Snap: title and one-line lead show correctly
+PASS  EN-390 Snap: closed pill is large, bordered, “Open”, arrow down
+PASS  EN-390 Snap: title never overlaps the pill
+PASS  EN-390 Snap: no horizontal overflow (page + card)
+PASS  EN-390 Snap: tap opens the card — pill flips to “Collapse”, arrow rotates
+PASS  EN-390 Snap: open shows 9 chips (44px), note and AI photo check
+PASS  EN-390 Snap: open card has no horizontal overflow
+PASS  EN-390 Snap: No pork chip builds the Korean phrase
+PASS  EN-390 Snap: Vegan chip adds the vegetarian sentence
+PASS  EN-390 Snap: tapping again folds the card — pill reads “Open”
+PASS  EN-390 Snap: keyboard Space toggles the diet card
+PASS  EN-390 Cards: compact 📤 Share chip above the Korean Action Cards row
+PASS  EN-390 Cards: share chip stays above the eyebrow without overlap
+PASS  EN-390 Cards shortcut: “Go there →” switches to Snap, opens the card and scrolls to it
+PASS  EN-390 light: zero console / page errors
+PASS  EN-390 Snap: switching to the Snap tab directly keeps the card folded
+PASS  EN-390 Cards: collapsed intro keeps the compact share chip in place
+PASS  EN-390 collapsed-header: zero console / page errors
+PASS  EN-390 dark Snap: folded card pill keeps size, border and 4.5:1 contrast
+PASS  EN-390 dark Snap: open flips the pill and shows chips/note/AI
+PASS  EN-390 dark Cards: share chip keeps 4.5:1 contrast, size and position
+PASS  EN-390 dark: zero console / page errors
+PASS  EN-320 Snap: #dietCard is a closed <details> by default
+PASS  EN-320 Snap: collapsed card is compact (title + lead + pill only)
+PASS  EN-320 Snap: title and one-line lead show correctly
+PASS  EN-320 Snap: closed pill is large, bordered, “Open”, arrow down
+PASS  EN-320 Snap: title never overlaps the pill
+PASS  EN-320 Snap: no horizontal overflow (page + card)
+PASS  EN-320 Snap: tap opens the card — pill flips to “Collapse”, arrow rotates
+PASS  EN-320 Snap: open shows 9 chips (44px), note and AI photo check
+PASS  EN-320 Snap: open card has no horizontal overflow
+PASS  EN-320 Snap: No pork chip builds the Korean phrase
+PASS  EN-320 Snap: Vegan chip adds the vegetarian sentence
+PASS  EN-320 Snap: tapping again folds the card — pill reads “Open”
+PASS  EN-320 Snap: keyboard Space toggles the diet card
+PASS  EN-320 Cards: compact 📤 Share chip above the Korean Action Cards row
+PASS  EN-320 Cards: share chip stays above the eyebrow without overlap
+PASS  EN-320 Cards shortcut: “Go there →” switches to Snap, opens the card and scrolls to it
+PASS  EN-320 light: zero console / page errors
+PASS  EN-320 Snap: switching to the Snap tab directly keeps the card folded
+PASS  EN-320 Cards: collapsed intro keeps the compact share chip in place
+PASS  EN-320 collapsed-header: zero console / page errors
+PASS  EN-320 dark Snap: folded card pill keeps size, border and 4.5:1 contrast
+PASS  EN-320 dark Snap: open flips the pill and shows chips/note/AI
+PASS  EN-320 dark Cards: share chip keeps 4.5:1 contrast, size and position
+PASS  EN-320 dark: zero console / page errors
+PASS  KO-390 Snap: #dietCard is a closed <details> by default
+PASS  KO-390 Snap: collapsed card is compact (title + lead + pill only)
+PASS  KO-390 Snap: title and one-line lead show correctly
+PASS  KO-390 Snap: closed pill is large, bordered, “펼치기”, arrow down
+PASS  KO-390 Snap: title never overlaps the pill
+PASS  KO-390 Snap: no horizontal overflow (page + card)
+PASS  KO-390 Snap: tap opens the card — pill flips to “접기”, arrow rotates
+PASS  KO-390 Snap: open shows 9 chips (44px), note and AI photo check
+PASS  KO-390 Snap: open card has no horizontal overflow
+PASS  KO-390 Snap: No pork chip builds the Korean phrase
+PASS  KO-390 Snap: Vegan chip adds the vegetarian sentence
+PASS  KO-390 Snap: tapping again folds the card — pill reads “펼치기”
+PASS  KO-390 Snap: keyboard Space toggles the diet card
+PASS  KO-390 Cards: compact 📤 공유 chip above the Korean Action Cards row
+PASS  KO-390 Cards: share chip stays above the eyebrow without overlap
+PASS  KO-390 Cards shortcut: “Go there →” switches to Snap, opens the card and scrolls to it
+PASS  KO-390 light: zero console / page errors
+PASS  KO-390 Snap: switching to the Snap tab directly keeps the card folded
+PASS  KO-390 Cards: collapsed intro keeps the compact share chip in place
+PASS  KO-390 collapsed-header: zero console / page errors
+PASS  KO-390 dark Snap: folded card pill keeps size, border and 4.5:1 contrast
+PASS  KO-390 dark Snap: open flips the pill and shows chips/note/AI
+PASS  KO-390 dark Cards: share chip keeps 4.5:1 contrast, size and position
+PASS  KO-390 dark: zero console / page errors
+PASS  KO-320 Snap: #dietCard is a closed <details> by default
+PASS  KO-320 Snap: collapsed card is compact (title + lead + pill only)
+PASS  KO-320 Snap: title and one-line lead show correctly
+PASS  KO-320 Snap: closed pill is large, bordered, “펼치기”, arrow down
+PASS  KO-320 Snap: title never overlaps the pill
+PASS  KO-320 Snap: no horizontal overflow (page + card)
+PASS  KO-320 Snap: tap opens the card — pill flips to “접기”, arrow rotates
+PASS  KO-320 Snap: open shows 9 chips (44px), note and AI photo check
+PASS  KO-320 Snap: open card has no horizontal overflow
+PASS  KO-320 Snap: No pork chip builds the Korean phrase
+PASS  KO-320 Snap: Vegan chip adds the vegetarian sentence
+PASS  KO-320 Snap: tapping again folds the card — pill reads “펼치기”
+PASS  KO-320 Snap: keyboard Space toggles the diet card
+PASS  KO-320 Cards: compact 📤 공유 chip above the Korean Action Cards row
+PASS  KO-320 Cards: share chip stays above the eyebrow without overlap
+PASS  KO-320 Cards shortcut: “Go there →” switches to Snap, opens the card and scrolls to it
+PASS  KO-320 light: zero console / page errors
+PASS  KO-320 Snap: switching to the Snap tab directly keeps the card folded
+PASS  KO-320 Cards: collapsed intro keeps the compact share chip in place
+PASS  KO-320 collapsed-header: zero console / page errors
+PASS  KO-320 dark Snap: folded card pill keeps size, border and 4.5:1 contrast
+PASS  KO-320 dark Snap: open flips the pill and shows chips/note/AI
+PASS  KO-320 dark Cards: share chip keeps 4.5:1 contrast, size and position
+PASS  KO-320 dark: zero console / page errors
+PASS  JA-390 Snap: #dietCard is a closed <details> by default
+PASS  JA-390 Snap: collapsed card is compact (title + lead + pill only)
+PASS  JA-390 Snap: title and one-line lead show correctly
+PASS  JA-390 Snap: closed pill is large, bordered, “開く”, arrow down
+PASS  JA-390 Snap: title never overlaps the pill
+PASS  JA-390 Snap: no horizontal overflow (page + card)
+PASS  JA-390 Snap: tap opens the card — pill flips to “閉じる”, arrow rotates
+PASS  JA-390 Snap: open shows 9 chips (44px), note and AI photo check
+PASS  JA-390 Snap: open card has no horizontal overflow
+PASS  JA-390 Snap: No pork chip builds the Korean phrase
+PASS  JA-390 Snap: Vegan chip adds the vegetarian sentence
+PASS  JA-390 Snap: tapping again folds the card — pill reads “開く”
+PASS  JA-390 Snap: keyboard Space toggles the diet card
+PASS  JA-390 Cards: compact 📤 共有 chip above the Korean Action Cards row
+PASS  JA-390 Cards: share chip stays above the eyebrow without overlap
+PASS  JA-390 Cards shortcut: “Go there →” switches to Snap, opens the card and scrolls to it
+PASS  JA-390 light: zero console / page errors
+PASS  JA-390 Snap: switching to the Snap tab directly keeps the card folded
+PASS  JA-390 Cards: collapsed intro keeps the compact share chip in place
+PASS  JA-390 collapsed-header: zero console / page errors
+PASS  JA-390 dark Snap: folded card pill keeps size, border and 4.5:1 contrast
+PASS  JA-390 dark Snap: open flips the pill and shows chips/note/AI
+PASS  JA-390 dark Cards: share chip keeps 4.5:1 contrast, size and position
+PASS  JA-390 dark: zero console / page errors
+PASS  JA-320 Snap: #dietCard is a closed <details> by default
+PASS  JA-320 Snap: collapsed card is compact (title + lead + pill only)
+PASS  JA-320 Snap: title and one-line lead show correctly
+PASS  JA-320 Snap: closed pill is large, bordered, “開く”, arrow down
+PASS  JA-320 Snap: title never overlaps the pill
+PASS  JA-320 Snap: no horizontal overflow (page + card)
+PASS  JA-320 Snap: tap opens the card — pill flips to “閉じる”, arrow rotates
+PASS  JA-320 Snap: open shows 9 chips (44px), note and AI photo check
+PASS  JA-320 Snap: open card has no horizontal overflow
+PASS  JA-320 Snap: No pork chip builds the Korean phrase
+PASS  JA-320 Snap: Vegan chip adds the vegetarian sentence
+PASS  JA-320 Snap: tapping again folds the card — pill reads “開く”
+PASS  JA-320 Snap: keyboard Space toggles the diet card
+PASS  JA-320 Cards: compact 📤 共有 chip above the Korean Action Cards row
+PASS  JA-320 Cards: share chip stays above the eyebrow without overlap
+PASS  JA-320 Cards shortcut: “Go there →” switches to Snap, opens the card and scrolls to it
+PASS  JA-320 light: zero console / page errors
+PASS  JA-320 Snap: switching to the Snap tab directly keeps the card folded
+PASS  JA-320 Cards: collapsed intro keeps the compact share chip in place
+PASS  JA-320 collapsed-header: zero console / page errors
+PASS  JA-320 dark Snap: folded card pill keeps size, border and 4.5:1 contrast
+PASS  JA-320 dark Snap: open flips the pill and shows chips/note/AI
+PASS  JA-320 dark Cards: share chip keeps 4.5:1 contrast, size and position
+PASS  JA-320 dark: zero console / page errors
+PASS  ZH-390 Snap: #dietCard is a closed <details> by default
+PASS  ZH-390 Snap: collapsed card is compact (title + lead + pill only)
+PASS  ZH-390 Snap: title and one-line lead show correctly
+PASS  ZH-390 Snap: closed pill is large, bordered, “展开”, arrow down
+PASS  ZH-390 Snap: title never overlaps the pill
+PASS  ZH-390 Snap: no horizontal overflow (page + card)
+PASS  ZH-390 Snap: tap opens the card — pill flips to “收起”, arrow rotates
+PASS  ZH-390 Snap: open shows 9 chips (44px), note and AI photo check
+PASS  ZH-390 Snap: open card has no horizontal overflow
+PASS  ZH-390 Snap: No pork chip builds the Korean phrase
+PASS  ZH-390 Snap: Vegan chip adds the vegetarian sentence
+PASS  ZH-390 Snap: tapping again folds the card — pill reads “展开”
+PASS  ZH-390 Snap: keyboard Space toggles the diet card
+PASS  ZH-390 Cards: compact 📤 分享 chip above the Korean Action Cards row
+PASS  ZH-390 Cards: share chip stays above the eyebrow without overlap
+PASS  ZH-390 Cards shortcut: “Go there →” switches to Snap, opens the card and scrolls to it
+PASS  ZH-390 light: zero console / page errors
+PASS  ZH-390 Snap: switching to the Snap tab directly keeps the card folded
+PASS  ZH-390 Cards: collapsed intro keeps the compact share chip in place
+PASS  ZH-390 collapsed-header: zero console / page errors
+PASS  ZH-390 dark Snap: folded card pill keeps size, border and 4.5:1 contrast
+PASS  ZH-390 dark Snap: open flips the pill and shows chips/note/AI
+PASS  ZH-390 dark Cards: share chip keeps 4.5:1 contrast, size and position
+PASS  ZH-390 dark: zero console / page errors
+PASS  ZH-320 Snap: #dietCard is a closed <details> by default
+PASS  ZH-320 Snap: collapsed card is compact (title + lead + pill only)
+PASS  ZH-320 Snap: title and one-line lead show correctly
+PASS  ZH-320 Snap: closed pill is large, bordered, “展开”, arrow down
+PASS  ZH-320 Snap: title never overlaps the pill
+PASS  ZH-320 Snap: no horizontal overflow (page + card)
+PASS  ZH-320 Snap: tap opens the card — pill flips to “收起”, arrow rotates
+PASS  ZH-320 Snap: open shows 9 chips (44px), note and AI photo check
+PASS  ZH-320 Snap: open card has no horizontal overflow
+PASS  ZH-320 Snap: No pork chip builds the Korean phrase
+PASS  ZH-320 Snap: Vegan chip adds the vegetarian sentence
+PASS  ZH-320 Snap: tapping again folds the card — pill reads “展开”
+PASS  ZH-320 Snap: keyboard Space toggles the diet card
+PASS  ZH-320 Cards: compact 📤 分享 chip above the Korean Action Cards row
+PASS  ZH-320 Cards: share chip stays above the eyebrow without overlap
+PASS  ZH-320 Cards shortcut: “Go there →” switches to Snap, opens the card and scrolls to it
+PASS  ZH-320 light: zero console / page errors
+PASS  ZH-320 Snap: switching to the Snap tab directly keeps the card folded
+PASS  ZH-320 Cards: collapsed intro keeps the compact share chip in place
+PASS  ZH-320 collapsed-header: zero console / page errors
+PASS  ZH-320 dark Snap: folded card pill keeps size, border and 4.5:1 contrast
+PASS  ZH-320 dark Snap: open flips the pill and shows chips/note/AI
+PASS  ZH-320 dark Cards: share chip keeps 4.5:1 contrast, size and position
+PASS  ZH-320 dark: zero console / page errors
+PASS  EN reload: card starts collapsed again (no sticky open state)
+PASS  EN reload: saved No pork chip + Korean phrase come back when opened
+PASS  EN reload: zero console / page errors
+PASS  en Share chip: navigator.share gets the localized title, text and live URL
+PASS  en Share chip (native): zero console errors
+PASS  en Share chip (no Web Share): live URL copied to clipboard
+PASS  en Share chip (no Web Share): translated completion toast
+PASS  en Share chip (no Web Share): zero console errors
+PASS  ko Share chip: navigator.share gets the localized title, text and live URL
+PASS  ko Share chip (native): zero console errors
+PASS  ko Share chip (no Web Share): live URL copied to clipboard
+PASS  ko Share chip (no Web Share): translated completion toast
+PASS  ko Share chip (no Web Share): zero console errors
+PASS  ja Share chip: navigator.share gets the localized title, text and live URL
+PASS  ja Share chip (native): zero console errors
+PASS  ja Share chip (no Web Share): live URL copied to clipboard
+PASS  ja Share chip (no Web Share): translated completion toast
+PASS  ja Share chip (no Web Share): zero console errors
+PASS  zh Share chip: navigator.share gets the localized title, text and live URL
+PASS  zh Share chip (native): zero console errors
+PASS  zh Share chip (no Web Share): live URL copied to clipboard
+PASS  zh Share chip (no Web Share): translated completion toast
+PASS  zh Share chip (no Web Share): zero console errors
+PASS  Share fail: link copied and toast says so
+PASS  Share fail: zero console errors
+PASS  Share abort: dismissed sheet stays silent (no toast)
+PASS  Share fail + clipboard refused: honest failure toast
+PASS  Gemini flow: request goes to gemini-2.5-flash with the key and chosen restriction
+PASS  Gemini flow: ⚠️ Caution result renders on the opened diet card
+PASS  Gemini flow: zero console / page errors
+PASS  1280 Snap: folded diet card + pill fine on desktop
+PASS  1280 Snap: opens cleanly on desktop
+PASS  1280 Cards: share chip stays compact above the eyebrow row
+PASS  1280: zero console / page errors

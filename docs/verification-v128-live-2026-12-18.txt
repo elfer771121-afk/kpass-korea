@@ -1,0 +1,121 @@
+K-FreePass v1.1.28 — LIVE verification on GitHub Pages (#7195 + #7217 · #7228)
+URL: https://elfer771121-afk.github.io/kpass-korea/
+date: 2026-12-18  ·  117 checks, 0 failed
+
+PASS  live sw.js answers 200
+PASS  live sw.js reports v1.1.28
+PASS  live index.html answers 200
+PASS  live index.html carries the v1.1.28 code
+PASS  live styles.css answers 200
+PASS  live styles.css carries the v1.1.28 code
+PASS  live app.js answers 200
+PASS  live app.js carries the v1.1.28 code
+PASS  live index.html bytes match projects/kpass-web
+PASS  live styles.css bytes match projects/kpass-web
+PASS  live app.js bytes match projects/kpass-web
+PASS  live sw.js bytes match projects/kpass-web
+PASS  live config.js bytes match projects/kpass-web
+PASS  live i18n.js bytes match projects/kpass-web
+PASS  live lang/ko.js bytes match projects/kpass-web
+PASS  live lang/ja.js bytes match projects/kpass-web
+PASS  live lang/zh.js bytes match projects/kpass-web
+PASS  live EN-390 Snap: #dietCard folded by default with compact summary
+PASS  live EN-390 Snap: title + lead translated and pill “Open”
+PASS  live EN-390 Snap: no horizontal overflow (folded)
+PASS  live EN-390 Snap: tap opens card — pill flips to “Collapse” and shows 9 chips/note/AI
+PASS  live EN-390 Snap: no horizontal overflow (open)
+PASS  live EN-390 Snap: chip still builds the Korean staff sentence
+PASS  live EN-390 Snap: folds again cleanly
+PASS  live EN-390 Cards: compact 📤 Share chip above the Korean Action Cards row
+PASS  live EN-390 Cards shortcut: Go there → opens #dietCard and scrolls to it
+PASS  live EN-390 light: zero console / page errors
+PASS  live EN-320 Snap: #dietCard folded by default with compact summary
+PASS  live EN-320 Snap: title + lead translated and pill “Open”
+PASS  live EN-320 Snap: no horizontal overflow (folded)
+PASS  live EN-320 Snap: tap opens card — pill flips to “Collapse” and shows 9 chips/note/AI
+PASS  live EN-320 Snap: no horizontal overflow (open)
+PASS  live EN-320 Snap: chip still builds the Korean staff sentence
+PASS  live EN-320 Snap: folds again cleanly
+PASS  live EN-320 Cards: compact 📤 Share chip above the Korean Action Cards row
+PASS  live EN-320 Cards shortcut: Go there → opens #dietCard and scrolls to it
+PASS  live EN-320 light: zero console / page errors
+PASS  live KO-390 Snap: #dietCard folded by default with compact summary
+PASS  live KO-390 Snap: title + lead translated and pill “펼치기”
+PASS  live KO-390 Snap: no horizontal overflow (folded)
+PASS  live KO-390 Snap: tap opens card — pill flips to “접기” and shows 9 chips/note/AI
+PASS  live KO-390 Snap: no horizontal overflow (open)
+PASS  live KO-390 Snap: chip still builds the Korean staff sentence
+PASS  live KO-390 Snap: folds again cleanly
+PASS  live KO-390 Cards: compact 📤 공유 chip above the Korean Action Cards row
+PASS  live KO-390 Cards shortcut: Go there → opens #dietCard and scrolls to it
+PASS  live KO-390 light: zero console / page errors
+PASS  live KO-320 Snap: #dietCard folded by default with compact summary
+PASS  live KO-320 Snap: title + lead translated and pill “펼치기”
+PASS  live KO-320 Snap: no horizontal overflow (folded)
+PASS  live KO-320 Snap: tap opens card — pill flips to “접기” and shows 9 chips/note/AI
+PASS  live KO-320 Snap: no horizontal overflow (open)
+PASS  live KO-320 Snap: chip still builds the Korean staff sentence
+PASS  live KO-320 Snap: folds again cleanly
+PASS  live KO-320 Cards: compact 📤 공유 chip above the Korean Action Cards row
+PASS  live KO-320 Cards shortcut: Go there → opens #dietCard and scrolls to it
+PASS  live KO-320 light: zero console / page errors
+PASS  live JA-390 Snap: #dietCard folded by default with compact summary
+PASS  live JA-390 Snap: title + lead translated and pill “開く”
+PASS  live JA-390 Snap: no horizontal overflow (folded)
+PASS  live JA-390 Snap: tap opens card — pill flips to “閉じる” and shows 9 chips/note/AI
+PASS  live JA-390 Snap: no horizontal overflow (open)
+PASS  live JA-390 Snap: chip still builds the Korean staff sentence
+PASS  live JA-390 Snap: folds again cleanly
+PASS  live JA-390 Cards: compact 📤 共有 chip above the Korean Action Cards row
+PASS  live JA-390 Cards shortcut: Go there → opens #dietCard and scrolls to it
+PASS  live JA-390 light: zero console / page errors
+PASS  live JA-320 Snap: #dietCard folded by default with compact summary
+PASS  live JA-320 Snap: title + lead translated and pill “開く”
+PASS  live JA-320 Snap: no horizontal overflow (folded)
+PASS  live JA-320 Snap: tap opens card — pill flips to “閉じる” and shows 9 chips/note/AI
+PASS  live JA-320 Snap: no horizontal overflow (open)
+PASS  live JA-320 Snap: chip still builds the Korean staff sentence
+PASS  live JA-320 Snap: folds again cleanly
+PASS  live JA-320 Cards: compact 📤 共有 chip above the Korean Action Cards row
+PASS  live JA-320 Cards shortcut: Go there → opens #dietCard and scrolls to it
+PASS  live JA-320 light: zero console / page errors
+PASS  live ZH-390 Snap: #dietCard folded by default with compact summary
+PASS  live ZH-390 Snap: title + lead translated and pill “展开”
+PASS  live ZH-390 Snap: no horizontal overflow (folded)
+PASS  live ZH-390 Snap: tap opens card — pill flips to “收起” and shows 9 chips/note/AI
+PASS  live ZH-390 Snap: no horizontal overflow (open)
+PASS  live ZH-390 Snap: chip still builds the Korean staff sentence
+PASS  live ZH-390 Snap: folds again cleanly
+PASS  live ZH-390 Cards: compact 📤 分享 chip above the Korean Action Cards row
+PASS  live ZH-390 Cards shortcut: Go there → opens #dietCard and scrolls to it
+PASS  live ZH-390 light: zero console / page errors
+PASS  live ZH-320 Snap: #dietCard folded by default with compact summary
+PASS  live ZH-320 Snap: title + lead translated and pill “展开”
+PASS  live ZH-320 Snap: no horizontal overflow (folded)
+PASS  live ZH-320 Snap: tap opens card — pill flips to “收起” and shows 9 chips/note/AI
+PASS  live ZH-320 Snap: no horizontal overflow (open)
+PASS  live ZH-320 Snap: chip still builds the Korean staff sentence
+PASS  live ZH-320 Snap: folds again cleanly
+PASS  live ZH-320 Cards: compact 📤 分享 chip above the Korean Action Cards row
+PASS  live ZH-320 Cards shortcut: Go there → opens #dietCard and scrolls to it
+PASS  live ZH-320 light: zero console / page errors
+PASS  live EN-390 dark Snap: folded pill keeps size and contrast
+PASS  live EN-390 dark Snap: open shows chips/note/AI, no overflow
+PASS  live EN-390 dark Cards: share chip contrast/size/position
+PASS  live EN-390 dark: zero console / page errors
+PASS  live EN-320 dark Snap: folded pill keeps size and contrast
+PASS  live EN-320 dark Snap: open shows chips/note/AI, no overflow
+PASS  live EN-320 dark Cards: share chip contrast/size/position
+PASS  live EN-320 dark: zero console / page errors
+PASS  live KO-390 dark Snap: folded pill keeps size and contrast
+PASS  live KO-390 dark Snap: open shows chips/note/AI, no overflow
+PASS  live KO-390 dark Cards: share chip contrast/size/position
+PASS  live KO-390 dark: zero console / page errors
+PASS  live KO-320 dark Snap: folded pill keeps size and contrast
+PASS  live KO-320 dark Snap: open shows chips/note/AI, no overflow
+PASS  live KO-320 dark Cards: share chip contrast/size/position
+PASS  live KO-320 dark: zero console / page errors
+PASS  live en Share chip click: navigator.share gets localized payload + URL
+PASS  live en share click: zero console errors
+PASS  live ko Share chip click: navigator.share gets localized payload + URL
+PASS  live ko share click: zero console errors
