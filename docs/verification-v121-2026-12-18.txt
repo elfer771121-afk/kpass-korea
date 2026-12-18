@@ -1,0 +1,70 @@
+K-FreePass v1.1.21 — GetYourGuide partner cards — automated verification
+(2026-12-18, Playwright Chromium headless; static server 127.0.0.1:8773)
+Coverage: three new ad slots, two tracked GetYourGuide links (nl/Airport Mode,
+          Transit), sponsored rel/target on every card, reserved checklist slot hidden,
+          one card per panel, ko/ja/zh translations, footer affiliate disclosure +
+          corrected privacy sentence, 390/320 px layout, no console errors.
+Link check (real browser, 2026-12-18): both partner URLs opened and kept
+          partner_id=SSL59JP + cmp; the Seoul link renders the Seoul tour list and the
+          transfer search link its results (ICN transfer first). The single product URL
+          redirected a Korea-based visitor to that search page, so the search link ships.
+
+PASS index.html has the airport-tools slot
+PASS index.html has the transit-tools slot
+PASS index.html has the checklist-top slot
+PASS config.js has exactly two live affiliate entries
+PASS config.js uses the GetYourGuide airport deep link
+PASS config.js uses the GetYourGuide Seoul deep link
+PASS sw.js VERSION is v1.1.21
+PASS footer carries the affiliate-disclosure point
+PASS privacy sentence no longer claims "no ads"
+PASS privacy sentence says "no ad networks, no profiles"
+PASS privacy sentence explains partner cookies
+PASS ko.js translates the airport card
+PASS ko.js translates the transit card
+PASS ko.js translates the disclosure
+PASS ko.js keeps the new privacy sentence
+PASS ja.js translates the airport card
+PASS ja.js translates the transit card
+PASS ja.js translates the disclosure
+PASS ja.js keeps the new privacy sentence
+PASS zh.js translates the airport card
+PASS zh.js translates the transit card
+PASS zh.js translates the disclosure
+PASS zh.js keeps the new privacy sentence
+PASS Airport Mode renders the partner card
+PASS Airport Mode shows exactly one card
+PASS Airport card href is the tracked transfer link
+PASS Airport card rel is sponsored noopener noreferrer
+PASS Airport card opens in a new tab
+PASS Airport card label is Partner
+PASS Airport card text is the English copy
+PASS Airport card CTA reads "See transfers ↗"
+PASS Transit renders the partner card
+PASS Transit shows exactly one card
+PASS Transit card href is the tracked Seoul link
+PASS Transit card rel is sponsored noopener noreferrer
+PASS Transit card text is the English copy
+PASS Transit card CTA reads "See Seoul tours ↗"
+PASS reserved checklist slot stays hidden
+PASS no panel shows more than one partner card
+PASS footer shows the affiliate disclosure
+PASS no horizontal overflow at 390 px
+PASS no console errors on load
+PASS no uncaught page errors
+PASS [ko] card text is translated
+PASS [ko] card CTA is translated
+PASS [ko] footer disclosure is translated
+PASS [ko] html lang follows the choice
+PASS [ja] card text is translated
+PASS [ja] card CTA is translated
+PASS [ja] footer disclosure is translated
+PASS [ja] html lang follows the choice
+PASS [zh] card text is translated
+PASS [zh] card CTA is translated
+PASS [zh] footer disclosure is translated
+PASS [zh] html lang follows the choice
+PASS no horizontal overflow at 320 px
+PASS partner cards still render at 320 px
+
+57 checks, 0 failed
