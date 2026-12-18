@@ -272,7 +272,10 @@
              (beside Koko too), and the 📤 Share K-FreePass chip is centred right above that row.
              The chip runs the same share action as Share… (Web Share API, else copy link + toast).
              v1.1.30 (#7487) — the intro toggle is a compact chubby pill whose label sits on two
-             short lines (▾ Show / intro, ▾ 안내 / 보기 …) so the eyebrow row has far more air. -->
+             short lines (▾ Show / intro, ▾ 안내 / 보기 …) so the eyebrow row has far more air.
+             v1.1.31 (#7552 “공유하기 살짝 줄이고 한국어 액션카드 위로 올리라니까”) — the big blue
+             share pill inside the intro copy is gone (one share chip above the eyebrow row now),
+             and that chip is a bit smaller and sits tighter right above “Korean Action Cards”. -->
         <div class="hero-bar">
           <div class="hero-share-top">
             <button type="button" id="btnHeroShare" class="hero-share-chip" aria-label="Share K-FreePass"><span class="hero-share-emoji" aria-hidden="true">📤</span> <span id="heroShareLabel" translate="no">Share K-FreePass</span></button>
@@ -288,7 +291,6 @@
               <h1 class="panel-title">Show it. Say it. Get it done in Korean.</h1>
               <p class="lead">Pick a situation, type the details and show or play the Korean sentence. Everything works offline — no account, no Korean phone number.</p>
               <p class="hero-note"><svg class="koko-mini" viewBox="0 0 220 220" aria-hidden="true"><use href="#koko"/></svg><span>Meet <strong>Koko</strong>, your tiger travel buddy — type in English and see the Korean right beside it.</span></p>
-              <p class="hero-share"><button class="share-pill" type="button" data-open-share><svg class="share-ico" viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 15.4V3.7"/><path d="m7.9 7.8 4.1-4.1 4.1 4.1"/><path d="M5.2 12.6v6.2A1.9 1.9 0 0 0 7.1 20.7h9.8a1.9 1.9 0 0 0 1.9-1.9v-6.2"/></svg> <span>Share K-FreePass</span></button></p>
             </div>
           </div>
           <div class="hero-mascot" id="heroMascot" aria-hidden="true">
@@ -298,7 +300,7 @@
         </div>
       </header>
       <style>
-        #cardsHero.is-collapsed { padding: 10px 14px; margin-bottom: 10px; }
+        #cardsHero.is-collapsed { padding: 8px 14px; margin-bottom: 10px; }
         #cardsHero.is-collapsed #heroBody,
         #cardsHero.is-collapsed #heroMascot { display: none; }
         #panel-cards .preset-strip { margin-bottom: 10px; }
@@ -1236,7 +1238,7 @@
     </div>
   </div>
 
-  <!-- Share K-FreePass modal (v1.1.17) — opened by the header icon, the Cards hero pill,
+  <!-- Share K-FreePass modal (v1.1.17) — opened by the header icon, the Cards hero share chip,
        the Survival share card and the footer link. The QR is drawn from a pre-built
        matrix in app.js (tools/make-share-qr.py): no QR service, works offline. -->
   <div class="share-modal" id="shareModal" role="dialog" aria-modal="true" aria-labelledby="shareModalTitle" hidden>

@@ -1521,31 +1521,8 @@ a.footer-link { text-decoration: none; }
 @media (min-width: 480px) {
   .icon-btn.icon-btn-share { display: inline-flex; width: 40px; padding: 0; }
 }
-/* Cards hero entry — a clear, friendly pill right where a new visitor lands. */
-.hero-share { margin: 11px 0 0; }
+/* Cards hero entry chip (v1.1.29; the big blue pill inside the intro was removed in v1.1.31). */
 .share-ico { flex: none; }
-.share-pill {
-  appearance: none;
-  -webkit-appearance: none;
-  display: inline-flex;
-  align-items: center;
-  gap: 7px;
-  min-height: 40px;
-  padding: 8px 16px;
-  border: 0;
-  border-radius: 999px;
-  background: linear-gradient(135deg, #2F5CFF 0%, #1F45D6 100%);
-  color: #FFFFFF;
-  font-size: 13px;
-  font-weight: 800;
-  letter-spacing: -0.01em;
-  cursor: pointer;
-  box-shadow: 0 10px 22px -12px rgba(31, 69, 214, 0.85);
-  transition: transform 0.14s ease, box-shadow 0.14s ease;
-}
-.share-pill:hover { transform: translateY(-1px); box-shadow: 0 14px 26px -12px rgba(31, 69, 214, 0.9); }
-.share-pill:active { transform: none; }
-html[data-theme="dark"] .share-pill { background: linear-gradient(135deg, #84A2FF 0%, #5B7DF5 100%); color: #0B0F17; }
 /* Survival share card */
 .share-card-row { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 12px; }
 
@@ -3175,15 +3152,25 @@ details.diet-fold > .diet-body {
  * (left) and the intro toggle (right), then the intro copy with Koko beside
  * it. The eyebrow row no longer shares its width with the mascot, so the
  * toggle stays on the same line as the eyebrow at 390 px and 320 px in all
- * four languages — intro open or collapsed. The chip keeps its 30 px visual
+ * four languages — intro open or collapsed. The chip keeps its compact visual
  * height; a transparent ::after pad grows the tap target to 44 px.
+ *
+ * v1.1.31 (#7552 “공유하기 살짝 줄이고 한국어 액션카드 위로 올리라니까”)
+ * The big blue share pill inside the intro copy is gone, so this chip is the
+ * Cards tab's only share button. It shrinks a step (27 px tall, 11 px label,
+ * 12 px 📤, tighter side padding) and tucks right above the “Korean Action
+ * Cards” row: the panel starts 6 px higher and the row under the chip pulls up
+ * 6 px, so the chip sits close above the eyebrow instead of floating. The
+ * transparent ::after pad still makes the tap target 44 px tall (and the 11 px
+ * top margin keeps that whole pad below the header bar).
  * ========================================================================== */
+#cardsHero { margin-top: -3px; }
 .hero-share-top {
   display: flex;
   justify-content: center;
-  margin: 0 0 5px;
+  margin: 0 0 -6px;
 }
-#cardsHero.is-collapsed .hero-share-top { margin-bottom: 3px; }
+#cardsHero.is-collapsed .hero-share-top { margin-bottom: -6px; }
 .hero-share-chip {
   appearance: none;
   -webkit-appearance: none;
@@ -3191,15 +3178,15 @@ details.diet-fold > .diet-body {
   display: inline-flex;
   align-items: center;
   justify-content: center;
-  gap: 4px;
-  min-height: 30px;
-  padding: 4px 11px 4px 9px;
+  gap: 3px;
+  min-height: 27px;
+  padding: 3px 9px 3px 7px;
   border: 1px solid var(--line-strong);
   border-radius: 999px;
   background: var(--surface-2);
   color: var(--ink-soft);
   font-family: inherit;
-  font-size: 12px;
+  font-size: 11px;
   font-weight: 800;
   line-height: 1;
   letter-spacing: -0.01em;
@@ -3210,10 +3197,10 @@ details.diet-fold > .diet-body {
 .hero-share-chip::after {
   content: '';
   position: absolute;
-  inset: -7px 0;
+  inset: -9.5px -2px;
   border-radius: 999px;
 }
-.hero-share-emoji { font-size: 13px; line-height: 1; }
+.hero-share-emoji { font-size: 12px; line-height: 1; }
 .hero-share-chip:hover,
 .hero-share-chip:focus-visible { background: var(--brand-soft); color: var(--brand); border-color: var(--brand); }
 .hero-share-chip:focus-visible { outline: 2px solid var(--brand); outline-offset: 2px; }
@@ -3241,7 +3228,6 @@ details.diet-fold > .diet-body {
   /* Cards */
   #cardsHero { margin-bottom: 12px; }
   .hero-note { margin-top: 9px; }
-  .hero-share { margin-top: 9px; }
   .preset-strip { padding-bottom: 6px; margin-bottom: 9px; }
   .diet-shortcut { margin-bottom: 9px; }
   /* “Gyeongbokgung” no longer breaks into “Gyeongbokgun / g” in a 3-across chip. */
@@ -3409,8 +3395,8 @@ html[data-theme="dark"] {
   .badge { font-size: 11.5px; }
   .price-name { font-size: 14.5px; }
   .price-tag { font-size: 14px; }
-  .hero-share-chip { font-size: 12.5px; }
-  .hero-share-chip .hero-share-emoji { font-size: 14px; }
+  .hero-share-chip { font-size: 11.5px; }
+  .hero-share-chip .hero-share-emoji { font-size: 13px; }
   .mascot-tag { font-size: 10.5px; }
   /* Nine presets in even rows of three instead of 4/4/1 (the last one used to
      stretch into a full-width bar) — and wide enough for “Pharmacy & Emergency”. */
