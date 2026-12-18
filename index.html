@@ -508,13 +508,17 @@
       </header>
 
       <!-- AIRPORT MODE -->
-      <section class="feature" id="airport" aria-labelledby="airportTitle">
+      <details class="feature feature-fold" id="airport" aria-labelledby="airportTitle" open>
+        <summary class="feature-summary">
+          <h2 class="section-title feature-summary-title" id="airportTitle">
+            <span class="section-tag"><span aria-hidden="true">✈️</span> Airport Mode</span>
+            <span class="feature-title-text">Landing at ICN or Gimpo? Find it in the right terminal.</span>
+            <span class="feature-chev" aria-hidden="true">▾</span>
+          </h2>
+        </summary>
+        <div class="feature-body">
         <div class="feature-head">
-          <div>
-            <p class="section-tag"><span aria-hidden="true">✈️</span> Airport Mode</p>
-            <h2 class="section-title" id="airportTitle">Landing at ICN or Gimpo? Find it in the right terminal.</h2>
-            <p class="section-lead">Currency exchange &amp; WOWPASS kiosks, SIM counters, AREX trains, buses, taxis, 24h stores and tax refunds — per terminal. Tap “Use my location” or pick a terminal.</p>
-          </div>
+          <p class="section-lead">Currency exchange &amp; WOWPASS kiosks, SIM counters, AREX trains, buses, taxis, 24h stores and tax refunds — per terminal. Tap “Use my location” or pick a terminal.</p>
           <button class="btn btn-primary" id="btnLocate" type="button"><span aria-hidden="true">📍</span> Use my location</button>
         </div>
         <p class="feature-status" id="airportStatus" role="status">Pick a terminal below, or tap “Use my location” when you land. Location is used only on this device.</p>
@@ -522,16 +526,21 @@
         <div class="airport-groups" id="airportGroups"></div>
         <!-- PARTNER SLOT: right under the terminal results, where a traveller decides how to get into Seoul. Hidden until a config.js affiliate entry uses this slot. -->
         <aside class="ad-slot" data-ad-slot="airport-tools" aria-label="Sponsored" hidden></aside>
-      </section>
+        </div>
+      </details>
 
       <!-- NEARBY ESSENTIALS (GPS) -->
-      <section class="feature" id="nearby" aria-labelledby="nearbyTitle">
+      <details class="feature feature-fold" id="nearby" aria-labelledby="nearbyTitle">
+        <summary class="feature-summary">
+          <h2 class="section-title feature-summary-title" id="nearbyTitle">
+            <span class="section-tag"><span aria-hidden="true">📍</span> Nearby Essentials (GPS)</span>
+            <span class="feature-title-text">A restroom, pharmacy, hospital or convenience store — right around you.</span>
+            <span class="feature-chev" aria-hidden="true">▾</span>
+          </h2>
+        </summary>
+        <div class="feature-body">
         <div class="feature-head">
-          <div>
-            <p class="section-tag"><span aria-hidden="true">📍</span> Nearby Essentials (GPS)</p>
-            <h2 class="section-title" id="nearbyTitle">A restroom, pharmacy, hospital or convenience store — right around you.</h2>
-            <p class="section-lead">Tap “Use my location” once, and every button opens NAVER Map centred on you. Free, no API keys, works nationwide in Korea.</p>
-          </div>
+          <p class="section-lead">Tap “Use my location” once, and every button opens NAVER Map centred on you. Free, no API keys, works nationwide in Korea.</p>
           <button class="btn btn-primary" id="btnNearbyLocate" type="button"><span aria-hidden="true">📍</span> Use my location</button>
         </div>
         <p class="feature-status" id="nearbyStatus" role="status">Tap “Use my location” to centre every search on you. If you prefer not to share location, the buttons still open NAVER Map around your current map area.</p>
@@ -564,12 +573,19 @@
           </button>
         </div>
         <p class="micro-note">Privacy: your location is read only when you tap the button, used on this device to centre links, and never sent to us or stored.</p>
-      </section>
+        </div>
+      </details>
 
       <!-- KOREAN FOOD FAIR PRICE GUIDE -->
-      <section class="feature" id="food-prices" aria-labelledby="foodPricesTitle">
-        <p class="section-tag"><span aria-hidden="true">🍲</span> Korean Food Fair Price Guide</p>
-        <h2 class="section-title" id="foodPricesTitle">Know a fair price before you order.</h2>
+      <details class="feature feature-fold" id="food-prices" aria-labelledby="foodPricesTitle">
+        <summary class="feature-summary">
+          <h2 class="section-title feature-summary-title" id="foodPricesTitle">
+            <span class="section-tag"><span aria-hidden="true">🍲</span> Korean Food Fair Price Guide</span>
+            <span class="feature-title-text">Know a fair price before you order.</span>
+            <span class="feature-chev" aria-hidden="true">▾</span>
+          </h2>
+        </summary>
+        <div class="feature-body">
         <p class="section-lead">Typical 2026 prices in everyday Seoul restaurants and street stalls — so you can spot a tourist-trap markup at a glance.</p>
         <div class="price-grid">
           <div class="price-item">
@@ -616,12 +632,19 @@
           </div>
         </div>
         <p class="price-note">Prices are per portion unless noted. Tourist areas, hotel restaurants, delivery apps and late-night hours can cost more. Tipping is not expected. Ballpark ranges checked December 2026.</p>
-      </section>
+        </div>
+      </details>
 
       <!-- EMERGENCY & HELP NUMBERS -->
-      <section class="feature" id="emergency-numbers" aria-labelledby="numbersTitle">
-        <p class="section-tag"><span aria-hidden="true">🚨</span> Emergency &amp; help numbers</p>
-        <h2 class="section-title" id="numbersTitle">The right emergency number, wherever you are.</h2>
+      <details class="feature feature-fold" id="emergency-numbers" aria-labelledby="numbersTitle">
+        <summary class="feature-summary">
+          <h2 class="section-title feature-summary-title" id="numbersTitle">
+            <span class="section-tag"><span aria-hidden="true">🚨</span> Emergency &amp; help numbers</span>
+            <span class="feature-title-text">The right emergency number, wherever you are.</span>
+            <span class="feature-chev" aria-hidden="true">▾</span>
+          </h2>
+        </summary>
+        <div class="feature-body">
         <p class="section-lead">Tap a number to call — every number below is free and works from any phone. The country list is built into the app, so it switches with no internet and no API.</p>
 
         <!-- v1.1.15 — country emergency directory: GPS auto-detect + manual selector, 100% offline -->
@@ -676,12 +699,19 @@
         </div>
         <div class="number-grid" id="numberGrid" hidden></div>
         <p class="micro-note">Country matching runs on your device from your GPS position — nothing is sent anywhere. Numbers were checked in December 2026; if a call does not connect, 112 works in most countries.</p>
-      </section>
+        </div>
+      </details>
 
       <!-- POLICE & LOST ITEMS (v1.1.16 — country-aware cards + local voice + police number) -->
-      <section class="feature" id="police-help" aria-labelledby="policeTitle">
-        <p class="section-tag"><span aria-hidden="true">🚓</span> Police &amp; lost items</p>
-        <h2 class="section-title" id="policeTitle">Need the police or lost something? Show these cards.</h2>
+      <details class="feature feature-fold" id="police-help" aria-labelledby="policeTitle">
+        <summary class="feature-summary">
+          <h2 class="section-title feature-summary-title" id="policeTitle">
+            <span class="section-tag"><span aria-hidden="true">🚓</span> Police &amp; lost items</span>
+            <span class="feature-title-text">Need the police or lost something? Show these cards.</span>
+            <span class="feature-chev" aria-hidden="true">▾</span>
+          </h2>
+        </summary>
+        <div class="feature-body">
         <p class="section-lead">Tap a card to show it big in the local language, with a local voice. Cards and the police number follow the country you picked above — inside Korea they stay Korean.</p>
         <p class="quick-lang" id="policeQuickLang" hidden></p>
         <div class="quick-card-row" id="policeQuickRow">
@@ -720,12 +750,19 @@
         </div>
         <a class="btn btn-danger" id="policeCall" href="tel:112" style="margin-top:10px;"><span aria-hidden="true">📞</span> <span id="policeCallLabel">Call 112 now (police)</span></a>
         <p class="micro-note">Calls are free and work from any phone. The police number switches with the country above (112 KR/EU · 110 JP/CN/TW · 911 US · 999 GB · 191 TH · 000 AU).</p>
-      </section>
+        </div>
+      </details>
 
       <!-- MEDICAL HELP & COSTS -->
-      <section class="feature" id="medical" aria-labelledby="medicalTitle">
-        <p class="section-tag"><span aria-hidden="true">🏥</span> Hospital, clinic &amp; costs</p>
-        <h2 class="section-title" id="medicalTitle">See a doctor without fear — and know what it costs.</h2>
+      <details class="feature feature-fold" id="medical" aria-labelledby="medicalTitle">
+        <summary class="feature-summary">
+          <h2 class="section-title feature-summary-title" id="medicalTitle">
+            <span class="section-tag"><span aria-hidden="true">🏥</span> Hospital, clinic &amp; costs</span>
+            <span class="feature-title-text">See a doctor without fear — and know what it costs.</span>
+            <span class="feature-chev" aria-hidden="true">▾</span>
+          </h2>
+        </summary>
+        <div class="feature-body">
         <p class="section-lead">No Korean number is needed to walk into a clinic — bring your passport. For an emergency call <a href="tel:119" id="medicalEmergencyLink">119</a> (ambulance, free) or <a href="tel:1339">1339</a> (24h medical advice). English help on <a href="tel:1330">1330</a>, 24/7.</p>
 
         <div class="quick-card-row">
@@ -801,12 +838,19 @@
           </div>
           <p class="cost-note">Typical ballpark ranges only — exact fees depend on the clinic, tests, medicine and treatment. Ask at reception for the non-insured (비급여) price before treatment. In an emergency, call 119 — don’t wait.</p>
         </article>
-      </section>
+        </div>
+      </details>
 
       <!-- TRANSIT: CLIMATE CARD VS T-MONEY -->
-      <section class="feature" id="transit" aria-labelledby="transitTitle">
-        <p class="section-tag"><span aria-hidden="true">🚇</span> Transit cheat sheet</p>
-        <h2 class="section-title" id="transitTitle">Climate Card or T-money — which one?</h2>
+      <details class="feature feature-fold" id="transit" aria-labelledby="transitTitle">
+        <summary class="feature-summary">
+          <h2 class="section-title feature-summary-title" id="transitTitle">
+            <span class="section-tag"><span aria-hidden="true">🚇</span> Transit cheat sheet</span>
+            <span class="feature-title-text">Climate Card or T-money — which one?</span>
+            <span class="feature-chev" aria-hidden="true">▾</span>
+          </h2>
+        </summary>
+        <div class="feature-body">
         <p class="section-lead">Quick rule: riding 3+ times a day in Seoul → Climate Card short-term pass. Fewer rides, or heading outside Seoul → T-money.</p>
         <div class="plans">
           <article class="plan-card plan-a">
@@ -841,12 +885,19 @@
         <p class="plan-verdict"><strong>Good to know:</strong> WOWPASS has a built-in T-money balance (topped up separately from its payment balance). Fares checked Dec 2026: subway ₩1,550, Seoul city bus ₩1,500.</p>
         <!-- PARTNER SLOT: under the transit cheat sheet. Hidden until a config.js affiliate entry uses this slot. -->
         <aside class="ad-slot" data-ad-slot="transit-tools" aria-label="Sponsored" hidden></aside>
-      </section>
+        </div>
+      </details>
 
       <!-- TIPPING & TAX REFUNDS -->
-      <section class="feature" id="money-rules" aria-labelledby="moneyRulesTitle">
-        <p class="section-tag"><span aria-hidden="true">🧾</span> Tipping &amp; tax refunds</p>
-        <h2 class="section-title" id="moneyRulesTitle">No tipping. Get your VAT back at “Tax Free” shops.</h2>
+      <details class="feature feature-fold" id="money-rules" aria-labelledby="moneyRulesTitle">
+        <summary class="feature-summary">
+          <h2 class="section-title feature-summary-title" id="moneyRulesTitle">
+            <span class="section-tag"><span aria-hidden="true">🧾</span> Tipping &amp; tax refunds</span>
+            <span class="feature-title-text">No tipping. Get your VAT back at “Tax Free” shops.</span>
+            <span class="feature-chev" aria-hidden="true">▾</span>
+          </h2>
+        </summary>
+        <div class="feature-body">
         <div class="rule-grid">
           <article class="rule-card">
             <h3><span aria-hidden="true">🚫</span> Tipping: not expected</h3>
@@ -871,22 +922,36 @@
           </article>
         </div>
         <p class="price-note">Who qualifies: visitors staying 6 months or less. Workers in Korea, diplomats and opened/used goods don’t qualify; services (restaurant meals, massages) aren’t refundable. Refund operators deduct a fee, so you don’t get the full 10% back. Checked Dec 2026 (VisitKorea · Incheon Airport · Seoul City).</p>
-      </section>
+        </div>
+      </details>
 
       <!-- SHARE K-FREEPASS (v1.1.17) — link, native share sheet and an offline QR code. -->
-      <section class="feature share-card" id="share-app" aria-labelledby="shareCardTitle">
-        <p class="section-tag"><span aria-hidden="true">🔗</span> Share K-FreePass</p>
-        <h2 class="section-title" id="shareCardTitle">Travelling with someone? Send them the app.</h2>
+      <details class="feature share-card feature-fold" id="share-app" aria-labelledby="shareCardTitle">
+        <summary class="feature-summary">
+          <h2 class="section-title feature-summary-title" id="shareCardTitle">
+            <span class="section-tag"><span aria-hidden="true">🔗</span> Share K-FreePass</span>
+            <span class="feature-title-text">Travelling with someone? Send them the app.</span>
+            <span class="feature-chev" aria-hidden="true">▾</span>
+          </h2>
+        </summary>
+        <div class="feature-body">
         <p class="section-lead">One link or one scan — no account, no app store. Their cards, airport help and emergency numbers keep working offline once it opens.</p>
         <div class="share-card-row">
           <button class="btn btn-primary" type="button" data-open-share><svg class="share-ico" viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 15.4V3.7"/><path d="m7.9 7.8 4.1-4.1 4.1 4.1"/><path d="M5.2 12.6v6.2A1.9 1.9 0 0 0 7.1 20.7h9.8a1.9 1.9 0 0 0 1.9-1.9v-6.2"/></svg> Share K-FreePass</button>
         </div>
-      </section>
+        </div>
+      </details>
 
       <!-- FEEDBACK & UPDATE REQUESTS -->
-      <section class="feature feedback-card" id="feedback" aria-labelledby="feedbackTitle">
-        <p class="section-tag"><span aria-hidden="true">💬</span> Feedback &amp; Update Requests</p>
-        <h2 class="section-title" id="feedbackTitle">Something broken, out of date, or missing?</h2>
+      <details class="feature feedback-card feature-fold" id="feedback" aria-labelledby="feedbackTitle">
+        <summary class="feature-summary">
+          <h2 class="section-title feature-summary-title" id="feedbackTitle">
+            <span class="section-tag"><span aria-hidden="true">💬</span> Feedback &amp; Update Requests</span>
+            <span class="feature-title-text">Something broken, out of date, or missing?</span>
+            <span class="feature-chev" aria-hidden="true">▾</span>
+          </h2>
+        </summary>
+        <div class="feature-body">
         <p class="section-lead">Report a bug or broken link, tell us an app status changed, or request a feature. No account is needed and no personal details are asked for — submissions go through a privacy-safe link or a copyable summary.</p>
 
         <div class="feedback-do-dont" aria-label="What K-FreePass can and cannot do at $0">
@@ -919,7 +984,8 @@
           <a class="btn feedback-support-btn" id="feedbackSupportLink" href="#" target="_blank" rel="noopener noreferrer" hidden><span aria-hidden="true">☕</span> <span>Buy Koko a $1 coffee</span></a>
         </div>
         <p class="micro-note">The two “not at $0” items above are already listed in the form, so they don’t need a new request. Please don’t include your name, email, phone number, passport or booking details in a report.</p>
-      </section>
+        </div>
+      </details>
 
       <!-- AD SLOT: bottom of the Survival tab. Hidden until enabled in config.js (see README → Monetization hooks). -->
       <aside class="ad-slot" data-ad-slot="survival-bottom" aria-label="Sponsored" hidden></aside>

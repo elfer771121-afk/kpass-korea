@@ -2867,3 +2867,84 @@ details.app-guide { padding-top: 0; }
 @media (min-width: 900px) {
   .feature { padding: 20px 20px; }
 }
+
+/* ==========================================================================
+ * v1.1.26 (#7046 “공항 정보 탭이나 다른 곳도 스크롤 길면 접을 수 있게”)
+ * Survival (Airport & GPS) guide sections are <details> cards: only the first
+ * core card — Airport Mode — starts open; the other nine show their tag +
+ * title as a single tap row (chip + chevron) and open on tap, so the tab is
+ * scannable and far shorter to scroll.
+ * ========================================================================== */
+details.feature-fold { padding: 0; }
+details.feature-fold > summary.feature-summary {
+  list-style: none;
+  display: block;
+  cursor: pointer;
+  padding: 13px 13px 12px;
+  border-radius: 22px;
+}
+details.feature-fold > summary.feature-summary::-webkit-details-marker { display: none; }
+details.feature-fold > summary.feature-summary:focus-visible { outline: 2px solid var(--brand); outline-offset: 2px; }
+details.feature-fold[open] > summary.feature-summary { padding-bottom: 6px; border-radius: 22px 22px 0 0; }
+details.feature-fold > .feature-body { padding: 0 13px 14px; }
+.feature-summary-title {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  column-gap: 8px;
+  row-gap: 2px;
+  align-items: start;
+  margin: 0;
+}
+.feature-summary-title .section-tag { grid-column: 1 / -1; margin: 0; }
+.feature-title-text { grid-column: 1; min-width: 0; }
+.feature-chev {
+  grid-column: 2;
+  justify-self: end;
+  align-self: start;
+  font-size: 11px;
+  line-height: 2;
+  color: var(--muted);
+  transition: transform 0.15s ease;
+}
+details.feature-fold[open] > summary.feature-summary .feature-chev { transform: rotate(180deg); }
+details.feature-fold[open] > summary.feature-summary .section-tag { margin-bottom: 1px; }
+
+@media (min-width: 720px) {
+  details.feature-fold > summary.feature-summary { padding: 15px 18px 13px; }
+  details.feature-fold[open] > summary.feature-summary { padding-bottom: 6px; }
+  details.feature-fold > .feature-body { padding: 0 18px 18px; }
+}
+@media (min-width: 900px) {
+  details.feature-fold > summary.feature-summary { padding: 16px 20px 14px; }
+  details.feature-fold[open] > summary.feature-summary { padding-bottom: 6px; }
+  details.feature-fold > .feature-body { padding: 0 20px 20px; }
+}
+
+/* ==========================================================================
+ * v1.1.26 (#7046) — Apps tab: each app card folds into a <details> card.
+ * Closed: icon · name · category + one-line verdict + ▾ chevron.
+ * Open: badges, caveat, step-by-step setup, links and the “checked” note.
+ * ========================================================================== */
+details.app-fold { display: block; }
+details.app-fold > summary.app-summary {
+  list-style: none;
+  display: block;
+  cursor: pointer;
+  border-radius: 14px;
+}
+details.app-fold > summary.app-summary::-webkit-details-marker { display: none; }
+details.app-fold > summary.app-summary:focus-visible { outline: 2px solid var(--brand); outline-offset: 3px; }
+.app-summary-top { display: flex; align-items: flex-start; gap: 8px; }
+.app-summary-top .app-head { flex: 1 1 auto; min-width: 0; }
+.app-chev {
+  flex: none;
+  align-self: center;
+  font-size: 11px;
+  line-height: 1;
+  color: var(--muted);
+  transition: transform 0.15s ease;
+}
+details.app-fold[open] .app-chev { transform: rotate(180deg); }
+.app-summary .app-verdict { margin-top: 7px; }
+details.app-fold[open] > summary.app-summary { margin-bottom: 7px; }
+details.app-fold[open] > *:not(summary) + *:not(summary) { margin-top: 7px; }

@@ -4246,19 +4246,27 @@
       steps
     ]);
 
-    var card = el('article', { class: 'app-card', dataset: { app: app.id }, 'aria-labelledby': 'app-title-' + app.id }, [
-      el('div', { class: 'app-head' }, [
-        el('span', { class: 'app-icon', 'aria-hidden': 'true', text: app.icon }),
-        el('div', { class: 'app-heading' }, [
-          el('h3', { class: 'app-name', id: 'app-title-' + app.id, text: app.name }),
-          el('p', { class: 'app-ko' }, [
-            el('span', { lang: 'ko', text: app.ko }),
-            el('span', { class: 'dot', 'aria-hidden': 'true', text: ' · ' }),
-            el('span', { text: app.categoryLabel })
-          ])
-        ])
+    /* v1.1.26 (#7046) — each app card folds into a <details> card: the summary
+       row keeps the icon, name, category and one-line verdict, and the badges,
+       caveat, setup guide, links and checked note open on tap. */
+    var card = el('details', { class: 'app-card app-fold', dataset: { app: app.id }, 'aria-labelledby': 'app-title-' + app.id }, [
+      el('summary', { class: 'app-summary' }, [
+        el('div', { class: 'app-summary-top' }, [
+          el('div', { class: 'app-head' }, [
+            el('span', { class: 'app-icon', 'aria-hidden': 'true', text: app.icon }),
+            el('div', { class: 'app-heading' }, [
+              el('h3', { class: 'app-name', id: 'app-title-' + app.id, text: app.name }),
+              el('p', { class: 'app-ko' }, [
+                el('span', { lang: 'ko', text: app.ko }),
+                el('span', { class: 'dot', 'aria-hidden': 'true', text: ' · ' }),
+                el('span', { text: app.categoryLabel })
+              ])
+            ])
+          ]),
+          el('span', { class: 'app-chev', 'aria-hidden': 'true', text: '▾' })
+        ]),
+        el('p', { class: 'app-verdict', text: app.verdict })
       ]),
-      el('p', { class: 'app-verdict', text: app.verdict }),
       badges,
       el('p', { class: 'app-caveat', text: app.caveat }),
       details,
@@ -4320,7 +4328,9 @@
     activateTab('apps', { updateUrl: true });
     var card = document.querySelector('.app-card[data-app="' + appId + '"]');
     if (!card) return;
-    var details = card.querySelector('details');
+    /* v1.1.26 — the card itself folds (details); open it before its guide. */
+    if (card.tagName === 'DETAILS') card.open = true;
+    var details = card.querySelector('.app-guide');
     if (details) details.open = true;
     window.requestAnimationFrame(function () {
       card.scrollIntoView({ behavior: 'smooth', block: 'center' });
