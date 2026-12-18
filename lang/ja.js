@@ -2,6 +2,11 @@
    Strings not listed here stay in English. */
 window.KPASS_I18N_DICT = window.KPASS_I18N_DICT || {};
 window.KPASS_I18N_DICT.ja = {
+  /* v1.1.27 (#7154) — fold / expand pill labels */
+  "Open": "開く",
+  "Collapse": "閉じる",
+  "Show intro": "案内を見る",
+  "Hide intro": "案内を閉じる",
   "Airport & GPS": "空港・周辺",
   "Walking": "徒歩案内",
   "WALKING · ASK FOR DIRECTIONS ON FOOT": "徒歩 · 道案内を聞く",

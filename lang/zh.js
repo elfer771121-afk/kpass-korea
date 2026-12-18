@@ -2,6 +2,11 @@
    Strings not listed here stay in English. */
 window.KPASS_I18N_DICT = window.KPASS_I18N_DICT || {};
 window.KPASS_I18N_DICT.zh = {
+  /* v1.1.27 (#7154) — fold / expand pill labels */
+  "Open": "展开",
+  "Collapse": "收起",
+  "Show intro": "展开简介",
+  "Hide intro": "收起简介",
   "Airport & GPS": "机场·周边",
   "Walking": "步行问路",
   "WALKING · ASK FOR DIRECTIONS ON FOOT": "步行 · 向路人问路",
