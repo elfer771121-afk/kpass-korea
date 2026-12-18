@@ -1,0 +1,172 @@
+K-FreePass v1.1.27 — fold / expand pill verification (#7154)
+date: 2026-12-18  ·  local server http://127.0.0.1:8791/  ·  167 checks, 0 failed
+
+PASS  sw.js VERSION is v1.1.27
+PASS  index.html: 10 Survival pills + footer pill + hero pill (12 .fold-pill)
+PASS  index.html: hero toggle is the pill, no inline 11.5px style left
+PASS  index.html: hero rows gets .hero-top for graceful wrap
+PASS  index.html: old footer chevron gone
+PASS  styles.css: old chevron rules gone
+PASS  styles.css: .fold-pill base rule with 40px height and 13.5px bold label
+PASS  styles.css: pill state is scoped per <details> type
+PASS  styles.css: pill flips its arrow when open
+PASS  styles.css: hero pill arrow points up while the intro shows
+PASS  app.js: shared foldPill() helper builds the pill
+PASS  app.js: no app-chev left
+PASS  lang/ko.js: pill labels present
+PASS  lang/ja.js: pill labels present
+PASS  lang/zh.js: pill labels present
+PASS  README: v1.1.27 documented
+PASS  projects/kpass-web: no file added (80-file preview quota)
+PASS  projects/kpass-web: no file removed
+PASS  projects/kpass-web: only the expected shell files changed
+PASS  EN-390 Survival: all 10 fold pills are large, bordered and correctly labelled
+PASS  EN-390 Survival: summary rows stay >=44px tap targets
+PASS  EN-390 Survival: no horizontal overflow
+PASS  EN-390 Survival: opening a card swaps the pill to “Collapse” and flips the arrow
+PASS  EN-390 Survival: every other card keeps the pill that matches its own state
+PASS  EN-390 Survival: keyboard Space closes it again
+PASS  EN-390 Footer: privacy pill opens and reads “Collapse”
+PASS  EN-390 Cards: intro pill is large and reads “Hide intro” while the intro shows
+PASS  EN-390 Cards: intro pill reads “Show intro” once the intro is folded
+PASS  EN-390 Cards: no horizontal overflow with the bigger pill
+PASS  EN-390: zero console / page errors
+PASS  EN-390 dark Survival: all fold pills keep size, border and 4.5:1 contrast
+PASS  EN-390 dark: no horizontal overflow
+PASS  EN-390 dark: zero console / page errors
+PASS  EN-320 Survival: all 10 fold pills are large, bordered and correctly labelled
+PASS  EN-320 Survival: summary rows stay >=44px tap targets
+PASS  EN-320 Survival: no horizontal overflow
+PASS  EN-320 Survival: opening a card swaps the pill to “Collapse” and flips the arrow
+PASS  EN-320 Survival: every other card keeps the pill that matches its own state
+PASS  EN-320 Survival: keyboard Space closes it again
+PASS  EN-320 Footer: privacy pill opens and reads “Collapse”
+PASS  EN-320 Cards: intro pill is large and reads “Hide intro” while the intro shows
+PASS  EN-320 Cards: intro pill reads “Show intro” once the intro is folded
+PASS  EN-320 Cards: no horizontal overflow with the bigger pill
+PASS  EN-320: zero console / page errors
+PASS  EN-320 dark Survival: all fold pills keep size, border and 4.5:1 contrast
+PASS  EN-320 dark: no horizontal overflow
+PASS  EN-320 dark: zero console / page errors
+PASS  KO-390 Survival: all 10 fold pills are large, bordered and correctly labelled
+PASS  KO-390 Survival: summary rows stay >=44px tap targets
+PASS  KO-390 Survival: no horizontal overflow
+PASS  KO-390 Survival: opening a card swaps the pill to “접기” and flips the arrow
+PASS  KO-390 Survival: every other card keeps the pill that matches its own state
+PASS  KO-390 Survival: keyboard Space closes it again
+PASS  KO-390 Footer: privacy pill opens and reads “접기”
+PASS  KO-390 Cards: intro pill is large and reads “안내 접기” while the intro shows
+PASS  KO-390 Cards: intro pill reads “안내 보기” once the intro is folded
+PASS  KO-390 Cards: no horizontal overflow with the bigger pill
+PASS  KO-390: zero console / page errors
+PASS  KO-390 dark Survival: all fold pills keep size, border and 4.5:1 contrast
+PASS  KO-390 dark: no horizontal overflow
+PASS  KO-390 dark: zero console / page errors
+PASS  KO-320 Survival: all 10 fold pills are large, bordered and correctly labelled
+PASS  KO-320 Survival: summary rows stay >=44px tap targets
+PASS  KO-320 Survival: no horizontal overflow
+PASS  KO-320 Survival: opening a card swaps the pill to “접기” and flips the arrow
+PASS  KO-320 Survival: every other card keeps the pill that matches its own state
+PASS  KO-320 Survival: keyboard Space closes it again
+PASS  KO-320 Footer: privacy pill opens and reads “접기”
+PASS  KO-320 Cards: intro pill is large and reads “안내 접기” while the intro shows
+PASS  KO-320 Cards: intro pill reads “안내 보기” once the intro is folded
+PASS  KO-320 Cards: no horizontal overflow with the bigger pill
+PASS  KO-320: zero console / page errors
+PASS  KO-320 dark Survival: all fold pills keep size, border and 4.5:1 contrast
+PASS  KO-320 dark: no horizontal overflow
+PASS  KO-320 dark: zero console / page errors
+PASS  JA-390 Survival: all 10 fold pills are large, bordered and correctly labelled
+PASS  JA-390 Survival: summary rows stay >=44px tap targets
+PASS  JA-390 Survival: no horizontal overflow
+PASS  JA-390 Survival: opening a card swaps the pill to “閉じる” and flips the arrow
+PASS  JA-390 Survival: every other card keeps the pill that matches its own state
+PASS  JA-390 Survival: keyboard Space closes it again
+PASS  JA-390 Footer: privacy pill opens and reads “閉じる”
+PASS  JA-390 Cards: intro pill is large and reads “案内を閉じる” while the intro shows
+PASS  JA-390 Cards: intro pill reads “案内を見る” once the intro is folded
+PASS  JA-390 Cards: no horizontal overflow with the bigger pill
+PASS  JA-390: zero console / page errors
+PASS  JA-390 dark Survival: all fold pills keep size, border and 4.5:1 contrast
+PASS  JA-390 dark: no horizontal overflow
+PASS  JA-390 dark: zero console / page errors
+PASS  JA-320 Survival: all 10 fold pills are large, bordered and correctly labelled
+PASS  JA-320 Survival: summary rows stay >=44px tap targets
+PASS  JA-320 Survival: no horizontal overflow
+PASS  JA-320 Survival: opening a card swaps the pill to “閉じる” and flips the arrow
+PASS  JA-320 Survival: every other card keeps the pill that matches its own state
+PASS  JA-320 Survival: keyboard Space closes it again
+PASS  JA-320 Footer: privacy pill opens and reads “閉じる”
+PASS  JA-320 Cards: intro pill is large and reads “案内を閉じる” while the intro shows
+PASS  JA-320 Cards: intro pill reads “案内を見る” once the intro is folded
+PASS  JA-320 Cards: no horizontal overflow with the bigger pill
+PASS  JA-320: zero console / page errors
+PASS  JA-320 dark Survival: all fold pills keep size, border and 4.5:1 contrast
+PASS  JA-320 dark: no horizontal overflow
+PASS  JA-320 dark: zero console / page errors
+PASS  ZH-390 Survival: all 10 fold pills are large, bordered and correctly labelled
+PASS  ZH-390 Survival: summary rows stay >=44px tap targets
+PASS  ZH-390 Survival: no horizontal overflow
+PASS  ZH-390 Survival: opening a card swaps the pill to “收起” and flips the arrow
+PASS  ZH-390 Survival: every other card keeps the pill that matches its own state
+PASS  ZH-390 Survival: keyboard Space closes it again
+PASS  ZH-390 Footer: privacy pill opens and reads “收起”
+PASS  ZH-390 Cards: intro pill is large and reads “收起简介” while the intro shows
+PASS  ZH-390 Cards: intro pill reads “展开简介” once the intro is folded
+PASS  ZH-390 Cards: no horizontal overflow with the bigger pill
+PASS  ZH-390: zero console / page errors
+PASS  ZH-390 dark Survival: all fold pills keep size, border and 4.5:1 contrast
+PASS  ZH-390 dark: no horizontal overflow
+PASS  ZH-390 dark: zero console / page errors
+PASS  ZH-320 Survival: all 10 fold pills are large, bordered and correctly labelled
+PASS  ZH-320 Survival: summary rows stay >=44px tap targets
+PASS  ZH-320 Survival: no horizontal overflow
+PASS  ZH-320 Survival: opening a card swaps the pill to “收起” and flips the arrow
+PASS  ZH-320 Survival: every other card keeps the pill that matches its own state
+PASS  ZH-320 Survival: keyboard Space closes it again
+PASS  ZH-320 Footer: privacy pill opens and reads “收起”
+PASS  ZH-320 Cards: intro pill is large and reads “收起简介” while the intro shows
+PASS  ZH-320 Cards: intro pill reads “展开简介” once the intro is folded
+PASS  ZH-320 Cards: no horizontal overflow with the bigger pill
+PASS  ZH-320: zero console / page errors
+PASS  ZH-320 dark Survival: all fold pills keep size, border and 4.5:1 contrast
+PASS  ZH-320 dark: no horizontal overflow
+PASS  ZH-320 dark: zero console / page errors
+PASS  EN-390 Apps: all 8 app-card pills are large, bordered, translated
+PASS  EN-390 Apps: all 8 step-by-step pills too
+PASS  EN-390 Apps: no horizontal overflow
+PASS  EN-390 Apps: open app card shows “Collapse”, its closed guide still shows “Open”
+PASS  EN-390 Apps: opening the step-by-step row flips only that pill
+PASS  EN-390 Apps: zero console / page errors
+PASS  EN-320 Apps: all 8 app-card pills are large, bordered, translated
+PASS  EN-320 Apps: all 8 step-by-step pills too
+PASS  EN-320 Apps: no horizontal overflow
+PASS  EN-320 Apps: open app card shows “Collapse”, its closed guide still shows “Open”
+PASS  EN-320 Apps: opening the step-by-step row flips only that pill
+PASS  EN-320 Apps: zero console / page errors
+PASS  KO-390 Apps: all 8 app-card pills are large, bordered, translated
+PASS  KO-390 Apps: all 8 step-by-step pills too
+PASS  KO-390 Apps: no horizontal overflow
+PASS  KO-390 Apps: open app card shows “접기”, its closed guide still shows “펼치기”
+PASS  KO-390 Apps: opening the step-by-step row flips only that pill
+PASS  KO-390 Apps: zero console / page errors
+PASS  KO-320 Apps: all 8 app-card pills are large, bordered, translated
+PASS  KO-320 Apps: all 8 step-by-step pills too
+PASS  KO-320 Apps: no horizontal overflow
+PASS  KO-320 Apps: open app card shows “접기”, its closed guide still shows “펼치기”
+PASS  KO-320 Apps: opening the step-by-step row flips only that pill
+PASS  KO-320 Apps: zero console / page errors
+PASS  ZH-390 Apps: all 8 app-card pills are large, bordered, translated
+PASS  ZH-390 Apps: all 8 step-by-step pills too
+PASS  ZH-390 Apps: no horizontal overflow
+PASS  ZH-390 Apps: open app card shows “收起”, its closed guide still shows “展开”
+PASS  ZH-390 Apps: opening the step-by-step row flips only that pill
+PASS  ZH-390 Apps: zero console / page errors
+PASS  ZH-320 Apps: all 8 app-card pills are large, bordered, translated
+PASS  ZH-320 Apps: all 8 step-by-step pills too
+PASS  ZH-320 Apps: no horizontal overflow
+PASS  ZH-320 Apps: open app card shows “收起”, its closed guide still shows “展开”
+PASS  ZH-320 Apps: opening the step-by-step row flips only that pill
+PASS  ZH-320 Apps: zero console / page errors
+
+Survival panel height (closed cards, airport open): EN-390 light: 2026 px, EN-320 light: 2231 px, KO-390 light: 1906 px, KO-320 light: 2116 px, JA-390 light: 2020 px, JA-320 light: 2299 px, ZH-390 light: 1814 px, ZH-320 light: 2079 px
