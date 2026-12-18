@@ -725,8 +725,6 @@ details.app-guide { border-top: 1px dashed var(--line); padding-top: 2px; }
   border-radius: 8px;
 }
 .app-guide-summary::-webkit-details-marker { display: none; }
-.app-guide .chev { display: inline-block; transition: transform 0.15s ease; }
-.app-guide[open] .chev { transform: rotate(180deg); }
 .app-steps { margin: 2px 0 6px; padding-left: 20px; font-size: 12.5px; line-height: 1.55; color: var(--ink-soft); }
 .app-steps li { margin-bottom: 6px; padding-left: 2px; }
 .app-steps li:last-child { margin-bottom: 0; }
@@ -1685,14 +1683,6 @@ html[data-theme="dark"] .share-pill { background: linear-gradient(135deg, #84A2F
   letter-spacing: -0.005em;
   color: var(--ink);
 }
-.footer-legal-chev {
-  margin-left: auto;
-  font-size: 10px;
-  line-height: 1;
-  color: var(--muted);
-  transition: transform 0.15s ease;
-}
-.footer-legal[open] .footer-legal-chev { transform: rotate(180deg); }
 .footer-legal-list { margin: 0; padding: 0 13px 12px; list-style: none; }
 .footer-legal-list li { position: relative; padding-left: 12px; margin: 0; }
 .footer-legal-list li + li { margin-top: 8px; }
@@ -2890,23 +2880,13 @@ details.feature-fold > .feature-body { padding: 0 13px 14px; }
 .feature-summary-title {
   display: grid;
   grid-template-columns: minmax(0, 1fr) auto;
-  column-gap: 8px;
-  row-gap: 2px;
-  align-items: start;
+  column-gap: 10px;
+  row-gap: 3px;
+  align-items: center;
   margin: 0;
 }
-.feature-summary-title .section-tag { grid-column: 1 / -1; margin: 0; }
-.feature-title-text { grid-column: 1; min-width: 0; }
-.feature-chev {
-  grid-column: 2;
-  justify-self: end;
-  align-self: start;
-  font-size: 11px;
-  line-height: 2;
-  color: var(--muted);
-  transition: transform 0.15s ease;
-}
-details.feature-fold[open] > summary.feature-summary .feature-chev { transform: rotate(180deg); }
+.feature-summary-title .section-tag { grid-column: 1; grid-row: 1; margin: 0; min-width: 0; }
+.feature-title-text { grid-column: 1 / -1; grid-row: 2; min-width: 0; }
 details.feature-fold[open] > summary.feature-summary .section-tag { margin-bottom: 1px; }
 
 @media (min-width: 720px) {
@@ -2936,15 +2916,6 @@ details.app-fold > summary.app-summary::-webkit-details-marker { display: none; 
 details.app-fold > summary.app-summary:focus-visible { outline: 2px solid var(--brand); outline-offset: 3px; }
 .app-summary-top { display: flex; align-items: flex-start; gap: 8px; }
 .app-summary-top .app-head { flex: 1 1 auto; min-width: 0; }
-.app-chev {
-  flex: none;
-  align-self: center;
-  font-size: 11px;
-  line-height: 1;
-  color: var(--muted);
-  transition: transform 0.15s ease;
-}
-details.app-fold[open] .app-chev { transform: rotate(180deg); }
 .app-summary .app-verdict { margin-top: 7px; }
 details.app-fold[open] > summary.app-summary { margin-bottom: 7px; }
 details.app-fold[open] > *:not(summary) + *:not(summary) { margin-top: 7px; }
@@ -2969,3 +2940,103 @@ details.app-fold[open] > *:not(summary) + *:not(summary) { margin-top: 7px; }
 }
 html[lang="ja"] .diet-note,
 html[lang="zh"] .diet-note { word-break: normal; }
+
+/* ==========================================================================
+ * v1.1.27 (#7154 “여행앱 접기 버튼 작아서 보기 힘들어”)
+ * Every fold / expand control is now a labelled pill instead of a bare 11 px
+ * chevron: a bordered, tinted button (40 px tall, 17 px arrow, 13.5 px bold
+ * label) that reads “Open” while closed and “Collapse” while open. The whole
+ * summary row is still tappable — the pill just makes the control obvious at a
+ * glance, in light and dark themes, in EN · KO · JA · ZH.
+ * ========================================================================== */
+.fold-pill {
+  display: inline-flex;
+  flex: none;
+  align-items: center;
+  justify-content: center;
+  gap: 5px;
+  min-width: 84px;
+  min-height: 40px;
+  padding: 7px 13px 7px 11px;
+  border: 1.5px solid var(--brand);
+  border-radius: 999px;
+  background: var(--brand-soft);
+  color: var(--brand);
+  font-family: inherit;
+  font-size: 13.5px;
+  font-weight: 800;
+  line-height: 1;
+  letter-spacing: -0.01em;
+  white-space: nowrap;
+  -webkit-user-select: none;
+  user-select: none;
+  transition: background 0.15s ease, color 0.15s ease, border-color 0.15s ease, transform 0.12s ease;
+}
+.fold-pill-arrow {
+  font-size: 17px;
+  line-height: 1;
+  font-weight: 800;
+  transition: transform 0.18s ease;
+}
+.fold-pill .fold-label-expanded { display: none; }
+
+/* Each card style flips only its own pill, so a nested guide inside an open app
+   card keeps showing “Open” until that guide itself is opened. */
+details.feature-fold[open] > summary .fold-pill .fold-label-closed,
+details.app-fold[open] > summary .fold-pill .fold-label-closed,
+details.app-guide[open] > summary .fold-pill .fold-label-closed,
+details.footer-legal[open] > summary .fold-pill .fold-label-closed { display: none; }
+details.feature-fold[open] > summary .fold-pill .fold-label-expanded,
+details.app-fold[open] > summary .fold-pill .fold-label-expanded,
+details.app-guide[open] > summary .fold-pill .fold-label-expanded,
+details.footer-legal[open] > summary .fold-pill .fold-label-expanded { display: inline; }
+details.feature-fold[open] > summary .fold-pill .fold-pill-arrow,
+details.app-fold[open] > summary .fold-pill .fold-pill-arrow,
+details.app-guide[open] > summary .fold-pill .fold-pill-arrow,
+details.footer-legal[open] > summary .fold-pill .fold-pill-arrow { transform: rotate(180deg); }
+
+/* Pressed / hover feedback on the tappable summary row. */
+summary:hover > .fold-pill,
+summary:hover .fold-pill,
+summary:hover .feature-summary-title .fold-pill { background: var(--brand); color: var(--brand-ink); border-color: var(--brand); }
+summary:active .fold-pill { transform: scale(0.97); }
+
+/* Placement: Survival cards put the pill on the tag line (right), so the long
+   section titles keep their full width underneath. */
+.feature-summary-title .fold-pill { grid-column: 2; grid-row: 1; justify-self: end; }
+/* Apps cards and the step-by-step guide row keep the pill at the right edge. */
+.app-summary-top > .fold-pill { align-self: center; margin-left: auto; }
+.app-guide-summary > .fold-pill { flex: none; }
+/* Footer privacy card: pill pushed to the right of the title row. */
+.fold-pill-footer { margin-left: auto; }
+
+/* Cards tab · intro toggle (#btnToggleHero) — same pill, neutral tone, arrow up
+   while the intro is showing and down once it is folded away. */
+#btnToggleHero {
+  min-width: 0;
+  min-height: 38px;
+  padding: 6px 13px 6px 11px;
+  border-color: var(--line-strong);
+  border-width: 1px;
+  background: var(--surface-2);
+  color: var(--ink-soft);
+  font-size: 12.5px;
+  cursor: pointer;
+}
+#btnToggleHero .fold-label-closed { display: none; }
+#btnToggleHero .fold-label-expanded { display: inline; }
+#btnToggleHero .fold-pill-arrow { transform: rotate(180deg); }
+#btnToggleHero.is-collapsed .fold-label-closed { display: inline; }
+#btnToggleHero.is-collapsed .fold-label-expanded { display: none; }
+#btnToggleHero.is-collapsed .fold-pill-arrow { transform: none; }
+#btnToggleHero:hover,
+#btnToggleHero:focus-visible { background: var(--brand-soft); color: var(--brand); border-color: var(--brand); }
+
+.hero-top { flex-wrap: wrap; row-gap: 6px; }
+#btnToggleHero { margin-left: auto; }
+
+@media (max-width: 400px) {
+  .fold-pill { min-width: 76px; min-height: 40px; padding: 7px 11px 7px 9px; font-size: 12.5px; gap: 4px; }
+  .fold-pill-arrow { font-size: 16px; }
+  #btnToggleHero { min-width: 0; min-height: 38px; padding: 6px 11px 6px 9px; font-size: 12px; }
+}

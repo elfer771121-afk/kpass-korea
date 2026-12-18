@@ -268,9 +268,9 @@
     <section class="panel" id="panel-cards" role="tabpanel" aria-labelledby="tab-cards" tabindex="-1">
       <header class="panel-head panel-head-hero" id="cardsHero">
         <div class="hero-copy">
-          <div style="display:flex;align-items:center;justify-content:space-between;gap:8px;">
+          <div class="hero-top" style="display:flex;align-items:center;justify-content:space-between;gap:8px;">
             <p class="eyebrow" style="margin:0;">Korean Action Cards</p>
-            <button type="button" id="btnToggleHero" aria-expanded="true" style="border:1px solid var(--border,rgba(0,0,0,.12));background:var(--surface-2,rgba(0,0,0,.04));color:inherit;border-radius:999px;padding:4px 10px;font-size:11.5px;font-weight:700;cursor:pointer;font-family:inherit;">▲ Hide intro</button>
+            <button type="button" id="btnToggleHero" class="fold-pill fold-pill-btn" aria-expanded="true" aria-controls="heroBody"><span class="fold-pill-arrow" aria-hidden="true">▾</span><span class="fold-pill-label fold-label-closed">Show intro</span><span class="fold-pill-label fold-label-expanded">Hide intro</span></button>
           </div>
           <div id="heroBody">
             <h1 class="panel-title">Show it. Say it. Get it done in Korean.</h1>
@@ -299,7 +299,7 @@
           function applyHero(collapsed) {
             hero.classList.toggle('is-collapsed', collapsed);
             btn.setAttribute('aria-expanded', collapsed ? 'false' : 'true');
-            btn.textContent = collapsed ? '▼ Show intro' : '▲ Hide intro';
+            btn.classList.toggle('is-collapsed', collapsed);
           }
           var saved = false;
           try { saved = localStorage.getItem('kpass.heroCollapsed.v1') === '1'; } catch (e) {}
@@ -513,7 +513,7 @@
           <h2 class="section-title feature-summary-title" id="airportTitle">
             <span class="section-tag"><span aria-hidden="true">✈️</span> Airport Mode</span>
             <span class="feature-title-text">Landing at ICN or Gimpo? Find it in the right terminal.</span>
-            <span class="feature-chev" aria-hidden="true">▾</span>
+            <span class="fold-pill"><span class="fold-pill-arrow" aria-hidden="true">▾</span><span class="fold-pill-label fold-label-closed">Open</span><span class="fold-pill-label fold-label-expanded">Collapse</span></span>
           </h2>
         </summary>
         <div class="feature-body">
@@ -535,7 +535,7 @@
           <h2 class="section-title feature-summary-title" id="nearbyTitle">
             <span class="section-tag"><span aria-hidden="true">📍</span> Nearby Essentials (GPS)</span>
             <span class="feature-title-text">A restroom, pharmacy, hospital or convenience store — right around you.</span>
-            <span class="feature-chev" aria-hidden="true">▾</span>
+            <span class="fold-pill"><span class="fold-pill-arrow" aria-hidden="true">▾</span><span class="fold-pill-label fold-label-closed">Open</span><span class="fold-pill-label fold-label-expanded">Collapse</span></span>
           </h2>
         </summary>
         <div class="feature-body">
@@ -582,7 +582,7 @@
           <h2 class="section-title feature-summary-title" id="foodPricesTitle">
             <span class="section-tag"><span aria-hidden="true">🍲</span> Korean Food Fair Price Guide</span>
             <span class="feature-title-text">Know a fair price before you order.</span>
-            <span class="feature-chev" aria-hidden="true">▾</span>
+            <span class="fold-pill"><span class="fold-pill-arrow" aria-hidden="true">▾</span><span class="fold-pill-label fold-label-closed">Open</span><span class="fold-pill-label fold-label-expanded">Collapse</span></span>
           </h2>
         </summary>
         <div class="feature-body">
@@ -641,7 +641,7 @@
           <h2 class="section-title feature-summary-title" id="numbersTitle">
             <span class="section-tag"><span aria-hidden="true">🚨</span> Emergency &amp; help numbers</span>
             <span class="feature-title-text">The right emergency number, wherever you are.</span>
-            <span class="feature-chev" aria-hidden="true">▾</span>
+            <span class="fold-pill"><span class="fold-pill-arrow" aria-hidden="true">▾</span><span class="fold-pill-label fold-label-closed">Open</span><span class="fold-pill-label fold-label-expanded">Collapse</span></span>
           </h2>
         </summary>
         <div class="feature-body">
@@ -708,7 +708,7 @@
           <h2 class="section-title feature-summary-title" id="policeTitle">
             <span class="section-tag"><span aria-hidden="true">🚓</span> Police &amp; lost items</span>
             <span class="feature-title-text">Need the police or lost something? Show these cards.</span>
-            <span class="feature-chev" aria-hidden="true">▾</span>
+            <span class="fold-pill"><span class="fold-pill-arrow" aria-hidden="true">▾</span><span class="fold-pill-label fold-label-closed">Open</span><span class="fold-pill-label fold-label-expanded">Collapse</span></span>
           </h2>
         </summary>
         <div class="feature-body">
@@ -759,7 +759,7 @@
           <h2 class="section-title feature-summary-title" id="medicalTitle">
             <span class="section-tag"><span aria-hidden="true">🏥</span> Hospital, clinic &amp; costs</span>
             <span class="feature-title-text">See a doctor without fear — and know what it costs.</span>
-            <span class="feature-chev" aria-hidden="true">▾</span>
+            <span class="fold-pill"><span class="fold-pill-arrow" aria-hidden="true">▾</span><span class="fold-pill-label fold-label-closed">Open</span><span class="fold-pill-label fold-label-expanded">Collapse</span></span>
           </h2>
         </summary>
         <div class="feature-body">
@@ -847,7 +847,7 @@
           <h2 class="section-title feature-summary-title" id="transitTitle">
             <span class="section-tag"><span aria-hidden="true">🚇</span> Transit cheat sheet</span>
             <span class="feature-title-text">Climate Card or T-money — which one?</span>
-            <span class="feature-chev" aria-hidden="true">▾</span>
+            <span class="fold-pill"><span class="fold-pill-arrow" aria-hidden="true">▾</span><span class="fold-pill-label fold-label-closed">Open</span><span class="fold-pill-label fold-label-expanded">Collapse</span></span>
           </h2>
         </summary>
         <div class="feature-body">
@@ -894,7 +894,7 @@
           <h2 class="section-title feature-summary-title" id="moneyRulesTitle">
             <span class="section-tag"><span aria-hidden="true">🧾</span> Tipping &amp; tax refunds</span>
             <span class="feature-title-text">No tipping. Get your VAT back at “Tax Free” shops.</span>
-            <span class="feature-chev" aria-hidden="true">▾</span>
+            <span class="fold-pill"><span class="fold-pill-arrow" aria-hidden="true">▾</span><span class="fold-pill-label fold-label-closed">Open</span><span class="fold-pill-label fold-label-expanded">Collapse</span></span>
           </h2>
         </summary>
         <div class="feature-body">
@@ -931,7 +931,7 @@
           <h2 class="section-title feature-summary-title" id="shareCardTitle">
             <span class="section-tag"><span aria-hidden="true">🔗</span> Share K-FreePass</span>
             <span class="feature-title-text">Travelling with someone? Send them the app.</span>
-            <span class="feature-chev" aria-hidden="true">▾</span>
+            <span class="fold-pill"><span class="fold-pill-arrow" aria-hidden="true">▾</span><span class="fold-pill-label fold-label-closed">Open</span><span class="fold-pill-label fold-label-expanded">Collapse</span></span>
           </h2>
         </summary>
         <div class="feature-body">
@@ -948,7 +948,7 @@
           <h2 class="section-title feature-summary-title" id="feedbackTitle">
             <span class="section-tag"><span aria-hidden="true">💬</span> Feedback &amp; Update Requests</span>
             <span class="feature-title-text">Something broken, out of date, or missing?</span>
-            <span class="feature-chev" aria-hidden="true">▾</span>
+            <span class="fold-pill"><span class="fold-pill-arrow" aria-hidden="true">▾</span><span class="fold-pill-label fold-label-closed">Open</span><span class="fold-pill-label fold-label-expanded">Collapse</span></span>
           </h2>
         </summary>
         <div class="feature-body">
@@ -1121,7 +1121,8 @@
          v1.1.26 (#7017) — collapsed by default; tap the title row to open. -->
     <details class="footer-legal" id="footerLegal">
       <summary class="footer-legal-summary">
-        <h2 class="footer-legal-title" id="footerLegalTitle"><span aria-hidden="true">🛡️</span> <span>Privacy &amp; disclaimer</span><span class="footer-legal-chev" aria-hidden="true">▾</span></h2>
+        <h2 class="footer-legal-title" id="footerLegalTitle"><span aria-hidden="true">🛡️</span> <span>Privacy &amp; disclaimer</span></h2>
+        <span class="fold-pill fold-pill-footer"><span class="fold-pill-arrow" aria-hidden="true">▾</span><span class="fold-pill-label fold-label-closed">Open</span><span class="fold-pill-label fold-label-expanded">Collapse</span></span>
       </summary>
       <ul class="footer-legal-list">
         <li>

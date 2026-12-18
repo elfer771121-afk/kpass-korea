@@ -36,6 +36,18 @@
     });
     return node;
   }
+  /* v1.1.27 (#7154) — the big, labelled fold button used by every <details>
+     card and guide: a pill with a 17 px arrow and a short label that swaps
+     between “Open” and “Collapse”. Both labels sit in the DOM so the i18n
+     runtime translates them like any other text; styles.css shows only the
+     one for the current state. */
+  function foldPill() {
+    return el('span', { class: 'fold-pill' }, [
+      el('span', { class: 'fold-pill-arrow', 'aria-hidden': 'true', text: '▾' }),
+      el('span', { class: 'fold-pill-label fold-label-closed', text: 'Open' }),
+      el('span', { class: 'fold-pill-label fold-label-expanded', text: 'Collapse' })
+    ]);
+  }
   function clear(node) {
     while (node && node.firstChild) node.removeChild(node.firstChild);
     return node;
@@ -4241,7 +4253,7 @@
     var details = el('details', { class: 'app-guide', dataset: { appGuide: app.id } }, [
       el('summary', { class: 'app-guide-summary' }, [
         el('span', { text: 'Step-by-step setup' }),
-        el('span', { class: 'chev', 'aria-hidden': 'true', text: '▾' })
+        foldPill()
       ]),
       steps
     ]);
@@ -4263,7 +4275,7 @@
               ])
             ])
           ]),
-          el('span', { class: 'app-chev', 'aria-hidden': 'true', text: '▾' })
+          foldPill()
         ]),
         el('p', { class: 'app-verdict', text: app.verdict })
       ]),
