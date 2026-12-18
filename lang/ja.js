@@ -662,7 +662,7 @@ window.KPASS_I18N_DICT.ja = {
   "Reference only — not medical or legal advice.": "参考情報 — 医療・法律アドバイスではありません。",
   "Restaurant prices, medical cost ranges, pharmacy and hospital cards, fares and app statuses are estimates checked in December 2026 and can change. Ask the official source before you rely on them; in an emergency, call 119.": "レストランの価格、医療費の目安、薬局・病院カード、運賃、アプリの状況は2026年12月に確認した推定値で、変わる可能性があります。依拠する前に公式情報で確認してください。緊急時は119番へ。",
   "Privacy & cookies.": "プライバシーとCookie。",
-  "K-FreePass uses Google Analytics 4, which sets the _ga cookie, to count visits and countries in aggregate only — no ads, no profiles. Your Snap photos, checklist, cards, theme, language and last terminal choice stay in this browser on your device and are never uploaded, and location is used only when you tap “Use my location”.": "K-FreePassは訪問者数と国を集計のみで把握するためにGoogle Analytics 4を使用し、その際に_ga Cookieが保存されます。広告もプロファイリングもありません。スナップ写真、チェックリスト、カード、テーマ、言語、最後に選んだターミナルは端末のこのブラウザにのみ保存され、アップロードされません。位置情報は「現在地を使う」を押したときだけ使います。",
+  "K-FreePass uses Google Analytics 4, which sets the _ga cookie, to count visits and countries in aggregate only — no ad networks, no profiles. A few partner links may earn us a commission; those cookies are set only on the partner’s site, after you tap them. Your Snap photos, checklist, cards, theme, language and last terminal choice stay in this browser on your device and are never uploaded, and location is used only when you tap “Use my location”.": "K-FreePassは訪問者数と国を集計のみで把握するためにGoogle Analytics 4を使用し、その際に_ga Cookieが保存されます。広告ネットワークもプロファイリングもありません。一部の提携リンクから予約すると少額の手数料を受け取ることがありますが、そのCookieはタップした後に提携先のサイトでのみ保存されます。スナップ写真、チェックリスト、カード、テーマ、言語、最後に選んだターミナルは端末のこのブラウザにのみ保存され、アップロードされません。位置情報は「現在地を使う」を押したときだけ使います。",
   /* v1.1.15 — emergency numbers by country (offline directory, GPS auto-detect, manual selector) */
   "Auto-detect my country": "現在地の国を自動判定",
   "Country": "国",
@@ -770,7 +770,15 @@ window.KPASS_I18N_DICT.ja = {
   "Sharing isn’t available in this browser — the link is copied instead.": "このブラウザではシェア機能が使えません — 代わりにリンクをコピーしました。",
   "Could not share or copy automatically. Long-press the link to copy it.": "シェアも自動コピーもできませんでした。リンクを長押ししてコピーしてください。",
   "Could not copy automatically. Long-press the link to copy it.": "自動コピーできませんでした。リンクを長押ししてコピーしてください。",
-  "Free offline Korean phrase cards, airport help and emergency numbers for Korea. No account needed.": "韓国旅行のためのオフライン韓国語カード・空港案内・緊急番号を無料で。アカウント不要。"
+  "Free offline Korean phrase cards, airport help and emergency numbers for Korea. No account needed.": "韓国旅行のためのオフライン韓国語カード・空港案内・緊急番号を無料で。アカウント不要。",
+  /* v1.1.21 — GetYourGuide partner cards + affiliate disclosure */
+  "Partner": "提携",
+  "Some partner links are affiliate links.": "一部のリンクはアフィリエイトリンクです。",
+  "Some “travel tools” links are affiliate links. If you book through them, K-FreePass may earn a small commission — you pay the same price.": "「旅行ツール」のリンクの一部はアフィリエイトリンクです。そこから予約するとK-FreePassが少額の手数料を受け取ることがありますが、お支払い金額は変わりません。",
+  "Landed at ICN? Airport transfers to your address in Seoul — private cars, book before you fly.": "仁川空港に着いたら？ソウルの宿までの空港送迎 — プライベート車を事前予約。",
+  "See transfers": "空港送迎を見る",
+  "Seoul tours and attraction tickets — palaces, DMZ, shows and theme parks, booked before you go.": "ソウルのツアー・入場券 — 宮殿、DMZ、公演、テーマパークを事前予約。",
+  "See Seoul tours": "ソウルのツアーを見る",
 };
 window.KPASS_I18N_RULES = window.KPASS_I18N_RULES || {};
 window.KPASS_I18N_RULES.ja = [

@@ -662,7 +662,7 @@ window.KPASS_I18N_DICT.ko = {
   "Reference only — not medical or legal advice.": "참고용 — 의료·법률 조언이 아닙니다.",
   "Restaurant prices, medical cost ranges, pharmacy and hospital cards, fares and app statuses are estimates checked in December 2026 and can change. Ask the official source before you rely on them; in an emergency, call 119.": "식당 가격, 의료비 범위, 약국·병원 카드, 요금과 앱 상태는 2026년 12월에 확인한 추정치이며 달라질 수 있습니다. 의지하기 전에 공식 출처에 확인하세요. 응급 상황에서는 119에 전화하세요.",
   "Privacy & cookies.": "개인정보 및 쿠키.",
-  "K-FreePass uses Google Analytics 4, which sets the _ga cookie, to count visits and countries in aggregate only — no ads, no profiles. Your Snap photos, checklist, cards, theme, language and last terminal choice stay in this browser on your device and are never uploaded, and location is used only when you tap “Use my location”.": "K-FreePass는 방문자 수와 국가를 집계로만 확인하기 위해 Google Analytics 4를 사용하며, 이때 _ga 쿠키가 저장됩니다. 광고도, 프로필 작성도 없습니다. 스냅 사진, 체크리스트, 카드, 테마, 언어, 마지막 터미널 선택은 기기의 이 브라우저에만 저장되고 절대 업로드되지 않으며, 위치는 “내 위치 사용”을 누를 때만 사용합니다.",
+  "K-FreePass uses Google Analytics 4, which sets the _ga cookie, to count visits and countries in aggregate only — no ad networks, no profiles. A few partner links may earn us a commission; those cookies are set only on the partner’s site, after you tap them. Your Snap photos, checklist, cards, theme, language and last terminal choice stay in this browser on your device and are never uploaded, and location is used only when you tap “Use my location”.": "K-FreePass는 방문자 수와 국가를 집계로만 확인하기 위해 Google Analytics 4를 사용하며, 이때 _ga 쿠키가 저장됩니다. 광고 네트워크도, 프로필 작성도 없습니다. 일부 제휴 링크로 예약하시면 소정의 수수료를 받을 수 있으며, 그 쿠키는 누르신 뒤 제휴사 사이트에서만 저장됩니다. 스냅 사진, 체크리스트, 카드, 테마, 언어, 마지막 터미널 선택은 기기의 이 브라우저에만 저장되고 절대 업로드되지 않으며, 위치는 “내 위치 사용”을 누를 때만 사용합니다.",
   /* v1.1.15 — emergency numbers by country (offline directory, GPS auto-detect, manual selector) */
   "Auto-detect my country": "내 국가 자동 감지",
   "Country": "국가",
@@ -770,7 +770,15 @@ window.KPASS_I18N_DICT.ko = {
   "Sharing isn’t available in this browser — the link is copied instead.": "이 브라우저에서는 공유 기능을 쓸 수 없습니다 — 대신 링크를 복사했습니다.",
   "Could not share or copy automatically. Long-press the link to copy it.": "공유하거나 자동 복사하지 못했습니다. 링크를 길게 눌러 복사하세요.",
   "Could not copy automatically. Long-press the link to copy it.": "자동 복사가 안 됩니다. 링크를 길게 눌러 복사하세요.",
-  "Free offline Korean phrase cards, airport help and emergency numbers for Korea. No account needed.": "한국 여행용 오프라인 한국어 카드와 공항 안내, 응급번호를 무료로. 계정 필요 없음."
+  "Free offline Korean phrase cards, airport help and emergency numbers for Korea. No account needed.": "한국 여행용 오프라인 한국어 카드와 공항 안내, 응급번호를 무료로. 계정 필요 없음.",
+  /* v1.1.21 — GetYourGuide partner cards + affiliate disclosure */
+  "Partner": "제휴",
+  "Some partner links are affiliate links.": "일부 링크는 제휴 링크입니다.",
+  "Some “travel tools” links are affiliate links. If you book through them, K-FreePass may earn a small commission — you pay the same price.": "‘여행 도구’ 링크 중 일부는 제휴 링크입니다. 이 링크로 예약하시면 K-FreePass가 소정의 수수료를 받을 수 있으며, 결제 금액은 같습니다.",
+  "Landed at ICN? Airport transfers to your address in Seoul — private cars, book before you fly.": "인천공항에 도착했나요? 서울 숙소까지 공항 이동 — 프라이빗 차량을 미리 예약하세요.",
+  "See transfers": "공항 이동 보기",
+  "Seoul tours and attraction tickets — palaces, DMZ, shows and theme parks, booked before you go.": "서울 투어·입장권 — 고궁, DMZ, 공연, 테마파크를 미리 예매하세요.",
+  "See Seoul tours": "서울 투어 보기",
 };
 window.KPASS_I18N_RULES = window.KPASS_I18N_RULES || {};
 window.KPASS_I18N_RULES.ko = [

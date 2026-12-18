@@ -662,7 +662,7 @@ window.KPASS_I18N_DICT.zh = {
   "Reference only — not medical or legal advice.": "仅供参考 — 不构成医疗或法律建议。",
   "Restaurant prices, medical cost ranges, pharmacy and hospital cards, fares and app statuses are estimates checked in December 2026 and can change. Ask the official source before you rely on them; in an emergency, call 119.": "餐厅价格、医疗费用范围、药店与医院卡片、票价和应用状态均为 2026 年 12 月核对的估算值，可能发生变化。依赖前请向官方渠道确认；紧急情况请拨打 119。",
   "Privacy & cookies.": "隐私与 Cookie。",
-  "K-FreePass uses Google Analytics 4, which sets the _ga cookie, to count visits and countries in aggregate only — no ads, no profiles. Your Snap photos, checklist, cards, theme, language and last terminal choice stay in this browser on your device and are never uploaded, and location is used only when you tap “Use my location”.": "K-FreePass 使用 Google Analytics 4（会写入 _ga Cookie）仅以汇总方式统计访问量和国家，无广告、无用户画像。您的快拍照片、清单、卡片、主题、语言和上次选择的航站楼只保存在本设备的浏览器中，绝不上传；只有您点击“使用我的位置”时才会读取位置。",
+  "K-FreePass uses Google Analytics 4, which sets the _ga cookie, to count visits and countries in aggregate only — no ad networks, no profiles. A few partner links may earn us a commission; those cookies are set only on the partner’s site, after you tap them. Your Snap photos, checklist, cards, theme, language and last terminal choice stay in this browser on your device and are never uploaded, and location is used only when you tap “Use my location”.": "K-FreePass 使用 Google Analytics 4（会写入 _ga Cookie）仅以汇总方式统计访问量和国家，无广告网络、无用户画像。通过部分合作链接预订时，K-FreePass 可能获得少量佣金；这些 Cookie 只在您点击后于合作方网站上写入。您的快拍照片、清单、卡片、主题、语言和上次选择的航站楼只保存在本设备的浏览器中，绝不上传；只有您点击“使用我的位置”时才会读取位置。",
   /* v1.1.15 — emergency numbers by country (offline directory, GPS auto-detect, manual selector) */
   "Auto-detect my country": "自动识别我的国家",
   "Country": "国家/地区",
@@ -770,7 +770,15 @@ window.KPASS_I18N_DICT.zh = {
   "Sharing isn’t available in this browser — the link is copied instead.": "此浏览器不支持分享功能 — 已改为复制链接。",
   "Could not share or copy automatically. Long-press the link to copy it.": "无法分享或自动复制。请长按链接复制。",
   "Could not copy automatically. Long-press the link to copy it.": "无法自动复制。请长按链接复制。",
-  "Free offline Korean phrase cards, airport help and emergency numbers for Korea. No account needed.": "韩国旅行用的离线韩语卡片、机场指南和紧急电话，免费使用。无需账号。"
+  "Free offline Korean phrase cards, airport help and emergency numbers for Korea. No account needed.": "韩国旅行用的离线韩语卡片、机场指南和紧急电话，免费使用。无需账号。",
+  /* v1.1.21 — GetYourGuide partner cards + affiliate disclosure */
+  "Partner": "合作",
+  "Some partner links are affiliate links.": "部分链接为推广链接。",
+  "Some “travel tools” links are affiliate links. If you book through them, K-FreePass may earn a small commission — you pay the same price.": "部分“旅行工具”链接为推广链接。通过这些链接预订时，K-FreePass 可能获得少量佣金，您的支付金额不变。",
+  "Landed at ICN? Airport transfers to your address in Seoul — private cars, book before you fly.": "抵达仁川机场？前往首尔住处的机场接送——私人用车，出发前预订。",
+  "See transfers": "查看接送服务",
+  "Seoul tours and attraction tickets — palaces, DMZ, shows and theme parks, booked before you go.": "首尔游览与门票——宫殿、DMZ、演出、主题公园，提前预订。",
+  "See Seoul tours": "查看首尔游览",
 };
 window.KPASS_I18N_RULES = window.KPASS_I18N_RULES || {};
 window.KPASS_I18N_RULES.zh = [
