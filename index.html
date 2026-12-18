@@ -268,6 +268,11 @@
     <section class="panel" id="panel-cards" role="tabpanel" aria-labelledby="tab-cards" tabindex="-1">
       <header class="panel-head panel-head-hero" id="cardsHero">
         <div class="hero-copy">
+          <!-- v1.1.28 (#7217 · #7228) — compact 📤 Share chip just above the “Korean Action Cards” row.
+               Runs the same share action as Share… (Web Share API when available, else copy link + toast). -->
+          <div class="hero-share-top">
+            <button type="button" id="btnHeroShare" class="hero-share-chip" aria-label="Share K-FreePass"><span class="hero-share-emoji" aria-hidden="true">📤</span> <span id="heroShareLabel" translate="no">Share</span></button>
+          </div>
           <div class="hero-top" style="display:flex;align-items:center;justify-content:space-between;gap:8px;">
             <p class="eyebrow" style="margin:0;">Korean Action Cards</p>
             <button type="button" id="btnToggleHero" class="fold-pill fold-pill-btn" aria-expanded="true" aria-controls="heroBody"><span class="fold-pill-arrow" aria-hidden="true">▾</span><span class="fold-pill-label fold-label-closed">Show intro</span><span class="fold-pill-label fold-label-expanded">Hide intro</span></button>
@@ -1000,11 +1005,17 @@
       </header>
 
       <!-- v1.1.23 — diet & allergy chips (works offline) + Korean sentence for staff + AI photo check + Pickle invite -->
-      <section class="diet-card" id="dietCard" aria-labelledby="dietTitle">
-        <div class="diet-head">
-          <h2 class="diet-title" id="dietTitle"><span aria-hidden="true">🥗</span> <span>Diet &amp; allergy check</span></h2>
-          <p class="diet-lead">Tap what you avoid — works offline and makes a Korean sentence to show restaurant staff.</p>
-        </div>
+      <!-- v1.1.28 (#7195) — foldable <details> card, collapsed by default: 🥗 title + one-line lead + the shared Open/Collapse pill.
+           The Cards-tab “Go there →” shortcut sets open = true before scrolling here. -->
+      <details class="diet-card diet-fold" id="dietCard" aria-labelledby="dietTitle">
+        <summary class="diet-summary">
+          <h2 class="diet-title diet-summary-title" id="dietTitle">
+            <span class="diet-title-text"><span aria-hidden="true">🥗</span> <span>Diet &amp; allergy check</span></span>
+            <span class="diet-lead">Tap what you avoid — works offline and makes a Korean sentence to show restaurant staff.</span>
+            <span class="fold-pill"><span class="fold-pill-arrow" aria-hidden="true">▾</span><span class="fold-pill-label fold-label-closed">Open</span><span class="fold-pill-label fold-label-expanded">Collapse</span></span>
+          </h2>
+        </summary>
+        <div class="diet-body">
 
         <div class="diet-chips" id="dietChips" role="group" aria-label="Diet and allergy choices">
           <button class="diet-chip" type="button" data-diet="vegetarian" aria-pressed="false"><span aria-hidden="true">🥬</span> <span>Vegetarian</span></button>
@@ -1062,7 +1073,8 @@
           <div class="diet-result" id="dietAiResult" hidden aria-live="polite"></div>
           <p class="diet-disclaimer">⚠️ AI checks are for reference only — for a serious allergy, always confirm with restaurant staff in person.</p>
         </div>
-      </section>
+        </div>
+      </details>
 
       <div class="snap-board">
         <div class="snap-tools">

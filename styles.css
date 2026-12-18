@@ -2985,15 +2985,18 @@ html[lang="zh"] .diet-note { word-break: normal; }
 details.feature-fold[open] > summary .fold-pill .fold-label-closed,
 details.app-fold[open] > summary .fold-pill .fold-label-closed,
 details.app-guide[open] > summary .fold-pill .fold-label-closed,
-details.footer-legal[open] > summary .fold-pill .fold-label-closed { display: none; }
+details.footer-legal[open] > summary .fold-pill .fold-label-closed,
+details.diet-fold[open] > summary .fold-pill .fold-label-closed { display: none; }
 details.feature-fold[open] > summary .fold-pill .fold-label-expanded,
 details.app-fold[open] > summary .fold-pill .fold-label-expanded,
 details.app-guide[open] > summary .fold-pill .fold-label-expanded,
-details.footer-legal[open] > summary .fold-pill .fold-label-expanded { display: inline; }
+details.footer-legal[open] > summary .fold-pill .fold-label-expanded,
+details.diet-fold[open] > summary .fold-pill .fold-label-expanded { display: inline; }
 details.feature-fold[open] > summary .fold-pill .fold-pill-arrow,
 details.app-fold[open] > summary .fold-pill .fold-pill-arrow,
 details.app-guide[open] > summary .fold-pill .fold-pill-arrow,
-details.footer-legal[open] > summary .fold-pill .fold-pill-arrow { transform: rotate(180deg); }
+details.footer-legal[open] > summary .fold-pill .fold-pill-arrow,
+details.diet-fold[open] > summary .fold-pill .fold-pill-arrow { transform: rotate(180deg); }
 
 /* Pressed / hover feedback on the tappable summary row. */
 summary:hover > .fold-pill,
@@ -3040,3 +3043,124 @@ summary:active .fold-pill { transform: scale(0.97); }
   .fold-pill-arrow { font-size: 16px; }
   #btnToggleHero { min-width: 0; min-height: 38px; padding: 6px 11px 6px 9px; font-size: 12px; }
 }
+
+/* ==========================================================================
+ * v1.1.28 (#7195 “스냅에 알레르기 칸도 접기기능”)
+ * The Snap-tab 🥗 diet & allergy card (#dietCard) is now a <details> fold —
+ * collapsed by default so the first Snap screen is calm: 🥗 title, the one-line
+ * lead and the shared Open/Collapse pill. Opening it reveals the 9 chips, the
+ * Korean staff sentence, the amber caution note and the AI photo check exactly
+ * as in v1.1.27. The Cards-tab “Go there →” shortcut sets open = true before
+ * scrolling to #dietCard (app.js).
+ * ========================================================================== */
+details.diet-card.diet-fold {
+  display: block;
+  padding: 0;
+  gap: 0;
+}
+details.diet-fold > summary.diet-summary {
+  display: block;
+  list-style: none;
+  cursor: pointer;
+  padding: 13px 12px 12px;
+  border-radius: var(--radius-lg);
+}
+details.diet-fold > summary.diet-summary::-webkit-details-marker { display: none; }
+details.diet-fold > summary.diet-summary:focus-visible { outline: 2px solid var(--brand); outline-offset: 2px; }
+details.diet-fold[open] > summary.diet-summary {
+  padding-bottom: 8px;
+  border-radius: var(--radius-lg) var(--radius-lg) 0 0;
+}
+details.diet-fold > .diet-body {
+  display: grid;
+  gap: 9px;
+  padding: 0 12px 12px;
+}
+
+.diet-summary-title {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  column-gap: 10px;
+  row-gap: 2px;
+  align-items: center;
+  margin: 0;
+}
+.diet-summary-title .diet-title-text {
+  grid-column: 1;
+  grid-row: 1;
+  min-width: 0;
+  margin: 0;
+  font-size: 17px;
+  line-height: 1.27;
+  font-weight: 800;
+  color: var(--ink);
+}
+.diet-summary-title .diet-lead {
+  grid-column: 1 / -1;
+  grid-row: 2;
+  min-width: 0;
+  margin: 0;
+  font-size: 12.5px;
+  line-height: 1.45;
+  font-weight: 400;
+  color: var(--muted);
+}
+.diet-summary-title .fold-pill {
+  grid-column: 2;
+  grid-row: 1;
+  justify-self: end;
+}
+
+@media (max-width: 359px) {
+  .diet-summary-title .diet-title-text { font-size: 16px; }
+}
+
+/* ==========================================================================
+ * v1.1.28 (#7217 · #7228 “공유 하기를 한국어 액션 카드 위로 작게”)
+ * A compact 📤 Share chip sits at the very top of the Cards tab, right above
+ * the “Korean Action Cards” eyebrow row (right-aligned, own line so it never
+ * collides with the eyebrow or the intro toggle). It runs the same share
+ * action as Share… (Web Share API when available, else copy link + toast).
+ * Visual height is 30 px; a transparent ::after pad grows the tap target to
+ * 44 px without adding height to the header.
+ * ========================================================================== */
+.hero-share-top {
+  display: flex;
+  justify-content: flex-end;
+  margin: 0 0 5px;
+}
+#cardsHero.is-collapsed .hero-share-top { margin-bottom: 3px; }
+.hero-share-chip {
+  appearance: none;
+  -webkit-appearance: none;
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 4px;
+  min-height: 30px;
+  padding: 4px 11px 4px 9px;
+  border: 1px solid var(--line-strong);
+  border-radius: 999px;
+  background: var(--surface-2);
+  color: var(--ink-soft);
+  font-family: inherit;
+  font-size: 12px;
+  font-weight: 800;
+  line-height: 1;
+  letter-spacing: -0.01em;
+  white-space: nowrap;
+  cursor: pointer;
+  transition: background 0.15s ease, color 0.15s ease, border-color 0.15s ease, transform 0.12s ease;
+}
+.hero-share-chip::after {
+  content: '';
+  position: absolute;
+  inset: -7px 0;
+  border-radius: 999px;
+}
+.hero-share-emoji { font-size: 13px; line-height: 1; }
+.hero-share-chip:hover,
+.hero-share-chip:focus-visible { background: var(--brand-soft); color: var(--brand); border-color: var(--brand); }
+.hero-share-chip:focus-visible { outline: 2px solid var(--brand); outline-offset: 2px; }
+.hero-share-chip:active { transform: scale(0.97); }
