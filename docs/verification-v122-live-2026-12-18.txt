@@ -1,0 +1,67 @@
+K-FreePass v1.1.22 — LIVE verification of the $1 coffee support note in the feedback card
+(https://elfer771121-afk.github.io/kpass-korea/, 2026-12-18, Playwright Chromium headless, fresh profile per page)
+Command: python3 tools/verify_v122_live.py
+Coverage: cache-busted HTTP fetch of the live shell, config, lang files and QA log;
+          live sw.js v1.1.22 + service-worker cache; Survival tab feedback card shows
+          the warm note + "☕ Buy Koko a $1 coffee" button linked to the Gumroad coffee
+          page (new tab, noopener noreferrer, >= 44 px); feedback modal still opens;
+          ?lang=ko|ja|zh translated note and button; 390 px layout; zero console errors.
+Screenshots: projects/kpass-web-screens/v122/live-feedback-card-*.png
+
+PASS live / answers HTTP 200
+PASS live index.html answers HTTP 200
+PASS live sw.js answers HTTP 200
+PASS live config.js answers HTTP 200
+PASS live app.js answers HTTP 200
+PASS live styles.css answers HTTP 200
+PASS live lang/ko.js answers HTTP 200
+PASS live lang/ja.js answers HTTP 200
+PASS live lang/zh.js answers HTTP 200
+PASS live README.md answers HTTP 200
+PASS live docs/verification-v122-2026-12-18.txt answers HTTP 200
+PASS live sw.js reports v1.1.22
+PASS live index.html has the feedbackSupport block
+PASS live index.html has the feedbackSupportLink anchor
+PASS live index.html carries the English coffee note
+PASS live index.html carries the English coffee button label
+PASS live config.js carries the Gumroad supportUrl
+PASS live styles.css carries the coffee styles
+PASS live README describes the v1.1.22 coffee note
+PASS live lang/ko.js translates the coffee note
+PASS live lang/ko.js translates the coffee button
+PASS live lang/ja.js translates the coffee note
+PASS live lang/ja.js translates the coffee button
+PASS live lang/zh.js translates the coffee note
+PASS live lang/zh.js translates the coffee button
+PASS [live /] feedback card is visible in the survival tab
+PASS [live /] coffee support box is shown
+PASS [live /] coffee note is the English copy
+PASS [live /] coffee button is rendered
+PASS [live /] coffee button href is the Gumroad coffee page
+PASS [live /] coffee button target is _blank
+PASS [live /] coffee button rel is noopener noreferrer
+PASS [live /] coffee button text reads "☕ Buy Koko a $1 coffee"
+PASS [live /] coffee button tap target is >= 44 px tall
+PASS [live /] coffee button sits below the Open feedback button
+PASS [live /] footer support pill stays visible
+PASS [live /] no horizontal overflow at 390 px
+PASS [live /] zero console errors
+PASS [live /] Open feedback & update requests still opens the form
+PASS [live /] live service worker cache is kpass-v1.1.22
+PASS [live ?lang=ko] coffee note is translated
+PASS [live ?lang=ko] coffee button is translated
+PASS [live ?lang=ko] html lang follows the choice
+PASS [live ?lang=ko] no horizontal overflow
+PASS [live ?lang=ko] zero console errors
+PASS [live ?lang=ja] coffee note is translated
+PASS [live ?lang=ja] coffee button is translated
+PASS [live ?lang=ja] html lang follows the choice
+PASS [live ?lang=ja] no horizontal overflow
+PASS [live ?lang=ja] zero console errors
+PASS [live ?lang=zh] coffee note is translated
+PASS [live ?lang=zh] coffee button is translated
+PASS [live ?lang=zh] html lang follows the choice
+PASS [live ?lang=zh] no horizontal overflow
+PASS [live ?lang=zh] zero console errors
+
+55 checks, 0 failed
