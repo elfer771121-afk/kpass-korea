@@ -1,0 +1,70 @@
+K-FreePass v1.1.25 — LIVE verification (GitHub Pages) — card whitespace clean-up
+(2026-12-18, cache-busted requests; Playwright Chromium headless)
+URL: https://elfer771121-afk.github.io/kpass-korea/
+
+PASS live sw.js answers 200
+PASS live sw.js reports v1.1.25
+PASS live index.html answers 200
+PASS live index.html carries the compact banner markup
+PASS live index.html carries the new EN banner title
+PASS live index.html no longer carries the old one-sentence copy
+PASS live styles.css answers 200 and has the 3-column chip grid
+PASS live styles.css has the 320px 2-column fallback
+PASS [live ko] dictionary answers 200
+PASS [live ko] carries the banner title
+PASS [live ko] carries the banner hint
+PASS [live ja] dictionary answers 200
+PASS [live ja] carries the banner title
+PASS [live ja] carries the banner hint
+PASS [live zh] dictionary answers 200
+PASS [live zh] carries the banner title
+PASS [live zh] carries the banner hint
+PASS live app.js answers 200 and has the diet/Pickle logic
+PASS live EN: banner visible
+PASS live EN: banner title deployed
+PASS live EN: banner hint deployed
+PASS live EN: button label deployed
+PASS live EN: banner is a one-row flex
+PASS live EN: banner <= 80px tall
+PASS live EN: button >= 44px
+PASS live EN: no horizontal overflow
+PASS live EN: no console errors (Cards)
+PASS live EN: Restaurant preset highlights the banner
+PASS live EN: banner tap reaches the Snap tab and #dietCard
+PASS live EN: chips are a 3-column, 3-row grid
+PASS live EN: chips keep 44px tap targets
+PASS live EN: card <= 960px and AI area <= 660px
+PASS live EN: Pickle box above the Gemini key
+PASS live EN: no horizontal overflow (Snap)
+PASS live EN: chips still build the Korean sentence
+PASS live EN: no console errors (Snap)
+PASS [live ko] banner title translated
+PASS [live ko] banner hint translated
+PASS [live ko] button translated
+PASS [live ko] one row, <= 100px, no overflow
+PASS [live ko] chips 3 columns / 3 rows, 44px
+PASS [live ko] card <= 960px, no overflow
+PASS [live ko] no console errors
+PASS [live ja] banner title translated
+PASS [live ja] banner hint translated
+PASS [live ja] button translated
+PASS [live ja] one row, <= 100px, no overflow
+PASS [live ja] chips 3 columns / 3 rows, 44px
+PASS [live ja] card <= 960px, no overflow
+PASS [live ja] no console errors
+PASS [live zh] banner title translated
+PASS [live zh] banner hint translated
+PASS [live zh] button translated
+PASS [live zh] one row, <= 100px, no overflow
+PASS [live zh] chips 3 columns / 3 rows, 44px
+PASS [live zh] card <= 960px, no overflow
+PASS [live zh] no console errors
+PASS live 320px: banner one row, <= 110px, no overflow
+PASS live 320px: chips fall back to 2 columns with a full-width last chip
+PASS live 320px: no horizontal overflow (Snap)
+PASS live 320px: no console errors
+PASS live dark: theme active, banner one row <= 80px
+PASS live dark: chips 3 rows, card <= 960px
+PASS live dark: no console errors
+
+64 checks, 0 failed
