@@ -833,6 +833,8 @@ window.KPASS_I18N_DICT.zh = {
   "Food · menu AI check is at the top of the [📷 Snap] tab, bottom right": "食物·菜单 AI 识别在右下角［📷 快拍］标签页的最上方",
   "Go there →": "立即前往 →",
   "Allergy & vegetarian card shortcut": "过敏·素食提示卡快捷入口",
+  /* v1.1.26 (#7073 · #7084) — Snap diet card: realistic restaurant allergy / vegan caution */
+  "Note: Many Korean restaurants pre-make broths, use fermented seafood (jeotgal in kimchi), or share cookware, so many places cannot or will not customize dishes for allergies or vegan diets. Always check directly before ordering if you have a severe allergy.": "提示：韩国餐厅常提前熬制高汤、使用发酵海鲜（泡菜中的虾酱等）或共用厨具，因此很多餐厅无法或不愿为过敏或素食单独去除或调整食材。如有严重过敏，下单前请务必直接向店员确认。",
 };
 window.KPASS_I18N_RULES = window.KPASS_I18N_RULES || {};
 window.KPASS_I18N_RULES.zh = [
