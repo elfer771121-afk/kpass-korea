@@ -1363,6 +1363,36 @@ html[data-theme="dark"] .country-select { background-color: var(--surface-3); }
 .feedback-dd strong { color: var(--ink); }
 .feedback-cta-row { display: flex; flex-wrap: wrap; align-items: center; gap: 8px 12px; margin-top: 14px; }
 .feedback-cta-hint { font-size: 12px; font-weight: 700; color: var(--muted); }
+/* v1.1.22 — gentle $1 coffee tip note beside/below the feedback button */
+.feedback-support {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px 12px;
+  margin-top: 12px;
+  padding: 10px 12px;
+  border: 1px dashed var(--line-strong);
+  border-radius: 14px;
+  background: var(--warn-soft);
+}
+.feedback-support-note {
+  flex: 1 1 220px;
+  min-width: 0;
+  margin: 0;
+  font-size: 12.5px;
+  line-height: 1.55;
+  color: var(--ink-soft);
+}
+.feedback-support-btn {
+  flex: none;
+  min-height: 44px;
+  padding: 10px 14px;
+  font-size: 13px;
+  background: var(--surface);
+  color: var(--ink);
+  border: 1px solid var(--line-strong);
+}
+.feedback-support-btn:hover { border-color: var(--warn); color: var(--warn); }
 
 .footer-actions { margin-top: 10px !important; display: flex; flex-wrap: wrap; align-items: center; gap: 8px; }
 .footer-link {
