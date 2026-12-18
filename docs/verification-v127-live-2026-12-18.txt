@@ -1,0 +1,99 @@
+K-FreePass v1.1.27 — LIVE fold / expand pill verification (#7154)
+URL: https://elfer771121-afk.github.io/kpass-korea/
+date: 2026-12-18  ·  95 checks, 0 failed
+
+PASS  live sw.js answers 200
+PASS  live sw.js reports v1.1.27
+PASS  live index.html answers 200
+PASS  live index.html carries the v1.1.27 pill code
+PASS  live styles.css answers 200
+PASS  live styles.css carries the v1.1.27 pill code
+PASS  live app.js answers 200
+PASS  live app.js carries the v1.1.27 pill code
+PASS  live lang/ko.js answers 200
+PASS  live lang/ko.js carries the v1.1.27 pill code
+PASS  live lang/ja.js answers 200
+PASS  live lang/ja.js carries the v1.1.27 pill code
+PASS  live lang/zh.js answers 200
+PASS  live lang/zh.js carries the v1.1.27 pill code
+PASS  live index.html bytes match projects/kpass-web
+PASS  live styles.css bytes match projects/kpass-web
+PASS  live app.js bytes match projects/kpass-web
+PASS  live sw.js bytes match projects/kpass-web
+PASS  live config.js bytes match projects/kpass-web
+PASS  live i18n.js bytes match projects/kpass-web
+PASS  live lang/ko.js bytes match projects/kpass-web
+PASS  live lang/ja.js bytes match projects/kpass-web
+PASS  live lang/zh.js bytes match projects/kpass-web
+PASS  live EN-390 Survival: 10 fold pills large, bordered, translated
+PASS  live EN-390 Survival: no horizontal overflow
+PASS  live EN-390 Survival: open swaps the pill to “Collapse” + flips the arrow
+PASS  live EN-390 Survival: zero console/page errors
+PASS  live EN-390 dark Survival: pills keep size, border and 4.5:1 contrast
+PASS  live EN-390 dark Survival: zero console/page errors
+PASS  live EN-320 Survival: 10 fold pills large, bordered, translated
+PASS  live EN-320 Survival: no horizontal overflow
+PASS  live EN-320 Survival: open swaps the pill to “Collapse” + flips the arrow
+PASS  live EN-320 Survival: zero console/page errors
+PASS  live EN-320 dark Survival: pills keep size, border and 4.5:1 contrast
+PASS  live EN-320 dark Survival: zero console/page errors
+PASS  live KO-390 Survival: 10 fold pills large, bordered, translated
+PASS  live KO-390 Survival: no horizontal overflow
+PASS  live KO-390 Survival: open swaps the pill to “접기” + flips the arrow
+PASS  live KO-390 Survival: zero console/page errors
+PASS  live KO-390 dark Survival: pills keep size, border and 4.5:1 contrast
+PASS  live KO-390 dark Survival: zero console/page errors
+PASS  live KO-320 Survival: 10 fold pills large, bordered, translated
+PASS  live KO-320 Survival: no horizontal overflow
+PASS  live KO-320 Survival: open swaps the pill to “접기” + flips the arrow
+PASS  live KO-320 Survival: zero console/page errors
+PASS  live KO-320 dark Survival: pills keep size, border and 4.5:1 contrast
+PASS  live KO-320 dark Survival: zero console/page errors
+PASS  live JA-390 Survival: 10 fold pills large, bordered, translated
+PASS  live JA-390 Survival: no horizontal overflow
+PASS  live JA-390 Survival: open swaps the pill to “閉じる” + flips the arrow
+PASS  live JA-390 Survival: zero console/page errors
+PASS  live JA-320 Survival: 10 fold pills large, bordered, translated
+PASS  live JA-320 Survival: no horizontal overflow
+PASS  live JA-320 Survival: open swaps the pill to “閉じる” + flips the arrow
+PASS  live JA-320 Survival: zero console/page errors
+PASS  live ZH-390 Survival: 10 fold pills large, bordered, translated
+PASS  live ZH-390 Survival: no horizontal overflow
+PASS  live ZH-390 Survival: open swaps the pill to “收起” + flips the arrow
+PASS  live ZH-390 Survival: zero console/page errors
+PASS  live ZH-320 Survival: 10 fold pills large, bordered, translated
+PASS  live ZH-320 Survival: no horizontal overflow
+PASS  live ZH-320 Survival: open swaps the pill to “收起” + flips the arrow
+PASS  live ZH-320 Survival: zero console/page errors
+PASS  live EN-390 Apps: 8 card pills large, bordered, translated
+PASS  live EN-390 Apps: 8 step-by-step pills too
+PASS  live EN-390 Apps: no horizontal overflow
+PASS  live EN-390 Apps: open card shows “Collapse”, its closed guide keeps “Open”
+PASS  live EN-390 Footer: privacy pill opens and reads “Collapse”
+PASS  live EN-390 Cards: intro pill reads “Hide intro” while open
+PASS  live EN-390 Cards: intro pill reads “Show intro” once folded
+PASS  live EN-390 Apps/Footer/Cards: zero console/page errors
+PASS  live EN-320 Apps: 8 card pills large, bordered, translated
+PASS  live EN-320 Apps: 8 step-by-step pills too
+PASS  live EN-320 Apps: no horizontal overflow
+PASS  live EN-320 Apps: open card shows “Collapse”, its closed guide keeps “Open”
+PASS  live EN-320 Footer: privacy pill opens and reads “Collapse”
+PASS  live EN-320 Cards: intro pill reads “Hide intro” while open
+PASS  live EN-320 Cards: intro pill reads “Show intro” once folded
+PASS  live EN-320 Apps/Footer/Cards: zero console/page errors
+PASS  live KO-390 Apps: 8 card pills large, bordered, translated
+PASS  live KO-390 Apps: 8 step-by-step pills too
+PASS  live KO-390 Apps: no horizontal overflow
+PASS  live KO-390 Apps: open card shows “접기”, its closed guide keeps “펼치기”
+PASS  live KO-390 Footer: privacy pill opens and reads “접기”
+PASS  live KO-390 Cards: intro pill reads “안내 접기” while open
+PASS  live KO-390 Cards: intro pill reads “안내 보기” once folded
+PASS  live KO-390 Apps/Footer/Cards: zero console/page errors
+PASS  live KO-320 Apps: 8 card pills large, bordered, translated
+PASS  live KO-320 Apps: 8 step-by-step pills too
+PASS  live KO-320 Apps: no horizontal overflow
+PASS  live KO-320 Apps: open card shows “접기”, its closed guide keeps “펼치기”
+PASS  live KO-320 Footer: privacy pill opens and reads “접기”
+PASS  live KO-320 Cards: intro pill reads “안내 접기” while open
+PASS  live KO-320 Cards: intro pill reads “안내 보기” once folded
+PASS  live KO-320 Apps/Footer/Cards: zero console/page errors
