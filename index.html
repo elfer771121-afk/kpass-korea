@@ -270,14 +270,16 @@
         <!-- v1.1.29 (#7340) — the “Korean Action Cards” eyebrow and the intro toggle now live on
              their own full-width row, so the toggle always sits on the same line as the eyebrow
              (beside Koko too), and the 📤 Share K-FreePass chip is centred right above that row.
-             The chip runs the same share action as Share… (Web Share API, else copy link + toast). -->
+             The chip runs the same share action as Share… (Web Share API, else copy link + toast).
+             v1.1.30 (#7487) — the intro toggle is a compact chubby pill whose label sits on two
+             short lines (▾ Show / intro, ▾ 안내 / 보기 …) so the eyebrow row has far more air. -->
         <div class="hero-bar">
           <div class="hero-share-top">
             <button type="button" id="btnHeroShare" class="hero-share-chip" aria-label="Share K-FreePass"><span class="hero-share-emoji" aria-hidden="true">📤</span> <span id="heroShareLabel" translate="no">Share K-FreePass</span></button>
           </div>
           <div class="hero-top">
             <p class="eyebrow">Korean Action Cards</p>
-            <button type="button" id="btnToggleHero" class="fold-pill fold-pill-btn" aria-expanded="true" aria-controls="heroBody"><span class="fold-pill-arrow" aria-hidden="true">▾</span><span class="fold-pill-label fold-label-closed">Show intro</span><span class="fold-pill-label fold-label-expanded">Hide intro</span></button>
+            <button type="button" id="btnToggleHero" class="fold-pill fold-pill-btn intro-toggle" aria-expanded="true" aria-controls="heroBody"><span class="fold-pill-arrow" aria-hidden="true">▾</span><span class="fold-pill-label fold-label-closed">Show intro</span><span class="fold-pill-label fold-label-expanded">Hide intro</span></button>
           </div>
         </div>
         <div class="hero-main">

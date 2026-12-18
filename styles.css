@@ -3015,23 +3015,40 @@ summary:active .fold-pill { transform: scale(0.97); }
 /* Footer privacy card: pill pushed to the right of the title row. */
 .fold-pill-footer { margin-left: auto; }
 
-/* Cards tab · intro toggle (#btnToggleHero) — same pill, neutral tone, arrow up
+/* Cards tab · intro toggle (#btnToggleHero)
+   v1.1.30 (#7487) — a chubby rounded pill (18 px radius) whose label wraps onto
+   two short lines (“▾ Show / intro”, “▾ 안내 / 보기”, “▾ 案内を / 見る”,
+   “▾ 展开 / 简介”), so the button takes far less horizontal room and sits
+   comfortably beside the eyebrow at 320 px and 390 px. The arrow points up
    while the intro is showing and down once it is folded away. */
 #btnToggleHero {
   min-width: 0;
-  min-height: 38px;
-  padding: 6px 13px 6px 11px;
+  min-height: 44px;
+  padding: 5px 10px 5px 8px;
   border-color: var(--line-strong);
-  border-width: 1px;
+  border-width: 1.5px;
+  border-radius: 18px;
   background: var(--surface-2);
   color: var(--ink-soft);
   font-size: 12.5px;
+  line-height: 1.14;
+  white-space: normal;
+  text-align: left;
   cursor: pointer;
+  box-shadow: 0 1px 2px rgba(20, 24, 33, 0.06);
 }
+#btnToggleHero .fold-pill-label {
+  display: block;
+  max-width: 3.4em;               /* EN: Show / intro */
+  overflow-wrap: anywhere;
+}
+html[lang="ko"] #btnToggleHero .fold-pill-label { max-width: 2.3em; }    /* 안내 / 보기 */
+html[lang^="zh"] #btnToggleHero .fold-pill-label { max-width: 2.3em; }   /* 展开 / 简介 */
+html[lang="ja"] #btnToggleHero .fold-pill-label { max-width: 3.2em; }    /* 案内を / 見る */
 #btnToggleHero .fold-label-closed { display: none; }
-#btnToggleHero .fold-label-expanded { display: inline; }
+#btnToggleHero .fold-label-expanded { display: block; }
 #btnToggleHero .fold-pill-arrow { transform: rotate(180deg); }
-#btnToggleHero.is-collapsed .fold-label-closed { display: inline; }
+#btnToggleHero.is-collapsed .fold-label-closed { display: block; }
 #btnToggleHero.is-collapsed .fold-label-expanded { display: none; }
 #btnToggleHero.is-collapsed .fold-pill-arrow { transform: none; }
 #btnToggleHero:hover,
@@ -3045,18 +3062,39 @@ summary:active .fold-pill { transform: scale(0.97); }
   flex-wrap: nowrap;
   min-width: 0;
 }
-.hero-top .eyebrow { margin: 0; min-width: 0; white-space: nowrap; }
+/* v1.1.30 (#7500 “한국어 액션카드 글씨 강조”) — the Cards-tab eyebrow is the
+   first heading a visitor reads, so it grows from an 11.5 px tag to a bold
+   15–17 px label in brand blue (≥ 6.5:1 on the light page, ≥ 8:1 in dark),
+   still on one line beside the two-line intro pill at 320 px. */
+.hero-top .eyebrow {
+  margin: 0;
+  min-width: 0;
+  white-space: nowrap;
+  font-size: 16px;
+  font-weight: 800;
+  line-height: 1.15;
+  letter-spacing: 0.02em;
+  color: var(--brand);
+}
 #btnToggleHero { flex: none; margin-left: auto; }
 
 @media (max-width: 400px) {
   .hero-top { gap: 6px; }
-  .hero-top .eyebrow { font-size: 11px; letter-spacing: 0.06em; }
+  .hero-top .eyebrow { font-size: 15px; letter-spacing: 0.005em; }
+}
+/* The folded card adds side padding, so on a 320 px screen the row would lose
+   28 px. Give some of it back so the 15 px eyebrow and the two-line pill keep
+   a clear gap in EN (the longest label) at 320 px. `html` prefix outranks the
+   inline <style> rule in index.html that sets the 10px 14px collapsed pad. */
+@media (max-width: 359px) {
+  html #cardsHero.is-collapsed { padding-left: 8px; padding-right: 8px; }
 }
 
 @media (max-width: 400px) {
   .fold-pill { min-width: 76px; min-height: 40px; padding: 7px 11px 7px 9px; font-size: 12.5px; gap: 4px; }
   .fold-pill-arrow { font-size: 16px; }
-  #btnToggleHero { min-width: 0; min-height: 38px; padding: 6px 11px 6px 9px; font-size: 12px; }
+  #btnToggleHero { min-width: 0; min-height: 44px; padding: 4px 9px 4px 7px; font-size: 12px; }
+  #btnToggleHero .fold-pill-arrow { font-size: 14px; }
 }
 
 /* ==========================================================================
@@ -3334,6 +3372,7 @@ html[data-theme="dark"] {
   body { font-size: 16px; line-height: 1.55; }
   .lead { font-size: 15.5px; line-height: 1.62; }
   .eyebrow { font-size: 12px; }
+  .hero-top .eyebrow { font-size: 17px; }
   .field-label { font-size: 12.5px; }
   .control-title { font-size: 13px; }
   .field-hint { font-size: 12.5px; line-height: 1.5; }
