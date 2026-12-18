@@ -267,26 +267,32 @@
     <!-- ================= TAB 1 · KOREAN ACTION CARDS ================= -->
     <section class="panel" id="panel-cards" role="tabpanel" aria-labelledby="tab-cards" tabindex="-1">
       <header class="panel-head panel-head-hero" id="cardsHero">
-        <div class="hero-copy">
-          <!-- v1.1.28 (#7217 · #7228) — compact 📤 Share chip just above the “Korean Action Cards” row.
-               Runs the same share action as Share… (Web Share API when available, else copy link + toast). -->
+        <!-- v1.1.29 (#7340) — the “Korean Action Cards” eyebrow and the intro toggle now live on
+             their own full-width row, so the toggle always sits on the same line as the eyebrow
+             (beside Koko too), and the 📤 Share K-FreePass chip is centred right above that row.
+             The chip runs the same share action as Share… (Web Share API, else copy link + toast). -->
+        <div class="hero-bar">
           <div class="hero-share-top">
-            <button type="button" id="btnHeroShare" class="hero-share-chip" aria-label="Share K-FreePass"><span class="hero-share-emoji" aria-hidden="true">📤</span> <span id="heroShareLabel" translate="no">Share</span></button>
+            <button type="button" id="btnHeroShare" class="hero-share-chip" aria-label="Share K-FreePass"><span class="hero-share-emoji" aria-hidden="true">📤</span> <span id="heroShareLabel" translate="no">Share K-FreePass</span></button>
           </div>
-          <div class="hero-top" style="display:flex;align-items:center;justify-content:space-between;gap:8px;">
-            <p class="eyebrow" style="margin:0;">Korean Action Cards</p>
+          <div class="hero-top">
+            <p class="eyebrow">Korean Action Cards</p>
             <button type="button" id="btnToggleHero" class="fold-pill fold-pill-btn" aria-expanded="true" aria-controls="heroBody"><span class="fold-pill-arrow" aria-hidden="true">▾</span><span class="fold-pill-label fold-label-closed">Show intro</span><span class="fold-pill-label fold-label-expanded">Hide intro</span></button>
           </div>
-          <div id="heroBody">
-            <h1 class="panel-title">Show it. Say it. Get it done in Korean.</h1>
-            <p class="lead">Pick a situation, type the details and show or play the Korean sentence. Everything works offline — no account, no Korean phone number.</p>
-            <p class="hero-note"><svg class="koko-mini" viewBox="0 0 220 220" aria-hidden="true"><use href="#koko"/></svg><span>Meet <strong>Koko</strong>, your tiger travel buddy — type in English and see the Korean right beside it.</span></p>
-            <p class="hero-share"><button class="share-pill" type="button" data-open-share><svg class="share-ico" viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 15.4V3.7"/><path d="m7.9 7.8 4.1-4.1 4.1 4.1"/><path d="M5.2 12.6v6.2A1.9 1.9 0 0 0 7.1 20.7h9.8a1.9 1.9 0 0 0 1.9-1.9v-6.2"/></svg> <span>Share K-FreePass</span></button></p>
-          </div>
         </div>
-        <div class="hero-mascot" id="heroMascot" aria-hidden="true">
-          <svg class="koko" viewBox="0 0 220 220"><use href="#koko"/></svg>
-          <span class="mascot-tag">Koko · travel buddy</span>
+        <div class="hero-main">
+          <div class="hero-copy">
+            <div id="heroBody">
+              <h1 class="panel-title">Show it. Say it. Get it done in Korean.</h1>
+              <p class="lead">Pick a situation, type the details and show or play the Korean sentence. Everything works offline — no account, no Korean phone number.</p>
+              <p class="hero-note"><svg class="koko-mini" viewBox="0 0 220 220" aria-hidden="true"><use href="#koko"/></svg><span>Meet <strong>Koko</strong>, your tiger travel buddy — type in English and see the Korean right beside it.</span></p>
+              <p class="hero-share"><button class="share-pill" type="button" data-open-share><svg class="share-ico" viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 15.4V3.7"/><path d="m7.9 7.8 4.1-4.1 4.1 4.1"/><path d="M5.2 12.6v6.2A1.9 1.9 0 0 0 7.1 20.7h9.8a1.9 1.9 0 0 0 1.9-1.9v-6.2"/></svg> <span>Share K-FreePass</span></button></p>
+            </div>
+          </div>
+          <div class="hero-mascot" id="heroMascot" aria-hidden="true">
+            <svg class="koko" viewBox="0 0 220 220"><use href="#koko"/></svg>
+            <span class="mascot-tag">Koko · travel buddy</span>
+          </div>
         </div>
       </header>
       <style>
@@ -336,7 +342,7 @@
             <label class="field-label" id="cardInputLabel" for="cardInput">Where to?</label>
             <div style="display:flex;gap:8px;align-items:center;">
               <input class="text-input" id="cardInput" type="text" autocomplete="off" autocapitalize="words" spellcheck="false" placeholder="e.g. Myeongdong Station Exit 6" aria-describedby="cardInputHint" style="flex:1;min-width:0;">
-              <button type="button" id="btnVoiceInput" aria-label="Voice input" title="Speak to fill" style="flex-shrink:0;min-width:44px;height:44px;border-radius:12px;border:1px solid var(--line,rgba(0,0,0,.14));background:var(--surface-2,rgba(0,0,0,.04));color:var(--ink,inherit);font-size:18px;cursor:pointer;display:grid;place-items:center;">🎤</button>
+              <button type="button" id="btnVoiceInput" class="mic-btn" aria-label="Voice input" title="Speak to fill">🎤</button>
             </div>
             <p class="field-hint" id="voiceStatus" style="margin:5px 0 0;color:var(--accent,#1F45D6);" hidden></p>
             <p class="field-hint" id="cardInputHint"></p>

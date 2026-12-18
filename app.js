@@ -5408,10 +5408,10 @@
     return fallback;
   }
 
-  /* v1.1.28 (#7217 · #7228) — visible label of the compact hero Share chip. The
-     generic dictionary key “Share” reads 공유하기 / シェアする for the polaroid
-     sheet, so the short chip keeps its own four labels: Share · 공유 · 共有 · 分享. */
-  var HERO_SHARE_LABELS = { en: 'Share', ko: '공유', ja: '共有', zh: '分享' };
+  /* v1.1.29 (#7340) — visible label of the compact hero Share chip. It names the
+     app (“Share K-FreePass”) so the chip says what it shares, and keeps its own
+     four labels instead of the polaroid sheet's generic “Share”. */
+  var HERO_SHARE_LABELS = { en: 'Share K-FreePass', ko: 'K-FreePass 공유하기', ja: 'K-FreePassを共有', zh: '分享 K-FreePass' };
   function syncHeroShareLabel() {
     var node = $('#heroShareLabel');
     if (!node) return;
@@ -5481,9 +5481,9 @@
   function initShare() {
     var modal = $('#shareModal');
     if (!modal) return;
-    /* v1.1.28 (#7217 · #7228) — compact 📤 Share chip above the “Korean Action
-       Cards” row runs the same action as Share…: Web Share API when available,
-       otherwise copy the live URL + toast. */
+    /* v1.1.29 (#7340) — compact 📤 Share K-FreePass chip centred above the
+       “Korean Action Cards” row runs the same action as Share…: Web Share API
+       when available, otherwise copy the live URL + toast. */
     var heroShare = $('#btnHeroShare');
     if (heroShare) heroShare.addEventListener('click', onShareNative);
     syncHeroShareLabel();
