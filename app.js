@@ -2568,6 +2568,12 @@
     }
     var emergencyBar = $('#emergencyBar');
     if (emergencyBar) emergencyBar.hidden = !config.emergency;
+
+    /* v1.1.24 — while the 🍲 Restaurant (식당) preset is chosen, the shortcut
+       banner right below the preset strip is highlighted (it points to the
+       diet & allergy card + AI photo check at the top of the Snap tab). */
+    var dietShortcut = $('#dietShortcut');
+    if (dietShortcut) dietShortcut.classList.toggle('is-food', preset.id === 'food');
   }
   function renderMods() {
     var row = $('#modifierPills');
@@ -2751,6 +2757,22 @@
     $('#btnSlow').addEventListener('click', function () { speakCurrent(state.current, this, 0.7); });
     $('#btnFullscreen').addEventListener('click', function () { openFullscreen(state.current); });
     $('#btnEmergencyFullscreen').addEventListener('click', function () { openFullscreen(state.current); });
+
+    /* v1.1.24 — the banner under the preset strip jumps to the Snap tab and
+       scrolls smoothly to the diet & allergy card (#dietCard) at its top. */
+    var dietShortcutBtn = $('#dietShortcutBtn');
+    if (dietShortcutBtn) {
+      dietShortcutBtn.addEventListener('click', function () {
+        activateTab('snap', { scroll: false });
+        var dietCard = $('#dietCard');
+        if (!dietCard) return;
+        window.requestAnimationFrame(function () {
+          dietCard.scrollIntoView({ behavior: 'smooth', block: 'start' });
+          dietCard.classList.add('is-flash');
+          window.setTimeout(function () { dietCard.classList.remove('is-flash'); }, 1600);
+        });
+      });
+    }
 
     if ('speechSynthesis' in window) {
       refreshVoices();
@@ -3639,6 +3661,353 @@
         toast('Polaroid deleted');
       });
     });
+  }
+
+  /* ========================================================================
+   * 14b. v1.1.23 — Diet & allergy check (Snap tab): chips → Korean sentence,
+   *      optional AI photo check with a free Gemini key, Pickle invite box.
+   * ====================================================================== */
+  var DIET_STORE_KEY = 'kpass.diet.v1';
+  var DIET_KEY_STORE = 'kpass.gemini.key.v1';
+  var DIET_GEMINI_MODEL = 'gemini-2.5-flash';
+  var DIET_GEMINI_ENDPOINT = 'https://generativelanguage.googleapis.com/v1beta/models/' + DIET_GEMINI_MODEL + ':generateContent';
+
+  /* id → Korean staff sentence + wording for the AI prompt. Array order is sentence order. */
+  var DIET_DEFS = [
+    { id: 'vegetarian', ko: '저는 채식합니다. 고기·생선·해산물·육수를 빼 주세요.', prompt: '채식 (고기·생선·해산물·육수 제외)' },
+    { id: 'vegan', ko: '저는 비건(완전 채식)입니다. 고기·생선·해산물·달걀·유제품·꿀을 빼 주세요.', prompt: '비건 (고기·생선·해산물·달걀·유제품·꿀 제외)' },
+    { id: 'pork', ko: '돼지고기(삼겹살·햄·베이컨·육수 포함)를 빼 주세요.', prompt: '돼지고기 제외 (삼겹살·햄·베이컨·육수 포함)' },
+    { id: 'beef', ko: '소고기(육수 포함)를 빼 주세요.', prompt: '소고기 제외 (육수 포함)' },
+    { id: 'shellfish', ko: '해산물·갑각류(새우·게·조개·굴·오징어)와 해물 육수를 빼 주세요.', prompt: '해산물·갑각류 제외 (새우·게·조개·굴·오징어·해물 육수)' },
+    { id: 'nuts', ko: '견과류·땅콩 알레르기가 있어요. 빼 주세요.', prompt: '견과류·땅콩 알레르기 (빼 주세요)' },
+    { id: 'dairy', ko: '유제품(우유·치즈·버터)과 달걀 알레르기가 있어요. 빼 주세요.', prompt: '유제품·달걀 알레르기 (우유·치즈·버터·달걀 빼 주세요)' },
+    { id: 'gluten', ko: '글루텐(밀가루·면·빵·간장) 알레르기가 있어요. 빼 주세요.', prompt: '글루텐 알레르기 (밀가루·면·빵·간장 빼 주세요)' },
+    { id: 'spicy', ko: '맵지 않게 해 주세요. 고춧가루·고추장·매운 양념을 빼 주세요.', prompt: '매운맛 제외 (고춧가루·고추장·매운 양념 빼 주세요)' }
+  ];
+
+  var dietSelected = []; /* selected ids, in chip order */
+  var dietPhoto = { dataUrl: '', mime: 'image/jpeg', busy: false };
+
+  function dietDef(id) {
+    for (var i = 0; i < DIET_DEFS.length; i++) if (DIET_DEFS[i].id === id) return DIET_DEFS[i];
+    return null;
+  }
+
+  function dietOrderIds() {
+    return DIET_DEFS.map(function (d) { return d.id; });
+  }
+
+  /* Auto-composed Korean sentence to show staff — works fully offline. */
+  function dietKoreanSentence(ids) {
+    if (!ids || !ids.length) return '';
+    var hasVegan = ids.indexOf('vegan') !== -1;
+    var lines = DIET_DEFS.filter(function (d) {
+      if (ids.indexOf(d.id) === -1) return false;
+      if (hasVegan && d.id === 'vegetarian') return false; /* vegan already covers it */
+      return true;
+    }).map(function (d) { return d.ko; });
+    return lines.join(' ');
+  }
+
+  function dietLoadSelection() {
+    var saved = storage.get(DIET_STORE_KEY, []);
+    if (!Array.isArray(saved)) return [];
+    return dietOrderIds().filter(function (id) { return saved.indexOf(id) !== -1; });
+  }
+
+  function dietSaveSelection() {
+    storage.set(DIET_STORE_KEY, dietSelected.slice());
+  }
+
+  function dietRenderPhrase() {
+    var ko = $('#dietPhraseKo');
+    var box = $('#dietPhraseBox');
+    var empty = $('#dietEmpty');
+    if (!ko || !box) return;
+    var sentence = dietKoreanSentence(dietSelected);
+    ko.textContent = sentence;
+    box.hidden = !sentence;
+    if (empty) empty.hidden = !!sentence;
+  }
+
+  function dietToggleChip(btn) {
+    var id = btn.getAttribute('data-diet');
+    if (!dietDef(id)) return;
+    var on = btn.getAttribute('aria-pressed') !== 'true';
+    btn.setAttribute('aria-pressed', on ? 'true' : 'false');
+    btn.classList.toggle('is-on', on);
+    var idx = dietSelected.indexOf(id);
+    if (on && idx === -1) dietSelected.push(id);
+    if (!on && idx !== -1) dietSelected.splice(idx, 1);
+    dietSelected = dietOrderIds().filter(function (x) { return dietSelected.indexOf(x) !== -1; });
+    dietSaveSelection();
+    dietRenderPhrase();
+  }
+
+  function dietStatus(msg, kind) {
+    var node = $('#dietAiStatus');
+    if (!node) return;
+    node.textContent = msg || '';
+    node.className = 'diet-status' + (kind ? ' is-' + kind : '');
+  }
+
+  function dietReadFile(file) {
+    return new Promise(function (resolve, reject) {
+      var fr = new FileReader();
+      fr.onload = function () { resolve(String(fr.result)); };
+      fr.onerror = function () { reject(new Error('read failed')); };
+      fr.readAsDataURL(file);
+    });
+  }
+
+  function dietShrink(dataUrl) {
+    return new Promise(function (resolve) {
+      var img = new Image();
+      img.onload = function () {
+        try {
+          var max = 1600;
+          var k = Math.min(1, max / Math.max(img.width, img.height));
+          var cv = document.createElement('canvas');
+          cv.width = Math.max(1, Math.round(img.width * k));
+          cv.height = Math.max(1, Math.round(img.height * k));
+          var g = cv.getContext('2d');
+          g.drawImage(img, 0, 0, cv.width, cv.height);
+          resolve(cv.toDataURL('image/jpeg', 0.85));
+        } catch (e) { resolve(dataUrl); }
+      };
+      img.onerror = function () { resolve(dataUrl); };
+      img.src = dataUrl;
+    });
+  }
+
+  function dietParseJson(text) {
+    if (!text) return null;
+    var t = String(text).trim().replace(/^```(?:json)?/i, '').replace(/```$/, '').trim();
+    var a = t.indexOf('{');
+    var b = t.lastIndexOf('}');
+    if (a >= 0 && b > a) t = t.slice(a, b + 1);
+    try { return JSON.parse(t); } catch (e) { return null; }
+  }
+
+  function dietPrompt() {
+    var lang = (window.KPassI18n && window.KPassI18n.lang) || 'en';
+    var langName = lang === 'ko' ? '한국어' : lang === 'ja' ? '일본어(日本語)' : lang === 'zh' ? '중국어 간체(简体中文)' : '영어(English)';
+    var picked = DIET_DEFS.filter(function (d) { return dietSelected.indexOf(d.id) !== -1; }).map(function (d) { return d.prompt; });
+    var restrictions = picked.length ? picked.join(', ') : '지정 없음 (특별한 제한 없이 사진 속 음식·메뉴를 설명)';
+    return '너는 한국을 여행하는 외국인의 식단·알레르기 판독 보조다. 첨부한 사진(음식, 메뉴판, 포장지, 성분표)을 보고 사용자가 피하는 항목에 비추어 판독하라.\n' +
+      '사용자가 피하는 항목: ' + restrictions + '\n' +
+      '규칙:\n' +
+      '- 사진에서 읽히지 않거나 불확실한 부분은 추측하지 말고 summary에 그렇다고 적어라.\n' +
+      '- verdict는 조건과 비교한 안전 여부: "safe"(안전) / "caution"(주의·직원 확인 필요) / "avoid"(불가·해당 재료가 들어 있음). 지정한 항목이 없으면 ""(빈 문자열).\n' +
+      '- suspects: 조건에 걸릴 수 있는 의심 재료 목록 (없으면 []).\n' +
+      '- recommended: 이 조건에서 주문할 만한 메뉴나 대안 (최대 4개).\n' +
+      '- order_ko: 직원에게 보여줄 자연스러운 한국어 주문·확인 문장 (반드시 한국어, 한두 문장).\n' +
+      '- summary, suspects, recommended는 ' + langName + '로 작성하라. order_ko만 한국어.\n' +
+      'JSON만 출력: {"verdict":"safe|caution|avoid","summary":"...","suspects":["..."],"recommended":["..."],"order_ko":"..."}';
+  }
+
+  function dietRenderResult(parsed) {
+    var box = $('#dietAiResult');
+    if (!box) return;
+    clear(box);
+    var verdict = String(parsed.verdict || '').toLowerCase();
+    if (verdict === 'safe' || verdict === 'caution' || verdict === 'avoid') {
+      var label = verdict === 'safe' ? '✅ Safe' : verdict === 'caution' ? '⚠️ Caution' : '⛔ Avoid';
+      box.appendChild(el('p', { class: 'diet-verdict is-' + verdict, text: label }));
+    }
+    var summary = parsed.summary ? String(parsed.summary) : '';
+    if (summary) box.appendChild(el('p', { class: 'diet-summary', text: summary }));
+
+    var suspects = (Array.isArray(parsed.suspects) ? parsed.suspects : []).map(String).filter(Boolean);
+    box.appendChild(el('div', { class: 'diet-result-block' }, [
+      el('h4', { class: 'diet-result-head', text: 'Suspected ingredients' }),
+      suspects.length
+        ? el('ul', { class: 'diet-result-list' }, suspects.map(function (s) { return el('li', { text: s }); }))
+        : el('p', { class: 'diet-result-none', text: 'None spotted' })
+    ]));
+
+    var recs = (Array.isArray(parsed.recommended) ? parsed.recommended : []).map(String).filter(Boolean);
+    if (recs.length) {
+      box.appendChild(el('div', { class: 'diet-result-block' }, [
+        el('h4', { class: 'diet-result-head', text: 'Recommended menu' }),
+        el('ul', { class: 'diet-result-list' }, recs.map(function (s) { return el('li', { text: s }); }))
+      ]));
+    }
+
+    var order = parsed.order_ko ? String(parsed.order_ko) : '';
+    if (order) {
+      box.appendChild(el('div', { class: 'diet-order' }, [
+        el('h4', { class: 'diet-result-head', text: 'Korean order phrase' }),
+        el('p', { class: 'diet-order-ko', lang: 'ko', translate: 'no', text: order }),
+        el('div', { class: 'diet-phrase-actions' }, [
+          el('button', { class: 'btn btn-secondary diet-phrase-btn', type: 'button', id: 'dietOrderSpeak', text: '🔊 Listen' }),
+          el('button', { class: 'btn btn-secondary diet-phrase-btn', type: 'button', id: 'dietOrderCopy', text: '📋 Copy Korean' })
+        ])
+      ]));
+    }
+
+    box.hidden = false;
+    var speakBtn = $('#dietOrderSpeak');
+    var copyBtn = $('#dietOrderCopy');
+    if (speakBtn && order) speakBtn.addEventListener('click', function () { speakKorean(order, speakBtn); });
+    if (copyBtn && order) copyBtn.addEventListener('click', function () { copyText(order); });
+  }
+
+  function dietRunGemini() {
+    if (dietPhoto.busy) return;
+    var keyEl = $('#dietGemKey');
+    var runBtn = $('#dietAiRun');
+    var key = keyEl ? keyEl.value.trim() : '';
+
+    /* v1.1.23 — AI photo check needs the internet and uses data; say so when offline. */
+    if (navigator.onLine === false) {
+      dietStatus('You’re offline — the AI photo check needs an internet connection (Wi-Fi or mobile data). The diet & allergy card still works offline.', 'warn');
+      return;
+    }
+    if (!key) {
+      dietStatus('Enter your free Gemini API key first.', 'warn');
+      if (keyEl) keyEl.focus();
+      return;
+    }
+    if (!dietPhoto.dataUrl) {
+      dietStatus('Choose a food photo first.', 'warn');
+      return;
+    }
+
+    dietPhoto.busy = true;
+    if (runBtn) { runBtn.disabled = true; runBtn.setAttribute('aria-busy', 'true'); }
+    var resultBox = $('#dietAiResult');
+    if (resultBox) resultBox.hidden = true;
+    dietStatus('Reading the photo…');
+    try { window.localStorage.setItem(DIET_KEY_STORE, key); } catch (e) { /* ignore */ }
+
+    dietShrink(dietPhoto.dataUrl).then(function (dataUrl) {
+      var comma = dataUrl.indexOf(',');
+      var b64 = comma >= 0 ? dataUrl.slice(comma + 1) : '';
+      var mime = (dataUrl.match(/^data:([^;]+);/) || [])[1] || 'image/jpeg';
+      return fetch(DIET_GEMINI_ENDPOINT + '?key=' + encodeURIComponent(key), {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({
+          contents: [{ parts: [{ text: dietPrompt() }, { inline_data: { mime_type: mime, data: b64 } }] }],
+          generationConfig: { temperature: 0, responseMimeType: 'application/json' }
+        })
+      });
+    }).then(function (res) {
+      if (!res.ok) {
+        if (res.status === 400 || res.status === 403) {
+          dietStatus('The API key isn’t valid or can’t be used — please check it and try again.', 'warn');
+        } else if (res.status === 429) {
+          dietStatus('You reached the free usage limit — wait a moment and try again.', 'warn');
+        } else {
+          dietStatus('AI service error (HTTP ' + res.status + ')', 'warn');
+        }
+        return null;
+      }
+      return res.text().then(function (body) {
+        var json = null;
+        try { json = JSON.parse(body); } catch (e) { json = null; }
+        var cand = json && json.candidates && json.candidates[0];
+        var parts = (cand && cand.content && cand.content.parts) || [];
+        var text = parts.map(function (p) { return p.text || ''; }).join('');
+        var parsed = dietParseJson(text);
+        if (!parsed) {
+          dietStatus('Couldn’t read the photo. Try a clearer, straight-on shot.', 'warn');
+          return;
+        }
+        dietRenderResult(parsed);
+        dietStatus('');
+      });
+    }).catch(function () {
+      dietStatus('Couldn’t reach the AI service. If you opened this app inside Pickle, it blocks outside connections — attach the photo in the Pickle chat instead (see the Pickle box below).', 'warn');
+    }).then(function () {
+      dietPhoto.busy = false;
+      if (runBtn) { runBtn.disabled = false; runBtn.removeAttribute('aria-busy'); }
+    });
+  }
+
+  function dietTakeFile(input) {
+    var picked = input && input.files && input.files[0];
+    if (!picked) return;
+    if (picked.type && picked.type.indexOf('image/') !== 0) {
+      dietStatus('That file is not a photo.', 'warn');
+      return;
+    }
+    var img = $('#dietPreviewImg');
+    var prev = $('#dietPreview');
+    var runBtn = $('#dietAiRun');
+    dietReadFile(picked).then(function (dataUrl) {
+      dietPhoto.dataUrl = dataUrl;
+      var m = /^data:([^;]+);/.exec(dataUrl);
+      dietPhoto.mime = (m && m[1]) || picked.type || 'image/jpeg';
+      if (img) img.src = dataUrl;
+      if (prev) prev.hidden = false;
+      if (runBtn) runBtn.disabled = false;
+      dietStatus('Photo ready — tap “Check this photo”.');
+    }).catch(function () {
+      dietPhoto.dataUrl = '';
+      dietStatus('Could not read that photo. Try another one.', 'warn');
+    });
+  }
+
+  function initDiet() {
+    var card = $('#dietCard');
+    if (!card) return;
+
+    dietSelected = dietLoadSelection();
+    $$('.diet-chip', card).forEach(function (btn) {
+      var id = btn.getAttribute('data-diet');
+      var on = dietSelected.indexOf(id) !== -1;
+      btn.setAttribute('aria-pressed', on ? 'true' : 'false');
+      btn.classList.toggle('is-on', on);
+      btn.addEventListener('click', function () { dietToggleChip(btn); });
+    });
+    dietRenderPhrase();
+
+    var speakBtn = $('#dietPhraseSpeak');
+    if (speakBtn) speakBtn.addEventListener('click', function () {
+      var ko = $('#dietPhraseKo');
+      if (ko && ko.textContent) speakKorean(ko.textContent, speakBtn);
+    });
+    var copyBtn = $('#dietPhraseCopy');
+    if (copyBtn) copyBtn.addEventListener('click', function () {
+      var ko = $('#dietPhraseKo');
+      if (ko && ko.textContent) copyText(ko.textContent);
+    });
+
+    /* Free Gemini key — stays in this browser only. */
+    var keyEl = $('#dietGemKey');
+    if (keyEl) {
+      try {
+        var savedKey = window.localStorage.getItem(DIET_KEY_STORE);
+        if (savedKey) keyEl.value = savedKey;
+      } catch (e) { /* ignore */ }
+      keyEl.addEventListener('change', function () {
+        var v = keyEl.value.trim();
+        try {
+          if (v) window.localStorage.setItem(DIET_KEY_STORE, v);
+          else window.localStorage.removeItem(DIET_KEY_STORE);
+        } catch (e) { /* ignore */ }
+      });
+    }
+
+    /* Pickle invite button — config.js → pickleInviteUrl (https only). */
+    var invite = $('#dietPickleInvite');
+    if (invite) {
+      var cfg = window.KPASS_CONFIG || {};
+      var url = typeof cfg.pickleInviteUrl === 'string' ? cfg.pickleInviteUrl.trim() : '';
+      if (/^https:\/\/[^\s]+$/i.test(url)) {
+        invite.href = url;
+        invite.hidden = false;
+      } else {
+        invite.hidden = true;
+      }
+    }
+
+    var fileEl = $('#dietPhotoFile');
+    if (fileEl) fileEl.addEventListener('change', function () { dietTakeFile(fileEl); });
+    var runBtn = $('#dietAiRun');
+    if (runBtn) runBtn.addEventListener('click', dietRunGemini);
   }
 
   function initSnap() {
@@ -5267,6 +5636,7 @@
     initApps();
     initChecklist();
     initAirport();
+    initDiet();
     initSnap();
     initNearby();
     initQuickCards();

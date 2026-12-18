@@ -2240,3 +2240,336 @@ body.snap-share-open { overflow: hidden; }
   gap: 7px;
 }
 .fs-btn-emergency[hidden] { display: none; }
+
+/* ==========================================================================
+ * v1.1.23 — Snap tab: diet & allergy check · AI photo check · Pickle invite
+ * v1.1.25 — compact spacing (feedback #6845): tighter card padding, 3-column
+ *           chip grid so the 9 choices line up without empty cells, and less
+ *           air between the title, help line, Pickle box and key check.
+ * ========================================================================== */
+.diet-card {
+  display: grid;
+  gap: 9px;
+  margin: 0 0 14px;
+  padding: 13px 12px 12px;
+  border-radius: var(--radius-lg);
+  border: 1px solid var(--line);
+  background: var(--surface);
+  box-shadow: var(--card-shadow);
+}
+.diet-head { display: grid; gap: 1px; }
+.diet-title { margin: 0; font-size: 17px; line-height: 1.25; font-weight: 800; color: var(--ink); }
+.diet-lead { margin: 0; font-size: 12.5px; line-height: 1.45; color: var(--muted); }
+
+.diet-chips {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 6px;
+}
+.diet-chip {
+  appearance: none;
+  -webkit-appearance: none;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 4px;
+  min-height: 44px;
+  padding: 5px 6px;
+  border: 1.5px solid var(--line-strong);
+  border-radius: 999px;
+  background: var(--surface-3);
+  color: var(--ink);
+  font-size: 12px;
+  font-weight: 700;
+  line-height: 1.2;
+  text-align: center;
+  overflow-wrap: anywhere;
+  cursor: pointer;
+  transition: background 0.15s ease, border-color 0.15s ease, color 0.15s ease, transform 0.08s ease;
+}
+.diet-chip:hover { border-color: var(--brand); }
+.diet-chip:active { transform: translateY(1px); }
+.diet-chip.is-on,
+.diet-chip[aria-pressed="true"] {
+  background: var(--brand);
+  border-color: var(--brand);
+  color: var(--brand-ink);
+}
+
+.diet-phrase {
+  padding: 10px 12px 9px;
+  border-radius: 14px;
+  border: 1.5px solid var(--brand);
+  background: var(--brand-soft);
+}
+.diet-phrase-label {
+  margin: 0 0 3px;
+  font-size: 11px;
+  font-weight: 800;
+  letter-spacing: 0.05em;
+  text-transform: uppercase;
+  color: var(--brand);
+}
+.diet-phrase-ko {
+  margin: 0 0 8px;
+  font-family: var(--font-ko);
+  font-size: 18px;
+  line-height: 1.45;
+  font-weight: 800;
+  color: var(--ink);
+  word-break: keep-all;
+  overflow-wrap: anywhere;
+  user-select: text;
+  -webkit-user-select: text;
+}
+.diet-phrase-actions { display: flex; flex-wrap: wrap; gap: 6px; }
+.diet-phrase-btn { min-height: 44px; padding: 8px 12px; font-size: 12.5px; }
+
+.diet-empty { margin: 0; font-size: 11.5px; line-height: 1.45; color: var(--muted); }
+
+.diet-ai {
+  display: grid;
+  gap: 8px;
+  padding: 11px 10px 10px;
+  border-radius: 15px;
+  border: 1px dashed var(--line-strong);
+  background: var(--surface-3);
+}
+.diet-ai-title { margin: 0; font-size: 14.5px; line-height: 1.3; font-weight: 800; color: var(--ink); }
+.diet-ai-lead { margin: 0; font-size: 12px; line-height: 1.45; color: var(--ink-soft); }
+.diet-ai-help {
+  margin: 0;
+  padding: 7px 9px;
+  border-radius: 10px;
+  background: var(--warn-soft);
+  color: var(--warn);
+  font-size: 11.5px;
+  line-height: 1.4;
+  font-weight: 700;
+}
+
+.diet-key { display: grid; gap: 3px; }
+.diet-key-label { font-size: 12px; font-weight: 800; color: var(--ink-soft); }
+.diet-key-row { display: flex; flex-wrap: wrap; align-items: center; gap: 6px; }
+.diet-key-input {
+  flex: 1 1 170px;
+  min-width: 0;
+  min-height: 44px;
+  padding: 10px 12px;
+  border: 1.5px solid var(--line-strong);
+  border-radius: 12px;
+  background: var(--surface);
+  color: var(--ink);
+  font-size: 14px;
+}
+.diet-key-link { font-size: 12px; font-weight: 800; color: var(--brand); white-space: nowrap; }
+.diet-key-hint { margin: 0; font-size: 11px; line-height: 1.4; color: var(--muted); }
+
+.diet-upload {
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 7px;
+  min-height: 44px;
+  border: 1.5px dashed var(--line-strong);
+  border-radius: 13px;
+  background: var(--surface);
+  color: var(--ink);
+  font-size: 13.5px;
+  font-weight: 800;
+  cursor: pointer;
+}
+.diet-upload:hover { border-color: var(--brand); }
+.diet-upload input { position: absolute; width: 1px; height: 1px; opacity: 0; pointer-events: none; }
+.diet-preview { border-radius: 13px; overflow: hidden; background: var(--surface-2); }
+.diet-preview img { display: block; width: 100%; max-height: 230px; object-fit: contain; }
+.diet-run { width: 100%; }
+.diet-run:disabled { opacity: 0.45; cursor: not-allowed; }
+
+.diet-status { margin: 0; font-size: 12.5px; font-weight: 700; line-height: 1.5; color: var(--ink-soft); }
+.diet-status:empty { display: none; }
+.diet-status.is-warn { color: var(--warn); }
+.diet-status.is-ok { color: var(--ok); }
+
+.diet-result {
+  display: grid;
+  gap: 10px;
+  padding: 12px;
+  border-radius: 14px;
+  border: 1px solid var(--line);
+  background: var(--surface);
+}
+.diet-verdict {
+  justify-self: start;
+  margin: 0;
+  padding: 5px 12px;
+  border-radius: 999px;
+  font-size: 14px;
+  font-weight: 800;
+  line-height: 1.3;
+}
+.diet-verdict.is-safe { background: var(--ok-soft); color: var(--ok); }
+.diet-verdict.is-caution { background: var(--warn-soft); color: var(--warn); }
+.diet-verdict.is-avoid { background: var(--bad-soft); color: var(--bad); }
+.diet-summary { margin: 0; font-size: 13.5px; line-height: 1.55; color: var(--ink); }
+.diet-result-block { display: grid; gap: 4px; }
+.diet-result-head {
+  margin: 0;
+  font-size: 12px;
+  font-weight: 800;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  color: var(--muted);
+}
+.diet-result-list { margin: 0; padding-left: 18px; font-size: 13px; line-height: 1.55; color: var(--ink); }
+.diet-result-list li { margin: 0 0 2px; }
+.diet-result-none { margin: 0; font-size: 13px; color: var(--muted); }
+.diet-order { display: grid; gap: 6px; padding: 12px; border-radius: 12px; background: var(--brand-soft); }
+.diet-order-ko {
+  margin: 0;
+  font-family: var(--font-ko);
+  font-size: 19px;
+  line-height: 1.5;
+  font-weight: 800;
+  color: var(--ink);
+  word-break: keep-all;
+  overflow-wrap: anywhere;
+  user-select: text;
+  -webkit-user-select: text;
+}
+
+.diet-disclaimer { margin: 0; font-size: 11.5px; line-height: 1.45; color: var(--warn); font-weight: 700; }
+
+.diet-pickle {
+  display: grid;
+  gap: 5px;
+  padding: 10px;
+  border-radius: 12px;
+  border: 1px solid var(--line);
+  background: var(--surface);
+}
+.diet-pickle-title { margin: 0; font-size: 13px; font-weight: 800; color: var(--ink); }
+.diet-pickle-body { margin: 0; font-size: 12px; line-height: 1.45; color: var(--ink-soft); }
+.diet-pickle-btn {
+  margin-top: 2px;
+  width: 100%;
+  min-height: 44px;
+  background: var(--surface-2);
+  color: var(--ink);
+  border: 1px solid var(--line-strong);
+  font-size: 13.5px;
+}
+.diet-pickle-btn:hover { border-color: var(--brand); color: var(--brand); }
+
+/* ==========================================================================
+ * v1.1.24 — Cards tab: shortcut banner to the Snap tab diet & allergy card
+ * (sits right under the preset strip, near the 🍲 Restaurant / 식당 category)
+ * v1.1.25 — compact one-row form (#6845): 🥗 icon · two short lines · button,
+ *           so the banner no longer leaves an empty block beside the button and
+ *           the “Where to?” input stays close to the preset strip.
+ * ========================================================================== */
+.diet-shortcut {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  margin: 0 0 10px;
+  padding: 8px 10px 8px 11px;
+  border-radius: 14px;
+  border: 1.5px solid var(--brand);
+  background: var(--brand-soft);
+  box-shadow: 0 1px 2px rgba(20, 24, 33, 0.04);
+  transition: box-shadow 0.2s ease;
+}
+.diet-shortcut.is-food {
+  box-shadow: 0 0 0 4px var(--brand-soft), 0 1px 2px rgba(20, 24, 33, 0.04);
+}
+.diet-shortcut-icon { flex: none; font-size: 20px; line-height: 1; }
+.diet-shortcut-copy {
+  flex: 1 1 auto;
+  min-width: 0;
+  display: grid;
+  gap: 1px;
+  align-content: center;
+}
+.diet-shortcut-title {
+  font-size: 12.5px;
+  line-height: 1.35;
+  font-weight: 800;
+  color: var(--ink);
+  word-break: keep-all;
+  overflow-wrap: anywhere;
+}
+.diet-shortcut-hint {
+  font-size: 11.5px;
+  line-height: 1.35;
+  font-weight: 600;
+  color: var(--muted);
+  word-break: keep-all;
+  overflow-wrap: anywhere;
+}
+.diet-shortcut-btn {
+  flex: none;
+  align-self: center;
+  min-height: 44px;
+  padding: 8px 12px;
+  font-size: 12.5px;
+  white-space: nowrap;
+}
+/* When the shortcut lands on the Snap tab, the diet card is scrolled clear of
+   the sticky top bar and flashes briefly so the eye finds it. */
+#dietCard { scroll-margin-top: 76px; }
+.diet-card.is-flash {
+  border-color: var(--brand);
+  box-shadow: 0 0 0 3px var(--brand-soft), var(--card-shadow);
+}
+
+/* v1.1.24 — in the AI check area, the Pickle invite is now the primary route
+   (top of the card) and the free Gemini API key check sits below it. */
+.diet-pickle {
+  border: 1.5px solid var(--brand);
+  background: var(--brand-soft);
+  box-shadow: 0 1px 2px rgba(20, 24, 33, 0.04);
+}
+.diet-pickle-title { font-size: 14px; }
+.diet-pickle-btn {
+  background: var(--brand);
+  color: var(--brand-ink);
+  border: 0;
+  font-size: 14px;
+}
+.diet-pickle-btn:hover { filter: brightness(1.06); color: var(--brand-ink); }
+.diet-or {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin: 0;
+  font-size: 11.5px;
+  font-weight: 800;
+  line-height: 1.35;
+  color: var(--muted);
+  text-align: center;
+}
+.diet-or::before,
+.diet-or::after {
+  content: "";
+  flex: 1 1 8px;
+  min-width: 8px;
+  height: 1px;
+  background: var(--line-strong);
+}
+
+/* v1.1.25 — narrow phones (320 px): two chips per row keep the labels whole,
+   and the last one takes the full row so no empty cell is left behind. */
+@media (max-width: 359px) {
+  .diet-chips { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .diet-chip:last-child { grid-column: 1 / -1; }
+  .diet-shortcut-title { font-size: 12px; }
+  .diet-shortcut-hint { font-size: 11px; }
+  .diet-shortcut-btn { padding: 8px 10px; font-size: 12px; }
+}
+
+@media (min-width: 560px) {
+  .diet-chips { display: flex; flex-wrap: wrap; gap: 6px; }
+  .diet-chip { font-size: 12.5px; }
+}

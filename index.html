@@ -314,6 +314,17 @@
 
       <div class="preset-strip" id="presetStrip" role="group" aria-label="Choose a situation"></div>
 
+      <!-- v1.1.25 — food/restaurant shortcut: points to the diet & allergy card + AI photo check at the top of the Snap tab.
+           Compact one-row layout (icon · two short lines · button) so it does not push the “Where to?” input down (#6845). -->
+      <aside class="diet-shortcut" id="dietShortcut" aria-label="Allergy &amp; vegetarian card shortcut">
+        <span class="diet-shortcut-icon" aria-hidden="true">🥗</span>
+        <span class="diet-shortcut-copy">
+          <span class="diet-shortcut-title" id="dietShortcutText">Allergy &amp; vegetarian guide card</span>
+          <span class="diet-shortcut-hint" id="dietShortcutHint">Food · menu AI check is at the top of the [📷 Snap] tab, bottom right</span>
+        </span>
+        <button class="btn btn-primary diet-shortcut-btn" type="button" id="dietShortcutBtn">Go there →</button>
+      </aside>
+
       <div class="cards-layout">
         <div class="cards-controls">
           <div class="control-card">
@@ -921,6 +932,69 @@
         <h1 class="panel-title">Snap it, keep it, show it.</h1>
         <p class="lead">Take a photo with your phone camera, write one line on it and keep it as a polaroid — the dish you loved, the shop front you need to find again, the room number. Everything stays on this device: no account, no upload.</p>
       </header>
+
+      <!-- v1.1.23 — diet & allergy chips (works offline) + Korean sentence for staff + AI photo check + Pickle invite -->
+      <section class="diet-card" id="dietCard" aria-labelledby="dietTitle">
+        <div class="diet-head">
+          <h2 class="diet-title" id="dietTitle"><span aria-hidden="true">🥗</span> <span>Diet &amp; allergy check</span></h2>
+          <p class="diet-lead">Tap what you avoid — works offline and makes a Korean sentence to show restaurant staff.</p>
+        </div>
+
+        <div class="diet-chips" id="dietChips" role="group" aria-label="Diet and allergy choices">
+          <button class="diet-chip" type="button" data-diet="vegetarian" aria-pressed="false"><span aria-hidden="true">🥬</span> <span>Vegetarian</span></button>
+          <button class="diet-chip" type="button" data-diet="vegan" aria-pressed="false"><span aria-hidden="true">🌱</span> <span>Vegan</span></button>
+          <button class="diet-chip" type="button" data-diet="pork" aria-pressed="false"><span aria-hidden="true">🐖</span> <span>No pork</span></button>
+          <button class="diet-chip" type="button" data-diet="beef" aria-pressed="false"><span aria-hidden="true">🐄</span> <span>No beef</span></button>
+          <button class="diet-chip" type="button" data-diet="shellfish" aria-pressed="false"><span aria-hidden="true">🦐</span> <span>Shellfish</span></button>
+          <button class="diet-chip" type="button" data-diet="nuts" aria-pressed="false"><span aria-hidden="true">🥜</span> <span>Nuts</span></button>
+          <button class="diet-chip" type="button" data-diet="dairy" aria-pressed="false"><span aria-hidden="true">🥛</span> <span>Dairy &amp; egg</span></button>
+          <button class="diet-chip" type="button" data-diet="gluten" aria-pressed="false"><span aria-hidden="true">🌾</span> <span>Gluten</span></button>
+          <button class="diet-chip" type="button" data-diet="spicy" aria-pressed="false"><span aria-hidden="true">🌶️</span> <span>No spicy</span></button>
+        </div>
+
+        <div class="diet-phrase" id="dietPhraseBox" hidden>
+          <p class="diet-phrase-label">Show this to restaurant staff</p>
+          <p class="diet-phrase-ko" id="dietPhraseKo" lang="ko" translate="no"></p>
+          <div class="diet-phrase-actions">
+            <button class="btn btn-secondary diet-phrase-btn" type="button" id="dietPhraseSpeak">🔊 Listen</button>
+            <button class="btn btn-secondary diet-phrase-btn" type="button" id="dietPhraseCopy">📋 Copy Korean</button>
+          </div>
+        </div>
+        <p class="diet-empty" id="dietEmpty">Pick any item that applies to you — the Korean sentence appears here right away.</p>
+
+        <div class="diet-ai" id="dietAi">
+          <h3 class="diet-ai-title" id="dietAiTitle"><span aria-hidden="true">📷</span> <span>AI check: food · menu · ingredient label</span></h3>
+          <p class="diet-ai-lead">Snap a photo of a dish, menu board or ingredient label — ask Pickle first, or check it yourself below with a free Google Gemini API key.</p>
+          <p class="diet-ai-help" id="dietAiHelp"><span aria-hidden="true">📶</span> <span>The diet &amp; allergy card and basic features work offline, but the AI photo check needs an internet connection (Wi-Fi or mobile data) and uses data.</span></p>
+
+          <!-- v1.1.24 — Pickle first (primary), the free Gemini API key check below (secondary). -->
+          <div class="diet-pickle" id="dietPickle">
+            <p class="diet-pickle-title"><span aria-hidden="true">🤖</span> <span>Want to use it right away without an API key?</span></p>
+            <p class="diet-pickle-body">Install the Pickle (AI assistant) app and send just one photo of the dish or menu — it tells you right away whether it fits your allergies or vegetarian diet.</p>
+            <a class="btn btn-primary diet-pickle-btn" id="dietPickleInvite" href="https://pickle.com/" target="_blank" rel="noopener noreferrer" hidden><span>Open Pickle</span><span aria-hidden="true"> ↗</span></a>
+          </div>
+
+          <div class="diet-or" role="separator"><span>Or check it yourself with a free Gemini API key</span></div>
+
+          <div class="diet-key">
+            <label class="diet-key-label" for="dietGemKey">Gemini API key (free)</label>
+            <div class="diet-key-row">
+              <input class="diet-key-input" id="dietGemKey" type="password" autocomplete="off" spellcheck="false" placeholder="AIza..." aria-describedby="dietKeyHint">
+              <a class="diet-key-link" href="https://aistudio.google.com/app/apikey" target="_blank" rel="noopener noreferrer"><span>Get a free key</span><span aria-hidden="true"> ↗</span></a>
+            </div>
+            <p class="diet-key-hint" id="dietKeyHint">The key is saved only in this browser and is sent only to Google Gemini when you check a photo.</p>
+          </div>
+
+          <label class="diet-upload" for="dietPhotoFile"><span aria-hidden="true">🖼️</span> <span>Choose a photo</span>
+            <input id="dietPhotoFile" type="file" accept="image/*">
+          </label>
+          <div class="diet-preview" id="dietPreview" hidden><img id="dietPreviewImg" alt="Selected food photo preview"></div>
+          <button class="btn btn-primary diet-run" type="button" id="dietAiRun" disabled><span aria-hidden="true">🔎</span> <span>Check this photo</span></button>
+          <p class="diet-status" id="dietAiStatus" role="status" aria-live="polite"></p>
+          <div class="diet-result" id="dietAiResult" hidden aria-live="polite"></div>
+          <p class="diet-disclaimer">⚠️ AI checks are for reference only — for a serious allergy, always confirm with restaurant staff in person.</p>
+        </div>
+      </section>
 
       <div class="snap-board">
         <div class="snap-tools">

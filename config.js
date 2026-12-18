@@ -18,6 +18,17 @@ window.KPASS_CONFIG = {
    */
   supportUrl: "https://elferspark.gumroad.com/coffee",
 
+  /* v1.1.23 — Pickle invite link (diet/allergy AI photo check card, Snap tab).
+   *
+   * Shown in the “Want to use it right away without an API key?” box at the
+   * TOP of the food/menu AI check area (v1.1.24), as a button that opens the
+   * Pickle app page. Swap this URL for your own personal
+   * invite link (or App Store / Google Play link) whenever you have one — no
+   * other file needs to change. Leave empty ("") or non-https to hide the button
+   * (the box text stays).
+   */
+  pickleInviteUrl: "https://pickle.com/",
+
   /* Feedback & Update Requests — privacy-safe, no backend needed.
    *
    * Leave empty ("") and the app's Feedback dialog works as a copyable
