@@ -779,6 +779,9 @@ window.KPASS_I18N_DICT.ja = {
   "See transfers": "空港送迎を見る",
   "Seoul tours and attraction tickets — palaces, DMZ, shows and theme parks, booked before you go.": "ソウルのツアー・入場券 — 宮殿、DMZ、公演、テーマパークを事前予約。",
   "See Seoul tours": "ソウルのツアーを見る",
+  /* v1.1.22 — gentle $1 coffee support note in the feedback card */
+  "If K-FreePass helped your trip or you’d like to request a new feature, consider buying Koko a $1 coffee ☕ — every tiny tip keeps updates coming!": "旅のお役に立てたり新機能のリクエストがあるときは、Kokoに$1のコーヒーを1杯おごってもらえると嬉しいです ☕（小さな応援がアップデートの力になります！）",
+  "Buy Koko a $1 coffee": "Kokoに$1コーヒーをおごる",
 };
 window.KPASS_I18N_RULES = window.KPASS_I18N_RULES || {};
 window.KPASS_I18N_RULES.ja = [
