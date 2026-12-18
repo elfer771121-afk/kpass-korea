@@ -253,6 +253,18 @@ affiliate: [
 ```
 Rendered as a labelled card with `rel="sponsored noopener noreferrer"` and `target="_blank"`; no HTML injection (text + URL only).
 
+**Live partner cards (v1.1.21).** Two GetYourGuide partner links (partner ID `SSL59JP`, campaign `kpass-airport` / `kpass-transit`) are configured:
+
+| slot | where it appears | links to |
+|---|---|---|
+| `airport-tools` | Airport Mode, under the terminal results | [Incheon airport transfers search](https://www.getyourguide.com/s/?q=incheon%20airport%20transfer) — the single product URL redirects a Korea-based visitor to this same search page, so the search link is the one that opens for everyone (its first result is the ICN private transfer) |
+| `transit-tools` | Survival → Transit cheat sheet, under Climate Card vs T-money | [Seoul tours & attraction tickets](https://www.getyourguide.com/seoul-l197/) |
+| `checklist-top` | Checklist tab, under the six items — **reserved, still empty** | an eSIM partner, once one is approved |
+
+Disclosure: the footer carries a fourth “Privacy & disclaimer” point — *“Some partner links are affiliate links … you pay the same price.”* — in all four languages, and the privacy point was corrected from “no ads” to **“no ad networks, no profiles”** plus a sentence saying partner cookies are set only on the partner’s site after a tap. Keep the two in step: adding a partner card without that notice makes the footer untrue.
+
+Affiliate accounts (as of 2026-12-18): GetYourGuide partner portal `SSL59JP` (8 %, PayPal, no minimum — payment details and mandatory 2FA still to be completed by the account holder). Travelpayouts (one account for eSIM/Klook/Trip.com) is registered but gated behind installing the Travelpayouts Drive script on the live site, which this build deliberately does not do.
+
 ### ☕ Support link (optional, same file)
 
 A tip jar for the app itself, shown only when you set it:

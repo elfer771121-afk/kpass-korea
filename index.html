@@ -483,6 +483,9 @@
         <p class="check-done" id="checkDone" hidden><svg class="koko-mini" viewBox="0 0 220 220" aria-hidden="true"><use href="#koko"/></svg><span>All six done — you’re set. Enjoy Korea!</span></p>
         <button class="btn-text" id="checkReset" type="button">Reset checklist</button>
       </div>
+
+      <!-- PARTNER SLOT: reserved for an eSIM partner card (checklist item 1 is “data that can receive SMS”). Stays invisible until a config.js affiliate entry names this slot. -->
+      <aside class="ad-slot" data-ad-slot="checklist-top" aria-label="Sponsored" hidden></aside>
     </section>
 
     <!-- ================= TAB 4 · SURVIVAL & TRANSIT ================= -->
@@ -506,6 +509,8 @@
         <p class="feature-status" id="airportStatus" role="status">Pick a terminal below, or tap “Use my location” when you land. Location is used only on this device.</p>
         <div class="terminal-picker" id="terminalPicker" role="group" aria-label="Choose a terminal"></div>
         <div class="airport-groups" id="airportGroups"></div>
+        <!-- PARTNER SLOT: right under the terminal results, where a traveller decides how to get into Seoul. Hidden until a config.js affiliate entry uses this slot. -->
+        <aside class="ad-slot" data-ad-slot="airport-tools" aria-label="Sponsored" hidden></aside>
       </section>
 
       <!-- NEARBY ESSENTIALS (GPS) -->
@@ -823,6 +828,8 @@
           </article>
         </div>
         <p class="plan-verdict"><strong>Good to know:</strong> WOWPASS has a built-in T-money balance (topped up separately from its payment balance). Fares checked Dec 2026: subway ₩1,550, Seoul city bus ₩1,500.</p>
+        <!-- PARTNER SLOT: under the transit cheat sheet. Hidden until a config.js affiliate entry uses this slot. -->
+        <aside class="ad-slot" data-ad-slot="transit-tools" aria-label="Sponsored" hidden></aside>
       </section>
 
       <!-- TIPPING & TAX REFUNDS -->
@@ -976,7 +983,11 @@
         </li>
         <li>
           <strong>Privacy &amp; cookies.</strong>
-          <span>K-FreePass uses Google Analytics 4, which sets the _ga cookie, to count visits and countries in aggregate only — no ads, no profiles. Your Snap photos, checklist, cards, theme, language and last terminal choice stay in this browser on your device and are never uploaded, and location is used only when you tap “Use my location”.</span>
+          <span>K-FreePass uses Google Analytics 4, which sets the _ga cookie, to count visits and countries in aggregate only — no ad networks, no profiles. A few partner links may earn us a commission; those cookies are set only on the partner’s site, after you tap them. Your Snap photos, checklist, cards, theme, language and last terminal choice stay in this browser on your device and are never uploaded, and location is used only when you tap “Use my location”.</span>
+        </li>
+        <li>
+          <strong>Some partner links are affiliate links.</strong>
+          <span>Some “travel tools” links are affiliate links. If you book through them, K-FreePass may earn a small commission — you pay the same price.</span>
         </li>
       </ul>
     </section>

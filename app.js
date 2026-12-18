@@ -5217,7 +5217,11 @@
       }, [
         el('span', { class: 'affiliate-label', text: item.label || 'Partner' }),
         el('span', { class: 'affiliate-text', text: item.text || '' }),
-        item.cta ? el('span', { class: 'affiliate-cta', text: item.cta + ' ↗' }) : null
+        item.cta ? el('span', { class: 'affiliate-cta' }, [
+          el('span', { text: item.cta }),
+          /* the arrow stays outside the translatable string */
+          el('span', { 'aria-hidden': 'true', text: ' ↗' })
+        ]) : null
       ]);
       host.appendChild(link);
       host.hidden = false;

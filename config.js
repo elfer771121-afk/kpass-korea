@@ -61,12 +61,39 @@ window.KPASS_CONFIG = {
     }
   },
 
-  /* Travel affiliate / partner banners (e.g. eSIM, tours, transfer). Shown only after you add entries.
+  /* Travel affiliate / partner banners (eSIM, transfers, tours). Shown only after you add entries.
    * Each entry: { slot, label, text, url, cta }
    * Example:
    *   { slot: "apps-bottom", label: "Partner", text: "Korea eSIM — data ready before you land.",
    *     url: "https://example.com/affiliate-link", cta: "View eSIM plans" }
    * Links are rendered with rel="sponsored noopener noreferrer" and an ad label.
+   *
+   * Available slots in index.html: "checklist-top" (reserved for an eSIM partner),
+   * "airport-tools" (under Airport Mode), "transit-tools" (under the transit cheat sheet),
+   * "apps-bottom" (Apps tab) and "survival-bottom" (end of the Survival tab).
+   * The text is written in English and translated through the keys in lang/*.js.
    */
-  affiliate: []
+  affiliate: [
+    /* GetYourGuide partner SSL59JP — airport transfers to Seoul, campaign "kpass-airport".
+       A search link is used instead of the single product page: GetYourGuide sends a product URL
+       to its search page for visitors it cannot sell that product to (measured from Korea), while
+       the search page opens everywhere and lists the Incheon transfer as its first result. */
+    {
+      slot: "airport-tools",
+      label: "Partner",
+      brand: "getyourguide",
+      text: "Landed at ICN? Airport transfers to your address in Seoul — private cars, book before you fly.",
+      url: "https://www.getyourguide.com/s/?q=incheon%20airport%20transfer&partner_id=SSL59JP&utm_medium=online_publisher&cmp=kpass-airport",
+      cta: "See transfers"
+    },
+    /* GetYourGuide partner SSL59JP — Seoul tours & tickets, campaign "kpass-transit". */
+    {
+      slot: "transit-tools",
+      label: "Partner",
+      brand: "getyourguide",
+      text: "Seoul tours and attraction tickets — palaces, DMZ, shows and theme parks, booked before you go.",
+      url: "https://www.getyourguide.com/seoul-l197/?partner_id=SSL59JP&utm_medium=online_publisher&cmp=kpass-transit",
+      cta: "See Seoul tours"
+    }
+  ]
 };
