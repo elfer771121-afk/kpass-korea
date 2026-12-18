@@ -901,6 +901,12 @@
           <button class="btn btn-primary" type="button" data-open-feedback><span aria-hidden="true">💬</span> Open feedback &amp; update requests</button>
           <span class="feedback-cta-hint">🐛 Bug / Broken Link · 📱 App Status Changed · ✨ Feature Request</span>
         </div>
+
+        <!-- v1.1.22 — gentle $1 coffee tip note; the link is filled from config.js → supportUrl and stays hidden when unset. -->
+        <div class="feedback-support" id="feedbackSupport">
+          <p class="feedback-support-note">If K-FreePass helped your trip or you’d like to request a new feature, consider buying Koko a $1 coffee ☕ — every tiny tip keeps updates coming!</p>
+          <a class="btn feedback-support-btn" id="feedbackSupportLink" href="#" target="_blank" rel="noopener noreferrer" hidden><span aria-hidden="true">☕</span> <span>Buy Koko a $1 coffee</span></a>
+        </div>
         <p class="micro-note">The two “not at $0” items above are already listed in the form, so they don’t need a new request. Please don’t include your name, email, phone number, passport or booking details in a report.</p>
       </section>
 

@@ -88,7 +88,7 @@ eSIM with SMS · WOWPASS or Climate Card / T-money · NAVER Map in English · k.
 - **💬 Feedback & Update Requests** — a modal opened from the Survival tab and the footer: category pills (`🐛 Bug / Broken Link`, `📱 App Status Changed`, `✨ Feature Request`), a “What K-FreePass can & cannot do at $0” note, and a privacy-safe submission path via `config.js → feedbackUrl` (GitHub Issues prefill or any https form) with a copyable summary fallback. See [Feedback & update requests](#feedback--update-requests-privacy-safe-0).
 - **Koko** — a cute original tiger-cub travel buddy (inline SVG, tiny blue cap + passport badge) in the Action Cards hero and checklist completion message.
 - **🛡️ Footer Privacy & disclaimer (v1.1.13, English · 한국어 · 日本語 · 中文)** — one clean callout under the brand line with three plain-language points: (1) **unofficial, independent guide** — not affiliated with, endorsed by or operated by South Korea’s official K-Pass transit refund program, or by NAVER, Kakao Mobility, Woowa Brothers, WAD, Orange Square, KORAIL or Coupang; (2) **reference only** — restaurant prices, medical cost ranges, pharmacy/hospital cards, fares and app statuses are estimates checked in December 2026, not medical or legal advice, and an emergency means calling 119; (3) **privacy & cookies** — GA4 sets the `_ga` cookie for aggregate visit/country counts only (no ads, no profiles), and Snap photos, checklist, cards, theme, language and terminal choice stay in the device’s browser. The strings live in the dictionaries keyed by their exact English text, so the block translates like the rest of the UI.
-- **☕ Support K-FreePass ($1)** — an optional, low-pressure tip pill at the end of the footer (English · 한국어 · 日本語 · 中文), off unless `config.js → supportUrl` is set; it opens the Gumroad tip page in a new tab and touches no third-party service before that tap.
+- **☕ Support K-FreePass ($1)** — an optional, low-pressure tip pill at the end of the footer (English · 한국어 · 日本語 · 中文), off unless `config.js → supportUrl` is set; it opens the Gumroad tip page in a new tab and touches no third-party service before that tap. Since `v1.1.22` the same setting also adds a soft **☕ $1 coffee for Koko** note and button inside the Feedback & Update Requests card, right under the “Open feedback & update requests” button — warm and never blocking a report.
 - Light / dark theme (follows the system, toggle in the header, saved locally), responsive mobile-first + desktop layout, keyboard-accessible tabs, reduced-motion support, install prompt, offline-ready status pill.
 
 ---
@@ -177,7 +177,7 @@ All asset paths are relative (`./styles.css`, `./icons/…`, `manifest start_url
 2. Root Directory: `projects/kpass-web` · Framework Preset: **Other** · Build Command: *(none)* · Output Directory: *(leave default / `.`)*.
 3. Deploy → `https://<project>.vercel.app`.
 
-**Updating a deployed app:** after editing any shell file, bump `VERSION` in `sw.js` (current: `v1.1.21`) and redeploy. The new service worker precaches the shell, removes old `kpass-*` caches and takes over immediately (`skipWaiting` + `clients.claim`); the next launch shows a “new version” toast.
+**Updating a deployed app:** after editing any shell file, bump `VERSION` in `sw.js` (current: `v1.1.22`) and redeploy. The new service worker precaches the shell, removes old `kpass-*` caches and takes over immediately (`skipWaiting` + `clients.claim`); the next launch shows a “new version” toast.
 
 ## Adding or changing a UI language
 
@@ -274,6 +274,7 @@ supportUrl: "https://elferspark.gumroad.com/coffee"   // empty = no support link
 ```
 
 - Renders one quiet pill at the end of the footer, next to 💬 Feedback: **☕ Support K-FreePass ($1)** (footer text reads `Support K-FreePass ($1)`; translated in `lang/ko.js` · `lang/ja.js` · `lang/zh.js`).
+- Since `v1.1.22` the same `supportUrl` also fills the **☕ $1 coffee for Koko** button inside the Feedback & Update Requests card in the Survival tab (id `feedbackSupportLink`, placed in a dashed warm note right below the “Open feedback & update requests” button). Its note and label are translated in all four languages (`Buy Koko a $1 coffee` → `$1 커피 후원하기` · `Kokoに$1コーヒーをおごる` · `请 Koko 喝 $1 咖啡`), and it stays hidden if `supportUrl` is empty or not `https://`.
 - Only a valid `https://` URL is accepted — anything else (or an empty string) keeps the link hidden, so a broken href is never shipped.
 - The link opens in a new tab with `rel="noopener noreferrer"`; nothing is loaded from the tip service until the visitor taps it, so the tip link adds no request until it is tapped (the only third-party request on load is the GA4 tag).
 - Current tip page: `https://elferspark.gumroad.com/coffee` (Gumroad, “Buy Koko a $1 Coffee — Support K-FreePass”, pay-what-you-want from $1, no file delivery).

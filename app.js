@@ -5182,17 +5182,18 @@
    * 21b. Optional support link — hidden unless config.js → supportUrl is set
    * ====================================================================== */
   function initSupportLink() {
-    var link = document.getElementById('supportLink');
-    if (!link) return;
+    var links = document.querySelectorAll('#supportLink, #feedbackSupportLink');
+    if (!links.length) return;
     var cfg = window.KPASS_CONFIG || {};
     var url = typeof cfg.supportUrl === 'string' ? cfg.supportUrl.trim() : '';
     /* Only a real https link is shown — never a broken or placeholder href. */
-    if (!/^https:\/\/[^\s]+$/i.test(url)) {
-      link.hidden = true;
-      return;
+    var ok = /^https:\/\/[^\s]+$/i.test(url);
+    for (var i = 0; i < links.length; i++) {
+      var link = links[i];
+      if (!ok) { link.hidden = true; continue; }
+      link.href = url;
+      link.hidden = false;
     }
-    link.href = url;
-    link.hidden = false;
   }
 
   /* ========================================================================
