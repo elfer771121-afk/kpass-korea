@@ -5544,6 +5544,13 @@
   function initPwa() {
     var installBtn = $('#btnInstall');
     var deferredPrompt = null;
+    /* GA4 (v1.1.34): count launches from an installed home-screen app (iOS Safari + Android/desktop standalone). */
+    try {
+      var isStandalone = (window.matchMedia && window.matchMedia('(display-mode: standalone)').matches) || window.navigator.standalone === true;
+      if (isStandalone && typeof window.gtag === 'function') {
+        window.gtag('event', 'pwa_standalone_open', { platform: window.navigator.standalone ? 'ios' : 'android_or_desktop' });
+      }
+    } catch (_) {}
     window.addEventListener('beforeinstallprompt', function (ev) {
       ev.preventDefault();
       deferredPrompt = ev;
@@ -5566,6 +5573,12 @@
     window.addEventListener('appinstalled', function () {
       if (installBtn) installBtn.hidden = true;
       toast('K-FreePass installed — open it from your home screen.');
+      /* GA4 (v1.1.34): count completed home-screen installs (Android/Chrome/Edge browser prompt). */
+      try {
+        if (typeof window.gtag === 'function') {
+          window.gtag('event', 'pwa_installed', { method: 'browser_prompt' });
+        }
+      } catch (_) {}
     });
 
     if ('serviceWorker' in navigator && /^https?:$/.test(window.location.protocol)) {
