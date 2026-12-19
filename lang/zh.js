@@ -353,6 +353,7 @@ window.KPASS_I18N_DICT.zh = {
   "Nine Tree Myeongdong": "九树明洞",
   "No apps in this category.": "该分类下没有应用。",
   "No Korean name found for that text, so it stays as you typed it. Try a suggestion, or search it on NAVER Map and paste the Korean name.": "没找到对应的韩语，所以保留您输入的原文。试试下面的建议，或在NAVER地图搜索后粘贴韩语名称。",
+  "You typed Korean — using your text as typed. The pronunciation hint is approximate.": "您输入了韩语——按原文直接使用。发音提示仅供参考。",
   "Translated the Japanese or Chinese words it knows — check the Korean before showing it.": "只翻译了能识别的日文或中文词，出示前请先确认韩语。",
   "Japanese / Chinese → Korean": "日文 / 中文 → 韩语",
   "No Korean number": "无需韩国手机号",
