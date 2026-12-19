@@ -751,6 +751,7 @@
       kicker: 'TAXI · SHOW THIS TO THE DRIVER',
       inputLabel: 'Where to?',
       defaultValue: 'Myeongdong Station Exit 6',
+      defaultValues: { ko: '명동역 6번 출구', ja: '明洞駅6番出口', zh: '明洞站6号出口' },
       placeholder: 'e.g. Myeongdong Station Exit 6',
       inputHint: 'Type a place in English — well-known spots become Korean automatically. “Exit 6” works too.',
       suggestionTag: 'place',
@@ -781,6 +782,7 @@
       kicker: 'RESTAURANT · SHOW THIS TO THE STAFF',
       inputLabel: 'What would you like to order?',
       defaultValue: 'Bibimbap',
+      defaultValues: { ko: '비빔밥', ja: 'ビビンバ', zh: '石锅拌饭' },
       placeholder: 'e.g. Bibimbap',
       inputHint: 'Pick a dish below or type your own. Add spice and allergy notes with the pills.',
       suggestionTag: 'dish',
@@ -812,6 +814,7 @@
       kicker: 'DELIVERY · SHOW THIS TO THE RIDER',
       inputLabel: 'Delivery address or building details',
       defaultValue: 'My Hotel, Room 504',
+      defaultValues: { ko: '호텔 504호', ja: 'ホテル 504号室', zh: '酒店 504号房' },
       placeholder: 'e.g. Hotel name, Room 504',
       inputHint: 'A Korean road-name address works best — copy it from your booking, then add the room number.',
       suggestionTag: null,
@@ -842,6 +845,7 @@
       kicker: 'CHECKOUT · SHOW THIS AT THE COUNTER',
       inputLabel: 'Item or store (optional)',
       defaultValue: 'Cosmetics',
+      defaultValues: { ko: '화장품', ja: '化粧品', zh: '化妆品' },
       placeholder: 'e.g. Cosmetics / Olive Young',
       inputHint: 'Type what you are buying or the store name — common items turn into Korean.',
       suggestionTag: 'shop',
@@ -878,6 +882,7 @@
           medical: true,
           inputLabel: 'Symptom or request',
           defaultValue: 'Fever and sore throat',
+          defaultValues: { ko: '열이 나고 목이 아파요', ja: '熱とのどの痛み', zh: '发烧和喉咙痛' },
           placeholder: 'e.g. Fever and sore throat',
           inputHint: 'Combine symptoms with “and” — common ones are translated. Pick suggestions below.',
           suggestionTag: 'symptom',
@@ -903,6 +908,7 @@
           kicker: 'EMERGENCY · SHOW THIS TO ANYONE NEARBY',
           inputLabel: 'Situation',
           defaultValue: 'Call an ambulance',
+          defaultValues: { ko: '119 구급차를 불러주세요', ja: '救急車を呼んでください', zh: '叫救护车' },
           placeholder: 'e.g. Call an ambulance',
           inputHint: 'Choose a phrase below, or type a short request. Emergency calls are free.',
           suggestionTag: 'emergency',
@@ -936,6 +942,7 @@
       medical: true,
       inputLabel: 'Main symptom (optional)',
       defaultValue: 'Fever and sore throat',
+      defaultValues: { ko: '열이 나고 목이 아파요', ja: '熱とのどの痛み', zh: '发烧和喉咙痛' },
       placeholder: 'e.g. Fever and sore throat',
       inputHint: 'Describe the symptom — common ones are translated. Add your insurance and receipt requests with the pills.',
       suggestionTag: 'symptom',
@@ -964,6 +971,7 @@
       kicker: 'POLICE · SHOW THIS TO ANYONE NEARBY',
       inputLabel: 'What happened?',
       defaultValue: 'Call the police',
+      defaultValues: { ko: '경찰을 불러주세요!', ja: '警察を呼んでください', zh: '报警' },
       placeholder: 'e.g. I lost my passport',
       inputHint: 'Choose a phrase below, or type a short request. Police calls are free.',
       suggestionTag: 'emergency',
@@ -995,6 +1003,7 @@
       kicker: 'RESTROOM · SHOW THIS TO STAFF OR PASSERSBY',
       inputLabel: 'What do you need?',
       defaultValue: 'Nearest restroom',
+      defaultValues: { ko: '가장 가까운 화장실', ja: 'トイレ', zh: '洗手间' },
       placeholder: 'e.g. Nearest restroom',
       inputHint: 'Show this to cafe staff, shop clerks, or station attendants. Many Korean building restrooms use a door keypad code.',
       suggestionTag: 'restroom',
@@ -1024,6 +1033,7 @@
       kicker: 'WALKING · ASK FOR DIRECTIONS ON FOOT',
       inputLabel: 'Where are you walking to?',
       defaultValue: 'Myeongdong Station Exit 6',
+      defaultValues: { ko: '명동역 6번 출구', ja: '明洞駅6番出口', zh: '明洞站6号出口' },
       placeholder: 'e.g. Hongdae, Subway exit, Olive Young',
       inputHint: 'Ask someone nearby or tap the NAVER Map button below for walking directions (Google Maps walking does not work in Korea).',
       suggestionTag: 'place',
@@ -2471,6 +2481,56 @@
   /* ========================================================================
    * 14. Korean Action Cards
    * ====================================================================== */
+  /* v1.1.39 — the example sitting in the input box follows the UI language
+     (?lang=en|ko|ja|zh). English is the base; the other three reuse spellings
+     that the lexicon / CJK alias tables already know, so the Korean sentence,
+     romanization and translation come out the same as before. */
+  function uiLang() {
+    return (window.KPassI18n && window.KPassI18n.lang) || 'en';
+  }
+  function defaultValueFor(config) {
+    var lang = uiLang();
+    if (config && config.defaultValues && typeof config.defaultValues[lang] === 'string') {
+      return config.defaultValues[lang];
+    }
+    return (config && config.defaultValue) || '';
+  }
+  function configDefaultVariants(config) {
+    if (!config) return [];
+    var out = [];
+    if (config.defaultValue) out.push(config.defaultValue);
+    var dv = config.defaultValues || {};
+    Object.keys(dv).forEach(function (k) { if (dv[k]) out.push(dv[k]); });
+    return out;
+  }
+  function presetDefaultVariants(preset) {
+    if (!preset) return [];
+    if (preset.modes) {
+      var out = [];
+      preset.modes.forEach(function (m) { out = out.concat(configDefaultVariants(m)); });
+      return out;
+    }
+    return configDefaultVariants(preset);
+  }
+  function isPresetDefaultValue(preset, value) {
+    if (typeof value !== 'string') return false;
+    var v = value.trim();
+    if (!v) return false;
+    return presetDefaultVariants(preset).some(function (d) { return d.trim() === v; });
+  }
+  /* Chip label and value for the current UI language. Japanese / Chinese take
+     the first alias the CJK index knows for the entry, so tapping a chip also
+     goes straight back to Korean. */
+  function localizedEntryText(entry, lang) {
+    if (!entry) return '';
+    lang = lang || uiLang();
+    if (lang === 'ko') return entry.ko || entry.en || '';
+    if (lang === 'ja' || lang === 'zh') {
+      var spec = CJK_ALIASES[entry.en];
+      if (spec && spec[lang] && spec[lang].length) return spec[lang][0];
+    }
+    return entry.short || entry.en || '';
+  }
   function getPreset() {
     return PRESETS.find(function (p) { return p.id === state.presetId; }) || PRESETS[0];
   }
@@ -2553,7 +2613,9 @@
     if (input) {
       input.placeholder = config.placeholder;
       var draft = state.drafts[preset.id];
-      input.value = opts.restoreDraft && typeof draft === 'string' ? draft : config.defaultValue;
+      var useDraft = opts.restoreDraft && typeof draft === 'string' && !isPresetDefaultValue(preset, draft);
+      input.value = useDraft ? draft : defaultValueFor(config);
+      if (!useDraft) delete state.drafts[preset.id];
       input.setAttribute('aria-label', config.inputLabel);
     }
     if (hint) hint.textContent = config.inputHint;
@@ -2574,14 +2636,16 @@
       });
       if (config.suggestionTag && items.length) {
         chips.hidden = false;
+        var chipLang = uiLang();
         items.forEach(function (entry) {
+          var chipText = localizedEntryText(entry, chipLang);
           chips.appendChild(el('button', {
             type: 'button',
             class: 'chip',
-            'aria-label': 'Use ' + (entry.short || entry.en),
-            text: entry.short || entry.en,
+            'aria-label': 'Use ' + chipText,
+            text: chipText,
             onclick: function () {
-              input.value = entry.en;
+              input.value = chipText;
               state.drafts[preset.id] = input.value;
               updateCard();
               input.focus();
@@ -2632,7 +2696,7 @@
     var preset = getPreset();
     var config = getMode(preset);
     var input = $('#cardInput');
-    var raw = (input && input.value.trim()) || config.defaultValue || '';
+    var raw = (input && input.value.trim()) || defaultValueFor(config) || '';
     var value = localize(raw);
     var mods = (config.mods || []).filter(function (m) { return state.mods.has(m.id); });
 
@@ -2769,6 +2833,31 @@
       if (mapLabel) mapLabel.textContent = preset.mapHint || 'Look up on NAVER Map';
     }
   }
+  /* v1.1.39 — when the UI language changes, an untouched example swaps to the
+     new language's example; anything the traveller typed (or tapped from a
+     chip) is left exactly as it is. i18n fires kpass:lang on every re-applied
+     translation, so remember the language we last drew for and act only when
+     it actually changes. */
+  var lastCardLang = null;
+  function handleCardLangChange() {
+    var lang = uiLang();
+    if (lang === lastCardLang) return;
+    lastCardLang = lang;
+    var input = $('#cardInput');
+    if (!input) return;
+    var preset = getPreset();
+    var draft = state.drafts[preset.id];
+    var edited = typeof draft === 'string'
+      ? !isPresetDefaultValue(preset, draft)
+      : (input.value.trim() !== '' && !isPresetDefaultValue(preset, input.value));
+    if (!edited) {
+      delete state.drafts[preset.id];
+      renderPresetFields({ restoreDraft: false });
+    } else {
+      renderPresetFields({ restoreDraft: true });
+    }
+    updateCard();
+  }
   function initCards() {
     var input = $('#cardInput');
     if (!input) return;
@@ -2779,12 +2868,14 @@
     renderPresetFields({ restoreDraft: false });
     renderMods();
     updateCard();
+    lastCardLang = uiLang();
 
     input.addEventListener('input', function () {
       var p = getPreset();
       state.drafts[p.id] = input.value;
       updateCard();
     });
+    document.addEventListener('kpass:lang', handleCardLangChange);
     input.addEventListener('keydown', function (ev) {
       if (ev.key === 'Enter' && state.current.ko) {
         ev.preventDefault();
