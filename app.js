@@ -3141,8 +3141,9 @@
    * (default) or 「❓ What?」. Where file sharing is unavailable (desktop /
    * WebView) the image is downloaded and the caption copied instead.
    * Nothing is uploaded: the share sheet and clipboard are the only exits. */
-  var SNAP_SHARE_URL = 'https://elfer771121-afk.github.io/kpass-korea/';
-  var SNAP_SHARE_BRAND = 'K-FreePass · elfer771121-afk.github.io/kpass-korea';
+  /* v1.1.40 — share captions and the polaroid footer now use the custom domain. */
+  var SNAP_SHARE_URL = 'https://k-freepass.com/';
+  var SNAP_SHARE_BRAND = 'K-FreePass · k-freepass.com';
   var SNAP_SHARE_FILE = 'k-freepass-guess-where.jpg';
   var SNAP_SHARE_FONT = '-apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", "Apple SD Gothic Neo", "Noto Sans KR", "Noto Sans CJK KR", "Hiragino Sans", "PingFang SC", "Microsoft YaHei", Arial, "Liberation Sans", sans-serif';
   var SNAP_SHARE_TEXT = {
@@ -5412,7 +5413,8 @@
 
   /* ========================================================================
    * 21. Share K-FreePass — native share, copy link, offline QR
-   *     The QR is a pre-built v4-Q matrix (tools/make-share-qr.py) painted as
+   *     The QR is a pre-built Q matrix (tools/make-share-qr.py; v3-Q, 29 modules
+   *     since v1.1.40, pointing at https://k-freepass.com/) painted as
    *     inline SVG: no QR API, no network, crisp at any size and on print.
    * ====================================================================== */
   var share = { lastTrigger: null };
@@ -5420,42 +5422,38 @@
   /* SHARE_URL + SHARE_QR_MATRIX are written by tools/make-share-qr.py between the
      markers below — keep the URL in sync with index.html / manifest.json. */
   /* SHARE_QR_MATRIX_START — do not edit by hand: python3 tools/make-share-qr.py */
-  /* ---- Share QR (v4-Q, 33 modules) ---- */
-  var SHARE_URL = 'https://elfer771121-afk.github.io/kpass-korea/';
+  /* ---- Share QR (v3-Q, 29 modules) ---- */
+  var SHARE_URL = 'https://k-freepass.com/';
   var SHARE_QR_MATRIX = [
-    '111111100100000011100100101111111',
-    '100000101111110000110000101000001',
-    '101110100100001010010101101011101',
-    '101110101111001101101100101011101',
-    '101110101111001001110110001011101',
-    '100000100011011110001101101000001',
-    '111111101010101010101010101111111',
-    '000000001000111010110010100000000',
-    '010111101011100001010010011011010',
-    '000100001111010001110001000011100',
-    '110001100011100010000001010011111',
-    '011011001101110101001001001100111',
-    '011010100100100111101001001100001',
-    '101001011101100100100011010000000',
-    '101010100101101111010000001101100',
-    '000100001110001001111001110011101',
-    '101001100010101111101000111110000',
-    '011011000110111011110000001010101',
-    '111100100011011101010011110101101',
-    '110110010111001000111011001011110',
-    '000010110101011010111010100101001',
-    '100100001111000101110011000111100',
-    '101100111100111111100101011001111',
-    '101010001111001111011000010110101',
-    '111100110001001001000010111111000',
-    '000000001101111100001110100010110',
-    '111111100001100000110101101010110',
-    '100000101110010101111001100011110',
-    '101110101101110011001011111110000',
-    '101110101010101110011011110101001',
-    '101110100010001000110110010111111',
-    '100000101110010100101010000111111',
-    '111111100001111001001010101111000'
+    '11111110111110101111001111111',
+    '10000010100011101101001000001',
+    '10111010011111100011101011101',
+    '10111010000010010101101011101',
+    '10111010001101100001101011101',
+    '10000010010000010010101000001',
+    '11111110101010101010101111111',
+    '00000000000001101000100000000',
+    '01000011101101110011110000011',
+    '00010001011001011000100010110',
+    '00001111011111111110111111100',
+    '11011001100100100010001100000',
+    '11110010000010010001111001010',
+    '11011101100001100111001011011',
+    '01000110001100010100101100000',
+    '11011101100001000111110011110',
+    '00011010000001011001010001110',
+    '11001101010111100010100111101',
+    '11001010101001110100100001001',
+    '10100100101111000001111101011',
+    '10100110110100110101111110100',
+    '00000000111110110010100011110',
+    '11111110101101110011101010000',
+    '10000010011100100001100011010',
+    '10111010001010011111111110011',
+    '10111010010101001001100100010',
+    '10111010000001100001111111110',
+    '10000010101100110000101011101',
+    '11111110010001101100010010100'
   ];
 /* SHARE_QR_MATRIX_END */
 
