@@ -36,6 +36,22 @@
     });
     return node;
   }
+  /* v1.1.38 — Korean output that is shown to locals (action card body and
+     romanization, fullscreen card, emergency / police / passport / restroom /
+     hospital quick cards, diet phrase) must survive Chrome / Google page
+     auto-translate. Mark those nodes with both translate="no" and the
+     .notranslate class; everything else stays translatable when a traveller
+     translates the UI into their own language. */
+  function keepOriginal(node) {
+    if (!node) return;
+    node.setAttribute('translate', 'no');
+    node.classList.add('notranslate');
+  }
+  function releaseOriginal(node) {
+    if (!node) return;
+    node.removeAttribute('translate');
+    node.classList.remove('notranslate');
+  }
   /* v1.1.27 (#7154) — the big, labelled fold button used by every <details>
      card and guide: a pill with a 17 px arrow and a short label that swaps
      between “Open” and “Collapse”. Both labels sit in the DOM so the i18n
@@ -1792,11 +1808,14 @@
     var fsRo = $('#fsRo');
     var fsEn = $('#fsEn');
     var localized = !!payload.localized;
-    [fsKo, fsRo, fsEn].forEach(function (node) {
-      if (!node) return;
-      if (localized) node.setAttribute('translate', 'no');
-      else node.removeAttribute('translate');
-    });
+    /* v1.1.38 — Korean card text, romanization and the ko (en) pair line are
+       what the traveller shows to locals: never auto-translate them. The
+       English help line (fsEn) stays translatable for Korean cards. */
+    [fsKo, fsRo, $('#fsPair')].forEach(keepOriginal);
+    if (fsEn) {
+      if (localized) keepOriginal(fsEn);
+      else releaseOriginal(fsEn);
+    }
     if (fsKo) {
       fsKo.textContent = payload.ko;
       fsKo.setAttribute('lang', payload.lang || 'ko');
@@ -2331,12 +2350,14 @@
       if (koEl) {
         koEl.textContent = t.ko;
         koEl.setAttribute('lang', t.lang);
-        if (t.localized) koEl.setAttribute('translate', 'no'); else koEl.removeAttribute('translate');
+        /* v1.1.38 — the big card line shown to police / hospital staff is
+           never auto-translated (Korean in Korea, local language abroad). */
+        keepOriginal(koEl);
       }
       if (enEl) {
         enEl.textContent = t.en;
         enEl.hidden = !t.en;
-        if (t.localized) enEl.setAttribute('translate', 'no'); else enEl.removeAttribute('translate');
+        if (t.localized) keepOriginal(enEl); else releaseOriginal(enEl);
       }
       if (langEl) {
         langEl.textContent = t.chip || '';
@@ -2473,7 +2494,7 @@
         el('span', { class: 'preset-icon', 'aria-hidden': 'true', text: p.icon }),
         el('span', { class: 'preset-text' }, [
           el('span', { class: 'preset-name', text: p.name }),
-          el('span', { class: 'preset-ko', lang: 'ko', text: p.koLabel })
+          el('span', { class: 'preset-ko notranslate', lang: 'ko', translate: 'no', text: p.koLabel })
         ])
       ]);
       strip.appendChild(btn);
@@ -2637,7 +2658,7 @@
       if (koEl) {
         koEl.textContent = text;
         koEl.setAttribute('lang', cc.htmlLang || loc.htmlLang);
-        koEl.setAttribute('translate', 'no');
+        keepOriginal(koEl);
       }
       if (roEl) roEl.textContent = '';
       if (pronBlock) pronBlock.hidden = true;
@@ -2645,7 +2666,7 @@
         enEl.textContent = sub;
         enEl.hidden = !sub;
         enEl.setAttribute('lang', 'en');
-        enEl.setAttribute('translate', 'no');
+        if (sub) keepOriginal(enEl); else releaseOriginal(enEl);
       }
       if (bi) bi.hidden = true;
       if (hintEl) { hintEl.textContent = ''; hintEl.hidden = true; }
@@ -2684,15 +2705,20 @@
     if (koEl) {
       koEl.textContent = built.ko;
       koEl.setAttribute('lang', 'ko');
-      koEl.removeAttribute('translate');
+      /* v1.1.38 — the Korean sentence and its romanization are shown to the
+         driver / staff: keep them out of auto-translate on every UI language. */
+      keepOriginal(koEl);
     }
-    if (roEl) roEl.textContent = built.ro;
+    if (roEl) {
+      roEl.textContent = built.ro;
+      keepOriginal(roEl);
+    }
     if (pronBlock) pronBlock.hidden = !built.ro;
     if (enEl) {
       enEl.textContent = built.en;
       enEl.hidden = !built.en;
       enEl.removeAttribute('lang');
-      enEl.removeAttribute('translate');
+      releaseOriginal(enEl);
     }
     if (chipEl) { chipEl.textContent = ''; chipEl.hidden = true; }
     if (studyTip) studyTip.hidden = false;
@@ -2707,10 +2733,12 @@
         if (biLabel) biLabel.textContent = value.src === 'cjk' ? 'Japanese / Chinese → Korean' : 'English → Korean';
         $('#biKo').textContent = value.ko;
         $('#biEn').textContent = '(' + raw + ')';
+        keepOriginal($('#biKo'));
         var biRo = $('#biRo');
         if (biRo) {
           biRo.textContent = value.ro ? '🗣 ' + value.ro : '';
           biRo.hidden = !value.ro;
+          keepOriginal(biRo);
         }
       }
     }
@@ -3853,7 +3881,7 @@
     if (order) {
       box.appendChild(el('div', { class: 'diet-order' }, [
         el('h4', { class: 'diet-result-head', text: 'Korean order phrase' }),
-        el('p', { class: 'diet-order-ko', lang: 'ko', translate: 'no', text: order }),
+        el('p', { class: 'diet-order-ko notranslate', lang: 'ko', translate: 'no', text: order }),
         el('div', { class: 'diet-phrase-actions' }, [
           el('button', { class: 'btn btn-secondary diet-phrase-btn', type: 'button', id: 'dietOrderSpeak', text: '🔊 Listen' }),
           el('button', { class: 'btn btn-secondary diet-phrase-btn', type: 'button', id: 'dietOrderCopy', text: '📋 Copy Korean' })
@@ -4272,7 +4300,7 @@
             el('div', { class: 'app-heading' }, [
               el('h3', { class: 'app-name', id: 'app-title-' + app.id, text: app.name }),
               el('p', { class: 'app-ko' }, [
-                el('span', { lang: 'ko', text: app.ko }),
+                el('span', { class: 'notranslate', lang: 'ko', translate: 'no', text: app.ko }),
                 el('span', { class: 'dot', 'aria-hidden': 'true', text: ' · ' }),
                 el('span', { text: app.categoryLabel })
               ])
@@ -4600,7 +4628,7 @@
         el('span', { class: 'nearby-text' }, [
           el('span', { class: 'nearby-label', text: item.label }),
           el('span', { class: 'nearby-hint', text: item.hint }),
-          el('span', { class: 'nearby-ko', lang: 'ko', text: item.ko })
+          el('span', { class: 'nearby-ko notranslate', lang: 'ko', translate: 'no', text: item.ko })
         ]),
         el('span', { class: 'nearby-arrow', 'aria-hidden': 'true', text: '↗' })
       ]));
