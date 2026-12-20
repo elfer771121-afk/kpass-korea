@@ -96,7 +96,12 @@
   var touched = [];
   var touchedSet = new WeakSet();
   var attrTouched = [];
-  var attrTouchedSet = new WeakSet();
+  /* v1.1.42 — track every (element, attribute) pair, not one per element:
+     #langSwitch and #btnTheme each carry BOTH aria-label and title, and the old
+     WeakSet-of-elements recorded only the first attribute it saw, so the other
+     one was never restored to English and stayed frozen in the previous
+     language (zh “语言” / “深色模式” left behind after switching to ko). */
+  var attrTracked = new WeakMap();
 
   function dict() {
     return current === 'en' ? null : DICT[current] || null;
@@ -235,7 +240,7 @@
       }
     }
     attrTouched.length = 0;
-    attrTouchedSet = new WeakSet();
+    attrTracked = new WeakMap();
   }
 
   function translateNode(node, table) {
@@ -278,9 +283,18 @@
     var value = table[norm(raw)];
     if (value == null) return;
     if (!el.__kpassEnAttrs) el.__kpassEnAttrs = {};
-    if (el.__kpassEnAttrs[attr] == null) el.__kpassEnAttrs[attr] = raw;
-    if (!attrTouchedSet.has(el)) {
-      attrTouchedSet.add(el);
+    if (!el.__kpassLastAttrs) el.__kpassLastAttrs = {};
+    /* A value different from the one we last wrote is fresh source text from
+       app.js (e.g. #btnTheme title after applyTheme), so remember it as the
+       new English original for restoreAll(). */
+    if (el.__kpassEnAttrs[attr] == null || el.__kpassLastAttrs[attr] !== raw) {
+      el.__kpassEnAttrs[attr] = raw;
+    }
+    el.__kpassLastAttrs[attr] = value;
+    var seen = attrTracked.get(el);
+    if (!seen) { seen = {}; attrTracked.set(el, seen); }
+    if (!seen[attr]) {
+      seen[attr] = true;
       attrTouched.push({ el: el, attr: attr });
     }
     if (raw !== value) el.setAttribute(attr, value);
@@ -369,7 +383,14 @@
     restoreAll();
     apply();
     syncChrome();
-    if (changed && opts && opts.announce !== false) {
+    /* v1.1.42 — announce by default. The #langSwitch change handler calls
+       setLang(value) with no opts (opts === undefined), so the old
+       `opts && opts.announce !== false` test swallowed every dropdown switch:
+       app.js labels that are redrawn on kpass:langchange (#installHintBtnLabel
+       “Make it an app →”, #heroShareLabel, snap share preview) stayed in the
+       previous language. Only an explicit { announce: false } (first load)
+       stays silent. */
+    if (changed && (!opts || opts.announce !== false)) {
       document.dispatchEvent(new CustomEvent('kpass:langchange', { detail: { lang: lang } }));
     }
     return current;

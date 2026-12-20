@@ -3458,3 +3458,211 @@ html[data-theme="dark"] {
   .tab { font-size: 14px; }
   .tab > span { white-space: nowrap; }
 }
+
+/* ==========================================================================
+ * v1.1.41 — 📲 Home screen install guide (“웹페이지를 앱처럼 홈 화면에 추가”)
+ *   · .install-hint : first-screen banner under the Cards hero — icon, short
+ *     title, a “How to →” button (switches to “Install now” when Chrome offers
+ *     its native prompt) and a two-line how-to (iPhone · Safari / Android ·
+ *     Chrome). Text wraps naturally at 320–1280 px in EN · KO · JA · ZH —
+ *     no clipping, no ellipsis, no overlap.
+ *   · .install-modal : reuses .share-modal / .share-dialog (bottom sheet on
+ *     phones, centred card ≥ 640 px) for the full step-by-step guide.
+ *   · #btnInstall in the top bar stays a wide-screen control (≥ 768 px) so the
+ *     phone header never crowds in any language (the banner is the phone entry).
+ * ========================================================================== */
+.install-hint {
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr) auto;
+  align-items: center;
+  column-gap: 8px;
+  row-gap: 4px;
+  margin: 0 0 10px;
+  padding: 8px 10px 9px 11px;
+  border-radius: 14px;
+  border: 1.5px solid var(--brand);
+  background: var(--brand-soft);
+  box-shadow: 0 1px 2px rgba(20, 24, 33, 0.04);
+}
+.install-hint-icon { grid-column: 1; grid-row: 1; flex: none; font-size: 20px; line-height: 1; }
+.install-hint-title {
+  grid-column: 2;
+  grid-row: 1;
+  margin: 0;
+  min-width: 0;
+  font-size: 12.5px;
+  line-height: 1.35;
+  font-weight: 800;
+  color: var(--ink);
+  overflow-wrap: break-word;
+}
+.install-hint-btn {
+  grid-column: 3;
+  grid-row: 1;
+  justify-self: end;
+  flex: none;
+  min-height: 44px;
+  max-width: 100%;
+  padding: 8px 12px;
+  font-size: 12.5px;
+  line-height: 1.2;
+  white-space: nowrap;
+}
+.install-hint-lines {
+  grid-column: 1 / -1;
+  grid-row: 2;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 2px 12px;
+  min-width: 0;
+}
+.install-hint-line {
+  display: inline-block;
+  max-width: 100%;
+  font-size: 11.5px;
+  line-height: 1.4;
+  font-weight: 600;
+  color: var(--ink-soft);
+  overflow-wrap: break-word;
+  white-space: normal;
+}
+/* Modal extras (shares .share-modal / .share-dialog / .share-scroll) */
+.install-now-btn { width: 100%; margin: 0 0 12px; }
+.install-steps {
+  margin: 0 0 10px;
+  padding: 11px 12px 10px;
+  border: 1px solid var(--line);
+  border-radius: 14px;
+  background: var(--surface-3);
+}
+.install-steps-title {
+  margin: 0 0 6px;
+  font-size: 13.5px;
+  font-weight: 800;
+  line-height: 1.35;
+  color: var(--ink);
+  overflow-wrap: break-word;
+}
+.install-steps-list {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  counter-reset: install-step;
+}
+.install-steps-list li {
+  position: relative;
+  margin: 0 0 6px;
+  padding-left: 26px;
+  font-size: 12.5px;
+  line-height: 1.5;
+  color: var(--ink-soft);
+  overflow-wrap: break-word;
+}
+.install-steps-list li:last-child { margin-bottom: 0; }
+.install-steps-list li::before {
+  counter-increment: install-step;
+  content: counter(install-step);
+  position: absolute;
+  left: 0;
+  top: 0;
+  width: 18px;
+  height: 18px;
+  border-radius: 999px;
+  background: var(--brand);
+  color: var(--brand-ink);
+  font-size: 11px;
+  font-weight: 800;
+  line-height: 18px;
+  text-align: center;
+}
+.install-alt {
+  margin: 0 0 10px;
+  font-size: 11.5px;
+  line-height: 1.5;
+  color: var(--muted);
+  overflow-wrap: break-word;
+}
+.install-warn {
+  margin: 0 0 12px;
+  padding: 10px 11px;
+  border-radius: 12px;
+  border: 1px solid var(--warn);
+  background: var(--warn-soft);
+  font-size: 12px;
+  line-height: 1.5;
+  color: var(--ink);
+  overflow-wrap: break-word;
+}
+/* CJK: wrap at word/eojeol boundaries instead of splitting syllables mid-word. */
+html:not([lang="en"]) .install-hint-title,
+html:not([lang="en"]) .install-hint-line,
+html:not([lang="en"]) .install-steps-title,
+html:not([lang="en"]) .install-steps-list li,
+html:not([lang="en"]) .install-alt,
+html:not([lang="en"]) .install-warn { word-break: keep-all; }
+
+/* The header Install pill is a wide-screen control only: below 768 px the
+   Cards banner is the install entry, so the phone header stays uncluttered in
+   every language (EN “Install”, JA “インストール”, ZH “安装”, KO “설치”). */
+@media (max-width: 767px) {
+  #btnInstall { display: none !important; }
+}
+@media (max-width: 359px) {
+  .install-hint { column-gap: 6px; padding: 7px 8px 8px 9px; }
+  .install-hint-title { font-size: 12px; }
+  .install-hint-line { font-size: 11px; }
+  .install-hint-btn { padding: 8px 10px; font-size: 12px; }
+}
+@media (min-width: 768px) {
+  .install-hint-title { font-size: 13.5px; }
+  .install-hint-line { font-size: 12.5px; }
+  .install-hint-btn { font-size: 13.5px; }
+  .install-steps-list li { font-size: 13px; }
+  .install-alt, .install-warn { font-size: 12.5px; }
+}
+
+/* ==========================================================================
+ * v1.1.41 — Top bar safety on phones (360 / 390 px, EN · KO · JA · ZH)
+ *   A real-phone report: the dark-mode 🌙 button was pushed past the right
+ *   edge when the header Install pill appeared on Android Chrome (it is now a
+ *   wide-screen control only, ≥ 768 px) and when system CJK fonts ran wide.
+ *   Here the brand takes the remaining space and can no longer push the tools
+ *   out; the brand name never ellipsizes, the status pill becomes a compact
+ *   coloured dot (text stays for screen readers), and every control keeps its
+ *   own tap area — so brand · language · status · 🌙 all stay inside 320–420 px.
+ * ========================================================================== */
+@media (max-width: 420px) {
+  .topbar-inner { padding: 8px 10px; gap: 6px; }
+  .brand { flex: 1 1 auto; min-width: 0; gap: 8px; overflow: hidden; }
+  .brand-mark svg { width: 32px; height: 32px; }
+  .brand-text { min-width: 0; overflow: hidden; }
+  .brand-name { font-size: 16px; white-space: nowrap; overflow: hidden; }
+  .topbar-tools { flex: 0 0 auto; gap: 4px; min-width: 0; }
+  .lang-switch { min-height: 32px; padding: 0 3px 0 5px; gap: 1px; }
+  .lang-switch svg { width: 14px; height: 14px; }
+  .lang-switch select { font-size: 11px; max-width: 62px; }
+  /* Compact status dot: keeps the online/offline colour and the aria text,
+     but frees ~45 px so wide CJK fonts can never push 🌙 off screen. */
+  .net-pill {
+    flex: none;
+    width: 10px;
+    height: 10px;
+    min-height: 0;
+    padding: 0;
+    font-size: 0;
+    line-height: 0;
+    border-radius: 999px;
+    background: var(--ok);
+    overflow: hidden;
+  }
+  .net-pill.is-offline { background: var(--warn); color: var(--warn); }
+  .icon-btn { padding: 8px 9px; }
+  #btnTheme { flex: none; width: 38px; padding: 0; }
+}
+@media (max-width: 360px) {
+  .topbar-inner { padding: 8px 10px; }
+  .brand { gap: 6px; }
+  .brand-name { font-size: 15px; }
+  .lang-switch { padding: 0 2px 0 4px; }
+  .lang-switch select { font-size: 10.5px; max-width: 56px; }
+}

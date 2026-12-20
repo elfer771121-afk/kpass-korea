@@ -27,7 +27,8 @@ window.KPASS_CONFIG = {
    * other file needs to change. Leave empty ("") or non-https to hide the button
    * (the box text stays).
    */
-  pickleInviteUrl: "https://pickle.com/",
+  /* v1.1.41 — personal invite link from 김정근님 (was the generic https://pickle.com/). */
+  pickleInviteUrl: "https://pickle.com/i/H4NQSCW3C4WB",
 
   /* Feedback & Update Requests — privacy-safe, no backend needed.
    *

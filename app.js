@@ -2804,6 +2804,14 @@
           biRo.hidden = !value.ro;
           keepOriginal(biRo);
         }
+      } else {
+        /* v1.1.42 — clear the hidden pair so an earlier language’s original
+           (e.g. “(明洞站6号出口)” left after switching zh → ko) never lingers
+           in the DOM once the card no longer shows a pair. */
+        var biKoEl = $('#biKo'), biEnEl = $('#biEn'), biRoEl = $('#biRo');
+        if (biKoEl) biKoEl.textContent = '';
+        if (biEnEl) biEnEl.textContent = '';
+        if (biRoEl) { biRoEl.textContent = ''; biRoEl.hidden = true; }
       }
     }
     var pair = showPair ? { ko: value.ko, en: raw } : null;
@@ -5658,38 +5666,189 @@
     window.addEventListener('offline', update);
     update();
   }
+  /* ========================================================================
+   * 22a. Home screen install guide (v1.1.41)
+   *   · #installHint (Cards tab, first screen) and any [data-open-install]
+   *     trigger open the offline how-to sheet #installModal: iPhone (Safari
+   *     Share → Add to Home Screen) and Android (Chrome ⋮ → Install app).
+   *   · When the browser fires beforeinstallprompt (Android Chrome / desktop
+   *     Chrome & Edge) the banner button switches to “Make it an app” and runs
+   *     the native prompt; the sheet's primary button does the same.
+   *   · Hidden automatically when the app already runs from the home screen.
+   * ====================================================================== */
+  var installGuide = { lastTrigger: null, deferredPrompt: null };
+
+  function installT(key, fallback) {
+    if (window.KPassI18n && typeof window.KPassI18n.t === 'function') return window.KPassI18n.t(key, fallback);
+    return fallback != null ? fallback : key;
+  }
+
+  function isStandaloneApp() {
+    try {
+      if (window.matchMedia && window.matchMedia('(display-mode: standalone)').matches) return true;
+      if (window.navigator.standalone === true) return true;
+    } catch (_) {}
+    return false;
+  }
+
+  function openInstall(trigger) {
+    var modal = $('#installModal');
+    if (!modal) return;
+    installGuide.lastTrigger = trigger || document.activeElement;
+    modal.hidden = false;
+    window.requestAnimationFrame(function () { modal.classList.add('is-open'); });
+    document.body.classList.add('no-scroll');
+    var dialog = $('#installDialog');
+    if (dialog) window.setTimeout(function () { dialog.focus(); }, 60);
+  }
+
+  function closeInstall() {
+    var modal = $('#installModal');
+    if (!modal || modal.hidden) return;
+    modal.classList.remove('is-open');
+    modal.hidden = true;
+    document.body.classList.remove('no-scroll');
+    var back = installGuide.lastTrigger;
+    installGuide.lastTrigger = null;
+    if (back && typeof back.focus === 'function' && document.contains(back)) {
+      try { back.focus(); } catch (e) { /* ignore */ }
+    }
+  }
+
+  function isHeroCollapsed() {
+    var hero = $('#cardsHero');
+    return !!(hero && hero.classList.contains('is-collapsed'));
+  }
+
+  function syncInstallUi() {
+    var standalone = isStandaloneApp();
+    var canPrompt = !!installGuide.deferredPrompt;
+    var hint = $('#installHint');
+    /* v1.1.41 feedback (“접기 할때 같이 접히게 해 잘못눌러서 여러번 깔거 하지 말고”):
+       the banner folds together with the Cards intro — hidden while the intro is
+       collapsed (and always in standalone mode), back when the intro is shown. */
+    if (hint) hint.hidden = standalone || isHeroCollapsed();
+    var headerBtn = $('#btnInstall');
+    if (headerBtn) headerBtn.hidden = standalone || !canPrompt;
+    var nowBtn = $('#installNow');
+    if (nowBtn) nowBtn.hidden = standalone || !canPrompt;
+    var label = $('#installHintBtnLabel');
+    /* “Make it an app” (no arrow) keeps the banner button short in every
+       language (KO 앱으로 만들기 · JA アプリにする · ZH 变成应用) so the title
+       stays on one line at 360 px when Chrome offers its native prompt. */
+    if (label) label.textContent = canPrompt ? installT('Make it an app', 'Make it an app') : installT('Make it an app →', 'Make it an app →');
+    var hintBtn = $('#installHintBtn');
+    if (hintBtn) {
+      hintBtn.setAttribute('aria-label', canPrompt
+        ? installT('Make it an app', 'Make it an app')
+        : installT('How to make this page an app', 'How to make this page an app'));
+    }
+  }
+
+  function promptInstall() {
+    var ev = installGuide.deferredPrompt;
+    if (!ev) return false;
+    var done = function () { installGuide.deferredPrompt = null; syncInstallUi(); };
+    try {
+      ev.prompt();
+      if (ev.userChoice && typeof ev.userChoice.then === 'function') {
+        ev.userChoice.then(function (choice) {
+          if (choice && choice.outcome === 'accepted') {
+            toast('K-FreePass is now on your home screen — open it like an app.');
+            closeInstall();
+          }
+          done();
+        }).catch(done);
+      } else {
+        done();
+      }
+    } catch (e) {
+      done();
+    }
+    return true;
+  }
+
+  function trapInstallFocus(ev) {
+    if (ev.key !== 'Tab') return;
+    var modal = $('#installModal');
+    if (!modal || modal.hidden) return;
+    var dialog = $('#installDialog');
+    if (!dialog) return;
+    var nodes = $$('button, [href], input, textarea, select, [tabindex]:not([tabindex="-1"])', dialog).filter(function (node) {
+      if (node.disabled || node.hidden) return false;
+      if (node.closest('[hidden]')) return false;
+      return node.offsetParent !== null || node === document.activeElement;
+    });
+    if (!nodes.length) return;
+    var first = nodes[0];
+    var last = nodes[nodes.length - 1];
+    if (ev.shiftKey && (document.activeElement === first || document.activeElement === dialog)) {
+      ev.preventDefault();
+      last.focus();
+    } else if (!ev.shiftKey && document.activeElement === last) {
+      ev.preventDefault();
+      first.focus();
+    }
+  }
+
+  function initInstallGuide() {
+    var modal = $('#installModal');
+    if (!modal) return;
+    var hintBtn = $('#installHintBtn');
+    if (hintBtn) {
+      hintBtn.addEventListener('click', function () {
+        if (installGuide.deferredPrompt) { promptInstall(); return; }
+        openInstall(hintBtn);
+      });
+    }
+    document.addEventListener('click', function (ev) {
+      var target = ev.target && ev.target.closest ? ev.target : null;
+      if (!target) return;
+      var opener = target.closest('[data-open-install]');
+      if (opener) { ev.preventDefault(); openInstall(opener); return; }
+      if (target.closest('[data-close-install]')) { ev.preventDefault(); closeInstall(); }
+    });
+    var closeBtn = $('#installClose');
+    if (closeBtn) closeBtn.addEventListener('click', closeInstall);
+    var nowBtn = $('#installNow');
+    if (nowBtn) nowBtn.addEventListener('click', function () { promptInstall(); });
+    document.addEventListener('keydown', function (ev) {
+      if (modal.hidden) return;
+      if (ev.key === 'Escape') { ev.preventDefault(); closeInstall(); }
+      else if (ev.key === 'Tab') { trapInstallFocus(ev); }
+    });
+    document.addEventListener('kpass:langchange', syncInstallUi);
+    document.addEventListener('kpass:herotoggle', syncInstallUi);
+    window.addEventListener('resize', syncInstallUi);
+    syncInstallUi();
+  }
+
   function initPwa() {
     var installBtn = $('#btnInstall');
-    var deferredPrompt = null;
     /* GA4 (v1.1.34): count launches from an installed home-screen app (iOS Safari + Android/desktop standalone). */
     try {
-      var isStandalone = (window.matchMedia && window.matchMedia('(display-mode: standalone)').matches) || window.navigator.standalone === true;
+      var isStandalone = isStandaloneApp();
       if (isStandalone && typeof window.gtag === 'function') {
         window.gtag('event', 'pwa_standalone_open', { platform: window.navigator.standalone ? 'ios' : 'android_or_desktop' });
       }
     } catch (_) {}
     window.addEventListener('beforeinstallprompt', function (ev) {
       ev.preventDefault();
-      deferredPrompt = ev;
-      if (installBtn) installBtn.hidden = false;
+      installGuide.deferredPrompt = ev;
+      syncInstallUi();
     });
     if (installBtn) {
       installBtn.addEventListener('click', function () {
-        if (!deferredPrompt) return;
-        deferredPrompt.prompt();
-        deferredPrompt.userChoice.then(function (choice) {
-          if (choice && choice.outcome === 'accepted') toast('K-FreePass installed — open it from your home screen.');
-          deferredPrompt = null;
-          installBtn.hidden = true;
-        }).catch(function () {
-          deferredPrompt = null;
-          installBtn.hidden = true;
-        });
+        if (installGuide.deferredPrompt) { promptInstall(); return; }
+        openInstall(installBtn);
       });
     }
     window.addEventListener('appinstalled', function () {
+      installGuide.deferredPrompt = null;
       if (installBtn) installBtn.hidden = true;
-      toast('K-FreePass installed — open it from your home screen.');
+      closeInstall();
+      syncInstallUi();
+      toast('K-FreePass is now on your home screen — open it like an app.');
       /* GA4 (v1.1.34): count completed home-screen installs (Android/Chrome/Edge browser prompt). */
       try {
         if (typeof window.gtag === 'function') {
@@ -5819,6 +5978,7 @@
     initOnlineStatus();
     initFeedback();
     initShare();
+    initInstallGuide();
     initPwa();
     initSupportLink();
     initMonetization();

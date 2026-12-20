@@ -20,6 +20,12 @@
   <meta name="apple-mobile-web-app-status-bar-style" content="default">
   <meta name="apple-mobile-web-app-title" content="K-FreePass">
   <link rel="manifest" href="./manifest.json">
+  <!-- v1.1.41 — language alternates for search engines (same URLs as sitemap.xml) -->
+  <link rel="alternate" hreflang="en" href="https://k-freepass.com/?lang=en">
+  <link rel="alternate" hreflang="ko" href="https://k-freepass.com/?lang=ko">
+  <link rel="alternate" hreflang="ja" href="https://k-freepass.com/?lang=ja">
+  <link rel="alternate" hreflang="zh-Hans" href="https://k-freepass.com/?lang=zh">
+  <link rel="alternate" hreflang="x-default" href="https://k-freepass.com/">
   <link rel="icon" href="./icons/favicon.svg" type="image/svg+xml">
   <link rel="icon" href="./icons/favicon-64.png" sizes="64x64" type="image/png">
   <link rel="apple-touch-icon" href="./icons/apple-touch-icon.png">
@@ -212,7 +218,7 @@
           </select>
         </label>
         <span class="net-pill" id="netStatus" role="status" aria-live="polite">Online</span>
-        <button class="icon-btn" id="btnInstall" type="button" hidden><span aria-hidden="true">⬇︎</span> <span>Install</span></button>
+        <button class="icon-btn" id="btnInstall" type="button" hidden><span aria-hidden="true">⬇︎</span> <span>Add as App</span></button>
         <button class="icon-btn icon-btn-share" id="btnShareApp" type="button" data-open-share aria-label="Share K-FreePass" title="Share K-FreePass">
           <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
             <path d="M12 15.4V3.7"/><path d="m7.9 7.8 4.1-4.1 4.1 4.1"/><path d="M5.2 12.6v6.2A1.9 1.9 0 0 0 7.1 20.7h9.8a1.9 1.9 0 0 0 1.9-1.9v-6.2"/>
@@ -317,6 +323,10 @@
         #cardsHero.is-collapsed { padding: 4px 14px; margin-bottom: 10px; }
         #cardsHero.is-collapsed #heroBody,
         #cardsHero.is-collapsed #heroMascot { display: none; }
+        /* v1.1.41 feedback — the “앱으로 만들기” banner folds together with the intro,
+           including on reload before app.js runs (no flash), and stays hidden when
+           the intro is collapsed. */
+        html.hero-collapsed #installHint { display: none; }
         #panel-cards .preset-strip { margin-bottom: 10px; }
         #panel-cards .control-card { padding: 10px 12px 11px; }
       </style>
@@ -329,6 +339,10 @@
             hero.classList.toggle('is-collapsed', collapsed);
             btn.setAttribute('aria-expanded', collapsed ? 'false' : 'true');
             btn.classList.toggle('is-collapsed', collapsed);
+            /* v1.1.41 feedback (“접기 할때 같이 접히게 해 잘못눌러서 여러번 깔거 하지 말고”):
+               the install banner folds together with the intro. The html class hides it
+               from the first paint; app.js keeps the hidden attribute in sync. */
+            document.documentElement.classList.toggle('hero-collapsed', collapsed);
           }
           var saved = false;
           try { saved = localStorage.getItem('kpass.heroCollapsed.v1') === '1'; } catch (e) {}
@@ -337,9 +351,25 @@
             var next = !hero.classList.contains('is-collapsed');
             applyHero(next);
             try { localStorage.setItem('kpass.heroCollapsed.v1', next ? '1' : '0'); } catch (e) {}
+            try { document.dispatchEvent(new CustomEvent('kpass:herotoggle', { detail: { collapsed: next } })); } catch (e) {}
           });
         })();
       </script>
+
+      <!-- v1.1.41 — 📲 Home screen install entry (first screen): a first-time visitor
+           sees right away that this web page can become a home-screen app. Each platform
+           gets a one-line how-to (iPhone · Safari / Android · Chrome); the button opens
+           the full guide — or Chrome's native install prompt when the browser offers one.
+           Hidden automatically when K-FreePass already runs from the home screen. -->
+      <aside class="install-hint" id="installHint" aria-labelledby="installHintTitle">
+        <span class="install-hint-icon" aria-hidden="true">📲</span>
+        <p class="install-hint-title" id="installHintTitle">Use it as an app</p>
+        <button class="btn btn-primary install-hint-btn" type="button" id="installHintBtn" aria-label="How to make this page an app"><span id="installHintBtnLabel">Make it an app →</span></button>
+        <span class="install-hint-lines">
+          <span class="install-hint-line" id="installHintIphone">iPhone · Safari: Share → Add to Home Screen</span>
+          <span class="install-hint-line" id="installHintAndroid">Android · Chrome: ⋮ → Install app / Home Screen</span>
+        </span>
+      </aside>
 
       <div class="preset-strip" id="presetStrip" role="group" aria-label="Choose a situation"></div>
 
@@ -1074,7 +1104,7 @@
           <div class="diet-pickle" id="dietPickle">
             <p class="diet-pickle-title"><span aria-hidden="true">🤖</span> <span>Want to use it right away without an API key?</span></p>
             <p class="diet-pickle-body">Install the Pickle (AI assistant) app and send just one photo of the dish or menu — it tells you right away whether it fits your allergies or vegetarian diet.</p>
-            <a class="btn btn-primary diet-pickle-btn" id="dietPickleInvite" href="https://pickle.com/" target="_blank" rel="noopener noreferrer" hidden><span>Open Pickle</span><span aria-hidden="true"> ↗</span></a>
+            <a class="btn btn-primary diet-pickle-btn" id="dietPickleInvite" href="https://pickle.com/i/H4NQSCW3C4WB" target="_blank" rel="noopener noreferrer" hidden><span>Open Pickle</span><span aria-hidden="true"> ↗</span></a>
           </div>
 
           <div class="diet-or" role="separator"><span>Or check it yourself with a free Gemini API key</span></div>
@@ -1279,6 +1309,48 @@
           <button class="btn btn-secondary" id="shareCopyLink" type="button"><span aria-hidden="true">📋</span> Copy link</button>
         </div>
         <p class="share-note">Free · no account · no app store — it works offline after the first open.</p>
+      </div>
+    </div>
+  </div>
+
+  <!-- Add to Home Screen guide (v1.1.41) — opened by the Cards-tab banner and any
+       [data-open-install] trigger. Offline, static instructions for iPhone (Safari)
+       and Android (Chrome), plus a native Install button when beforeinstallprompt
+       has fired. Reuses the share modal's bottom-sheet / centred-card styling. -->
+  <div class="share-modal install-modal" id="installModal" role="dialog" aria-modal="true" aria-labelledby="installModalTitle" hidden>
+    <div class="share-backdrop" data-close-install></div>
+    <div class="share-dialog install-dialog" id="installDialog" tabindex="-1">
+      <div class="share-top">
+        <span class="share-kicker">MAKE THIS PAGE AN APP</span>
+        <button class="share-close" id="installClose" type="button" aria-label="Close install guide">✕ <span>Close</span></button>
+      </div>
+      <div class="share-scroll install-scroll">
+        <h2 class="share-title" id="installModalTitle"><span aria-hidden="true">📲</span> <span>Turn this page into a phone app</span></h2>
+        <p class="share-lead">Free · no account · no app store. Turn this page into an app on your home screen — it opens full-screen and keeps working offline.</p>
+
+        <button class="btn btn-primary install-now-btn" type="button" id="installNow" hidden><span aria-hidden="true">📲</span> <span>Make it an app</span></button>
+
+        <section class="install-steps install-steps-ios" aria-labelledby="installIosTitle">
+          <h3 class="install-steps-title" id="installIosTitle"><span aria-hidden="true">🍎</span> <span>iPhone &amp; iPad · Safari</span></h3>
+          <ol class="install-steps-list">
+            <li>Tap the Share button (□↑) at the bottom of Safari — top right on iPad.</li>
+            <li>Scroll down and tap Add to Home Screen.</li>
+            <li>Tap Add — K-FreePass now sits on your home screen like an app.</li>
+          </ol>
+        </section>
+
+        <section class="install-steps install-steps-android" aria-labelledby="installAndroidTitle">
+          <h3 class="install-steps-title" id="installAndroidTitle"><span aria-hidden="true">🤖</span> <span>Android · Chrome</span></h3>
+          <ol class="install-steps-list">
+            <li>Tap the ⋮ menu at the top right of Chrome.</li>
+            <li>Tap Install app or Add to Home Screen.</li>
+            <li>Tap Install or Add — done.</li>
+          </ol>
+        </section>
+
+        <p class="install-alt">Samsung Internet: ≡ → Add page to → Home screen. · Computer (Chrome, Edge): click the install icon in the address bar.</p>
+        <p class="install-warn"><span aria-hidden="true">⚠️</span> <span>Opened this page inside another app (KakaoTalk, Instagram, YouTube…)? In-app browsers hide this menu. Tap ⋮ → Open in browser first, then follow the steps above.</span></p>
+        <p class="share-note">Once it’s on your home screen, open K-FreePass from its icon — full screen, faster, still free offline.</p>
       </div>
     </div>
   </div>

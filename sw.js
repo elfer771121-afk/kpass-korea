@@ -1,9 +1,13 @@
 /* K-FreePass — service worker (static app shell, $0 hosting)
  * Bump VERSION whenever you change any shell file so installed clients refresh their cache.
  */
-const VERSION = 'v1.1.40';
+const VERSION = 'v1.1.42';
 const CACHE = `kpass-${VERSION}`;
 const SCOPE = self.registration.scope;
+
+/* App shell only. The SEO files (robots.txt, sitemap.xml, v1.1.41) are crawl
+ * documents for search engines, not app assets: they stay out of PRECACHE and
+ * are never needed offline, so the service worker does not cache them. */
 
 const PRECACHE = [
   './',
