@@ -842,6 +842,31 @@ window.KPASS_I18N_DICT.zh = {
   "Allergy & vegetarian card shortcut": "过敏·素食提示卡快捷入口",
   /* v1.1.26 (#7073 · #7084) — Snap diet card: realistic restaurant allergy / vegan caution */
   "Note: Many Korean restaurants pre-make broths, use fermented seafood (jeotgal in kimchi), or share cookware, so many places cannot or will not customize dishes for allergies or vegan diets. Always check directly before ordering if you have a severe allergy.": "提示：韩国餐厅常提前熬制高汤、使用发酵海鲜（泡菜中的虾酱等）或共用厨具，因此很多餐厅无法或不愿为过敏或素食单独去除或调整食材。如有严重过敏，下单前请务必直接向店员确认。",
+
+  /* v1.1.41 — 📲 “Make it an app” home-screen banner + how-to guide (iPhone · Safari / Android · Chrome) */
+  "Use it as an app": "当作应用使用",
+  "iPhone · Safari: Share → Add to Home Screen": "iPhone · Safari：分享 → 添加到主屏幕",
+  "Android · Chrome: ⋮ → Install app / Home Screen": "Android · Chrome：⋮ → 安装应用 / 添加到主屏幕",
+  "Make it an app →": "变成应用 →",
+  "Make it an app": "变成应用",
+  "How to make this page an app": "查看如何把此页面变成应用",
+  "Add as App": "变成应用",
+  "MAKE THIS PAGE AN APP": "把此页面变成应用",
+  "Turn this page into a phone app": "把此页面变成手机应用",
+  "Free · no account · no app store. Turn this page into an app on your home screen — it opens full-screen and keeps working offline.": "免费 · 无需账号 · 无需应用商店。把此页面变成主屏幕上的应用——全屏打开，离线也能继续使用。",
+  "iPhone & iPad · Safari": "iPhone 与 iPad · Safari",
+  "Tap the Share button (□↑) at the bottom of Safari — top right on iPad.": "点按 Safari 底部（iPad 为右上角）的分享按钮（□↑）。",
+  "Scroll down and tap Add to Home Screen.": "向下滚动，点按“添加到主屏幕”。",
+  "Tap Add — K-FreePass now sits on your home screen like an app.": "点按“添加”——K-FreePass 就会像应用一样出现在主屏幕上。",
+  "Android · Chrome": "Android · Chrome",
+  "Tap the ⋮ menu at the top right of Chrome.": "点按 Chrome 右上角的 ⋮ 菜单。",
+  "Tap Install app or Add to Home Screen.": "点按“安装应用”或“添加到主屏幕”。",
+  "Tap Install or Add — done.": "点按“安装”或“添加”即可。",
+  "Samsung Internet: ≡ → Add page to → Home screen. · Computer (Chrome, Edge): click the install icon in the address bar.": "Samsung Internet：≡ → 添加页面至 → 主屏幕。· 电脑（Chrome、Edge）：点击地址栏中的安装图标。",
+  "Opened this page inside another app (KakaoTalk, Instagram, YouTube…)? In-app browsers hide this menu. Tap ⋮ → Open in browser first, then follow the steps above.": "您是在 KakaoTalk、Instagram、YouTube 等其他应用里打开此页面的吗？应用内浏览器会隐藏此菜单。请先点按 ⋮ →“在浏览器中打开”，再按上面的步骤操作。",
+  "Once it’s on your home screen, open K-FreePass from its icon — full screen, faster, still free offline.": "添加到主屏幕后，从图标打开 K-FreePass——全屏、更快，离线依然免费。",
+  "Close install guide": "关闭安装指南",
+  "K-FreePass is now on your home screen — open it like an app.": "K-FreePass 已添加到主屏幕——像应用一样打开即可。",
 };
 window.KPASS_I18N_RULES = window.KPASS_I18N_RULES || {};
 window.KPASS_I18N_RULES.zh = [

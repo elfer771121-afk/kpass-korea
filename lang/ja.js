@@ -842,6 +842,31 @@ window.KPASS_I18N_DICT.ja = {
   "Allergy & vegetarian card shortcut": "アレルギー・ベジタリアン案内カードへの近道",
   /* v1.1.26 (#7073 · #7084) — Snap diet card: realistic restaurant allergy / vegan caution */
   "Note: Many Korean restaurants pre-make broths, use fermented seafood (jeotgal in kimchi), or share cookware, so many places cannot or will not customize dishes for allergies or vegan diets. Always check directly before ordering if you have a severe allergy.": "注意：韓国のレストランは出汁を早めに仕込んだり、キムチ（塩辛）などの発酵海産物を使ったり、調理器具を共用したりすることが多く、お願いしても具材を分けられない、または対応してもらえない店が多くあります。重いアレルギーがある場合は、必ず注文前に直接確認してください。",
+
+  /* v1.1.41 — 📲 “Make it an app” home-screen banner + how-to guide (iPhone · Safari / Android · Chrome) */
+  "Use it as an app": "アプリとして使う",
+  "iPhone · Safari: Share → Add to Home Screen": "iPhone · Safari: 共有 → ホーム画面に追加",
+  "Android · Chrome: ⋮ → Install app / Home Screen": "Android · Chrome: ⋮ → インストール / ホーム画面",
+  "Make it an app →": "アプリにする →",
+  "Make it an app": "アプリにする",
+  "How to make this page an app": "このページをアプリにする手順を見る",
+  "Add as App": "アプリにする",
+  "MAKE THIS PAGE AN APP": "このページをアプリにする",
+  "Turn this page into a phone app": "このページをスマホアプリにする",
+  "Free · no account · no app store. Turn this page into an app on your home screen — it opens full-screen and keeps working offline.": "無料・アカウント不要・アプリストア不要。このページをホーム画面のアプリにしましょう — 全画面で開き、オフラインでも使えます。",
+  "iPhone & iPad · Safari": "iPhone・iPad · Safari",
+  "Tap the Share button (□↑) at the bottom of Safari — top right on iPad.": "Safariの下（iPadは右上）にある共有ボタン（□↑）をタップします。",
+  "Scroll down and tap Add to Home Screen.": "下にスクロールして「ホーム画面に追加」をタップします。",
+  "Tap Add — K-FreePass now sits on your home screen like an app.": "「追加」をタップすれば完了 — ホーム画面にアプリのように並びます。",
+  "Android · Chrome": "Android · Chrome",
+  "Tap the ⋮ menu at the top right of Chrome.": "Chromeの右上のメニュー（⋮）をタップします。",
+  "Tap Install app or Add to Home Screen.": "「アプリをインストール」または「ホーム画面に追加」をタップします。",
+  "Tap Install or Add — done.": "「インストール」または「追加」をタップすれば完了です。",
+  "Samsung Internet: ≡ → Add page to → Home screen. · Computer (Chrome, Edge): click the install icon in the address bar.": "Samsung Internet: ≡ → ページを追加 → ホーム画面。· パソコン（Chrome, Edge）: アドレスバーのインストールアイコンをクリックします。",
+  "Opened this page inside another app (KakaoTalk, Instagram, YouTube…)? In-app browsers hide this menu. Tap ⋮ → Open in browser first, then follow the steps above.": "KakaoTalk・Instagram・YouTubeなどのアプリ内でこのページを開いていませんか？アプリ内ブラウザではこのメニューが隠れます。先に⋮ →「ブラウザで開く」をタップしてから、上の手順を行ってください。",
+  "Once it’s on your home screen, open K-FreePass from its icon — full screen, faster, still free offline.": "ホーム画面に追加したら、アイコンから開けます — 全画面で速く、オフラインでも無料で。",
+  "Close install guide": "インストール案内を閉じる",
+  "K-FreePass is now on your home screen — open it like an app.": "K-FreePassをホーム画面に追加しました — アプリのように開けます。",
 };
 window.KPASS_I18N_RULES = window.KPASS_I18N_RULES || {};
 window.KPASS_I18N_RULES.ja = [

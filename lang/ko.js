@@ -148,7 +148,7 @@ window.KPASS_I18N_DICT.ko = {
   "Close fullscreen card": "전체화면 카드 닫기",
   "Clothes": "의류",
   "Collect at a staffed desk or 24h kiosk:": "직원 데스크나 24시간 키오스크에서 수령:",
-  "Combine symptoms with “and” — common ones are translated. Pick suggestions below.": "증상은 \"and\"나 \"と·和\"로 이어 적으세요 — 흔한 증상은 번역됩니다. 아래 추천에서 고르세요.",
+  "Combine symptoms with “and” — common ones are translated. Pick suggestions below.": "증상은 \"and\"로 이어 적으세요 — 흔한 증상은 자동으로 번역됩니다. 아래 추천에서 고르세요.",
   "Copy feedback summary": "피드백 요약 복사",
   "Copyable feedback summary": "복사 가능한 피드백 요약",
   "Cosmetics": "화장품",
@@ -527,7 +527,8 @@ window.KPASS_I18N_DICT.ko = {
   "Transfers": "환승",
   "Transit cheat sheet": "교통 치트시트",
   "Tteokbokki": "떡볶이",
-  "Type a place in English — well-known spots become Korean automatically. “Exit 6” works too.": "장소를 영어·일본어·중국어로 입력하세요 — 유명한 곳은 자동으로 한국어가 됩니다. \"明洞駅6番出口\"·\"明洞站6号出口\"도 그대로 됩니다.",
+  /* v1.1.42 — 한국어 화면에 일본어·중국어 한자 예시가 그대로 보이던 문제 수정 (예시 문구를 한국어·영어로 교체) */
+  "Type a place in English — well-known spots become Korean automatically. “Exit 6” works too.": "장소를 한국어·영어로 입력해 보세요 — 유명한 곳은 자동으로 한국어로 바뀝니다. \"Myeongdong Station Exit 6\"처럼 적어도 됩니다.",
   "Type what you are buying or the store name — common items turn into Korean.": "사는 물건이나 매장 이름을 영어·일본어·중국어로 입력하세요 — 흔한 품목은 한국어로 바뀝니다.",
   "Typical 2026 prices in everyday Seoul restaurants and street stalls — so you can spot a tourist-trap markup at a glance.": "서울의 일반 식당과 노점 기준 2026년 평균 가격 — 바가지 요금을 한눈에 알아챌 수 있습니다.",
   "Typical cost for a short course of prescribed medicine.": "짧은 처방약 한 코스의 일반적 비용.",
@@ -842,6 +843,31 @@ window.KPASS_I18N_DICT.ko = {
   "Allergy & vegetarian card shortcut": "알레르기·채식 안내카드 바로가기",
   /* v1.1.26 (#7073 · #7084) — Snap diet card: realistic restaurant allergy / vegan caution */
   "Note: Many Korean restaurants pre-make broths, use fermented seafood (jeotgal in kimchi), or share cookware, so many places cannot or will not customize dishes for allergies or vegan diets. Always check directly before ordering if you have a severe allergy.": "참고: 한국 식당은 육수·김치(젓갈)·조리도구를 함께 쓰고 미리 끓여 두는 경우가 많아, 요청해도 재료 분리가 안 되거나 따로 빼 주지 않는 곳이 많습니다. 중증 알레르기는 반드시 주문 전 직접 확인하세요.",
+
+  /* v1.1.41 — 📲 “Make it an app” home-screen banner + how-to guide (iPhone · Safari / Android · Chrome) */
+  "Use it as an app": "앱처럼 사용하기",
+  "iPhone · Safari: Share → Add to Home Screen": "iPhone · Safari: 공유 → 홈 화면에 추가",
+  "Android · Chrome: ⋮ → Install app / Home Screen": "Android · Chrome: ⋮ → 앱 설치 / 홈 화면에 추가",
+  "Make it an app →": "앱으로 만들기 →",
+  "Make it an app": "앱으로 만들기",
+  "How to make this page an app": "이 페이지를 앱으로 만드는 방법 보기",
+  "Add as App": "앱으로 만들기",
+  "MAKE THIS PAGE AN APP": "이 페이지를 앱으로 만들기",
+  "Turn this page into a phone app": "이 페이지를 폰 앱으로 만들기",
+  "Free · no account · no app store. Turn this page into an app on your home screen — it opens full-screen and keeps working offline.": "무료 · 계정 없음 · 앱스토어 불필요. 이 페이지를 홈 화면의 앱으로 만들어 보세요 — 전체 화면으로 열리고 오프라인에서도 계속 작동합니다.",
+  "iPhone & iPad · Safari": "iPhone · iPad · Safari",
+  "Tap the Share button (□↑) at the bottom of Safari — top right on iPad.": "Safari 하단(iPad는 오른쪽 위)의 공유 버튼(□↑)을 누르세요.",
+  "Scroll down and tap Add to Home Screen.": "아래로 스크롤해서 ‘홈 화면에 추가’를 누르세요.",
+  "Tap Add — K-FreePass now sits on your home screen like an app.": "‘추가’를 누르면 끝 — K-FreePass가 홈 화면에 앱처럼 자리잡습니다.",
+  "Android · Chrome": "Android · Chrome",
+  "Tap the ⋮ menu at the top right of Chrome.": "Chrome 오른쪽 위의 ⋮ 메뉴를 누르세요.",
+  "Tap Install app or Add to Home Screen.": "‘앱 설치’ 또는 ‘홈 화면에 추가’를 누르세요.",
+  "Tap Install or Add — done.": "‘설치’ 또는 ‘추가’를 누르면 끝입니다.",
+  "Samsung Internet: ≡ → Add page to → Home screen. · Computer (Chrome, Edge): click the install icon in the address bar.": "Samsung Internet: ≡ → 페이지 추가 → 홈 화면. · 컴퓨터(Chrome, Edge): 주소창의 설치 아이콘을 클릭하세요.",
+  "Opened this page inside another app (KakaoTalk, Instagram, YouTube…)? In-app browsers hide this menu. Tap ⋮ → Open in browser first, then follow the steps above.": "카카오톡·인스타그램·유튜브 같은 다른 앱 안에서 이 페이지를 여셨나요? 인앱 브라우저에서는 이 메뉴가 숨겨집니다. 먼저 ⋮ → ‘브라우저에서 열기’를 누른 뒤 위 순서대로 해보세요.",
+  "Once it’s on your home screen, open K-FreePass from its icon — full screen, faster, still free offline.": "홈 화면에 추가한 뒤에는 아이콘으로 K-FreePass를 여세요 — 전체 화면으로 더 빠르게, 오프라인에서도 무료로.",
+  "Close install guide": "설치 안내 닫기",
+  "K-FreePass is now on your home screen — open it like an app.": "K-FreePass가 홈 화면에 추가됐습니다 — 앱처럼 열어보세요.",
 };
 window.KPASS_I18N_RULES = window.KPASS_I18N_RULES || {};
 window.KPASS_I18N_RULES.ko = [
