@@ -527,7 +527,7 @@ window.KPASS_I18N_DICT.zh = {
   "Transfers": "换乘",
   "Transit cheat sheet": "交通速查表",
   "Tteokbokki": "辣炒年糕",
-  "Type a place in English — well-known spots become Korean automatically. “Exit 6” works too.": "用英文、日文或中文输入地点 — 知名地点会自动变成韩语。「明洞站6号出口」「明洞駅6番出口」也可以直接用。",
+  "Type a place in English — well-known spots become Korean automatically. “Exit 6” works too.": "用中文或英文输入地点 — 知名地点会自动变成韩语。",
   "Type what you are buying or the store name — common items turn into Korean.": "用英文、日文或中文输入要买的东西或店名 — 常见商品会变成韩语。",
   "Typical 2026 prices in everyday Seoul restaurants and street stalls — so you can spot a tourist-trap markup at a glance.": "首尔普通餐厅和路边摊2026年的常见价格 — 一眼看出宰客价。",
   "Typical cost for a short course of prescribed medicine.": "短期处方药的常见费用。",
