@@ -818,6 +818,7 @@ window.KPASS_I18N_DICT.ja = {
   "Install the Pickle (AI assistant) app and send just one photo of the dish or menu — it tells you right away whether it fits your allergies or vegetarian diet.": "AIアシスタントのPickle（ピクル）アプリをインストールし、料理・メニューの写真を1枚送るだけで、アレルギーやベジタリアンに合うかどうかをすぐ判定してくれます。",
   "Or check it yourself with a free Gemini API key": "または無料のGemini APIキーで自分で判定",
   "Open Pickle": "Pickleを開く",
+  "New? Join with invite": "初めての方は招待で登録",
   "Reading the photo…": "写真を判定しています…",
   "Enter your free Gemini API key first.": "先に無料のGemini APIキーを入力してください。",
   "Choose a food photo first.": "先に料理の写真を選んでください。",
