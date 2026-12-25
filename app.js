@@ -4134,16 +4134,38 @@
       });
     }
 
-    /* Pickle invite button — config.js → pickleInviteUrl (https only). */
+    /* Pickle invite button — config.js → pickleInviteUrl (https only).
+       v1.1.46 — on Android, open the Pickle app directly when installed via an
+       intent:// link (browser_fallback_url opens the invite page if not installed). */
     var invite = $('#dietPickleInvite');
     if (invite) {
       var cfg = window.KPASS_CONFIG || {};
       var url = typeof cfg.pickleInviteUrl === 'string' ? cfg.pickleInviteUrl.trim() : '';
+      var inviteNote = $('#dietPickleNote');
       if (/^https:\/\/[^\s]+$/i.test(url)) {
-        invite.href = url;
+        var isAndroid = /Android/i.test(navigator.userAgent || '');
+        if (isAndroid) {
+          try {
+            var inviteUrl = new URL(url);
+            invite.href = 'intent://' + inviteUrl.host + inviteUrl.pathname + inviteUrl.search + inviteUrl.hash +
+              '#Intent;scheme=' + inviteUrl.protocol.replace(':', '') +
+              ';package=com.pickle.client;S.browser_fallback_url=' + encodeURIComponent(url) + ';end';
+            invite.removeAttribute('target');
+          } catch (e) {
+            invite.href = url;
+            invite.setAttribute('target', '_blank');
+            invite.setAttribute('rel', 'noopener noreferrer');
+          }
+        } else {
+          invite.href = url;
+          invite.setAttribute('target', '_blank');
+          invite.setAttribute('rel', 'noopener noreferrer');
+        }
         invite.hidden = false;
+        if (inviteNote) inviteNote.hidden = false;
       } else {
         invite.hidden = true;
+        if (inviteNote) inviteNote.hidden = true;
       }
     }
 

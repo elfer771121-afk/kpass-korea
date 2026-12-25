@@ -2453,6 +2453,19 @@ body.snap-share-open { overflow: hidden; }
   font-size: 13.5px;
 }
 .diet-pickle-btn:hover { border-color: var(--brand); color: var(--brand); }
+/* v1.1.46 — short helper note under the Pickle invite button (Android opens
+   the app directly when installed). Small, muted and theme-aware. */
+.diet-pickle-note {
+  margin: 0;
+  font-size: 11px;
+  line-height: 1.4;
+  color: var(--muted);
+  text-align: center;
+  word-break: keep-all;
+  overflow-wrap: anywhere;
+}
+html[lang="ja"] .diet-pickle-note,
+html[lang="zh"] .diet-pickle-note { word-break: normal; }
 
 /* ==========================================================================
  * v1.1.24 — Cards tab: shortcut banner to the Snap tab diet & allergy card

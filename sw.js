@@ -1,7 +1,7 @@
 /* K-FreePass — service worker (static app shell, $0 hosting)
  * Bump VERSION whenever you change any shell file so installed clients refresh their cache.
  */
-const VERSION = 'v1.1.45';
+const VERSION = 'v1.1.46';
 const CACHE = `kpass-${VERSION}`;
 const SCOPE = self.registration.scope;
 
