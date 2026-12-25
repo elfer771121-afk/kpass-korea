@@ -818,6 +818,8 @@ window.KPASS_I18N_DICT.zh = {
   "Install the Pickle (AI assistant) app and send just one photo of the dish or menu — it tells you right away whether it fits your allergies or vegetarian diet.": "安装 AI 助手 Pickle 应用，只需上传一张食物或菜单照片，就能马上帮您判断是否适合您的过敏或素食需求。",
   "Or check it yourself with a free Gemini API key": "或者用免费的 Gemini API 密钥自行识别",
   "Open Pickle": "打开 Pickle",
+  /* v1.1.46 — short note under the Pickle invite button (Android opens the app directly) */
+  "On Android, opens the Pickle app directly if installed.": "在 Android 上，如已安装将直接打开 Pickle 应用。",
   "Reading the photo…": "正在识别照片…",
   "Enter your free Gemini API key first.": "请先输入免费的 Gemini API 密钥。",
   "Choose a food photo first.": "请先选择食物照片。",
