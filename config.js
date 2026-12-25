@@ -28,6 +28,10 @@ window.KPASS_CONFIG = {
    * (the box text stays).
    */
   /* v1.1.41 — personal invite link from 김정근님 (was the generic https://pickle.com/). */
+  /* v1.1.48 — two Pickle buttons: “Open Pickle” uses pickleHomeUrl, the
+   * “New? Join with invite” button uses pickleInviteUrl below. Both must be
+   * https:// URLs; leave one empty ("") to hide that button. */
+  pickleHomeUrl: "https://pickle.com/",
   pickleInviteUrl: "https://pickle.com/i/H4NQSCW3C4WB",
 
   /* Feedback & Update Requests — privacy-safe, no backend needed.

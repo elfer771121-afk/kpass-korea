@@ -4134,22 +4134,30 @@
       });
     }
 
-    /* Pickle invite button — config.js → pickleInviteUrl (https only).
-       v1.1.47 — plain https link in every environment (Android, iOS, desktop);
-       opens in a new tab with rel="noopener noreferrer". */
-    var invite = $('#dietPickleInvite');
-    if (invite) {
-      var cfg = window.KPASS_CONFIG || {};
-      var url = typeof cfg.pickleInviteUrl === 'string' ? cfg.pickleInviteUrl.trim() : '';
+    /* Pickle buttons — config.js → pickleHomeUrl (Open Pickle) and
+       pickleInviteUrl (New? Join with invite); https only.
+       v1.1.48 — two separate buttons; plain https links in every environment
+       (Android, iOS, desktop), each opening in a new tab with
+       rel="noopener noreferrer". An empty or non-https URL hides that button;
+       if neither is valid the whole Pickle box is hidden. */
+    var cfg = window.KPASS_CONFIG || {};
+    function wirePickleLink(el, raw) {
+      if (!el) return false;
+      var url = typeof raw === 'string' ? raw.trim() : '';
       if (/^https:\/\/[^\s]+$/i.test(url)) {
-        invite.href = url;
-        invite.setAttribute('target', '_blank');
-        invite.setAttribute('rel', 'noopener noreferrer');
-        invite.hidden = false;
-      } else {
-        invite.hidden = true;
+        el.href = url;
+        el.setAttribute('target', '_blank');
+        el.setAttribute('rel', 'noopener noreferrer');
+        el.hidden = false;
+        return true;
       }
+      el.hidden = true;
+      return false;
     }
+    var openOk = wirePickleLink($('#dietPickleOpen'), cfg.pickleHomeUrl);
+    var inviteOk = wirePickleLink($('#dietPickleInvite'), cfg.pickleInviteUrl);
+    var pickleBox = $('#dietPickle');
+    if (pickleBox && !openOk && !inviteOk) pickleBox.hidden = true;
 
     var fileEl = $('#dietPhotoFile');
     if (fileEl) fileEl.addEventListener('change', function () { dietTakeFile(fileEl); });

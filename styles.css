@@ -2443,16 +2443,33 @@ body.snap-share-open { overflow: hidden; }
 }
 .diet-pickle-title { margin: 0; font-size: 13px; font-weight: 800; color: var(--ink); }
 .diet-pickle-body { margin: 0; font-size: 12px; line-height: 1.45; color: var(--ink-soft); }
-.diet-pickle-btn {
+/* v1.1.48 — two Pickle buttons side by side (Open Pickle · New? Join with invite),
+   stacked vertically on narrow phones (≤ 380 px). */
+.diet-pickle-actions {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 8px;
   margin-top: 2px;
+}
+.diet-pickle-btn {
+  margin-top: 0;
   width: 100%;
   min-height: 44px;
+  padding: 8px 10px;
   background: var(--surface-2);
   color: var(--ink);
   border: 1px solid var(--line-strong);
   font-size: 13.5px;
+  line-height: 1.2;
+  text-align: center;
+  white-space: normal;
+  word-break: keep-all;
+  overflow-wrap: anywhere;
 }
 .diet-pickle-btn:hover { border-color: var(--brand); color: var(--brand); }
+@media (max-width: 380px) {
+  .diet-pickle-actions { grid-template-columns: 1fr; }
+}
 
 /* ==========================================================================
  * v1.1.24 — Cards tab: shortcut banner to the Snap tab diet & allergy card
@@ -2531,6 +2548,18 @@ body.snap-share-open { overflow: hidden; }
   font-size: 14px;
 }
 .diet-pickle-btn:hover { filter: brightness(1.06); color: var(--brand-ink); }
+/* v1.1.48 — secondary “New? Join with invite” button: outlined, same height. */
+.diet-pickle-actions .btn-secondary {
+  background: var(--surface);
+  color: var(--brand);
+  border: 1.5px solid var(--brand);
+  font-weight: 800;
+}
+.diet-pickle-actions .btn-secondary:hover {
+  background: var(--surface);
+  color: var(--brand);
+  filter: brightness(0.97);
+}
 .diet-or {
   display: flex;
   align-items: center;
